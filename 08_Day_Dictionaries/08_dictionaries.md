@@ -1,331 +1,179 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 8 - Dictionaries</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# Day 8 - Dictionaries
 
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
+[<< Day 7](../07_Day_Sets/07_sets.md) | [Day 9 >>](../09_Day_Conditionals/09_conditionals.md)
 
-</div>
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-[<< Day 7 ](../07_Day_Sets/07_sets.md) | [Day 9 >>](../09_Day_Conditionals/09_conditionals.md)
+- [What is a Dictionary?](#what-is-a-dictionary)
+- [Creating a Dictionary](#creating-a-dictionary)
+- [Getting Values](#getting-values)
+- [Adding and Changing Items](#adding-and-changing-items)
+- [Checking for a Key](#checking-for-a-key)
+- [Removing Items](#removing-items)
+- [Getting Keys, Values and Items](#getting-keys-values-and-items)
+- [Copying a Dictionary](#copying-a-dictionary)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+## What is a Dictionary?
 
-- [📘 Day 8](#-day-8)
-  - [Dictionaries](#dictionaries)
-    - [Creating a Dictionary](#creating-a-dictionary)
-    - [Dictionary Length](#dictionary-length)
-    - [Accessing Dictionary Items](#accessing-dictionary-items)
-    - [Adding Items to a Dictionary](#adding-items-to-a-dictionary)
-    - [Modifying Items in a Dictionary](#modifying-items-in-a-dictionary)
-    - [Checking Keys in a Dictionary](#checking-keys-in-a-dictionary)
-    - [Removing Key and Value Pairs from a Dictionary](#removing-key-and-value-pairs-from-a-dictionary)
-    - [Changing Dictionary to a List of Items](#changing-dictionary-to-a-list-of-items)
-    - [Clearing a Dictionary](#clearing-a-dictionary)
-    - [Deleting a Dictionary](#deleting-a-dictionary)
-    - [Copy a Dictionary](#copy-a-dictionary)
-    - [Getting Dictionary Keys as a List](#getting-dictionary-keys-as-a-list)
-    - [Getting Dictionary Values as a List](#getting-dictionary-values-as-a-list)
-  - [💻 Exercises: Day 8](#-exercises-day-8)
+A list finds a value by its position. A dictionary finds a value by its **key**, like looking up a name in a phone book to get the number.
 
-# 📘 Day 8
+A dictionary stores `key: value` pairs. It is mutable, so we can change it after creating it. Each key appears only once, and items stay in the order we added them.
 
-## Dictionaries
+The examples below build on each other, so type them in the same file, in order.
 
-A dictionary is a collection of unordered, modifiable(mutable) paired (key: value) data type.
+## Creating a Dictionary
 
-### Creating a Dictionary
-
-To create a dictionary we use curly brackets, {} or the *dict()* built-in function.
-
-```py
-# syntax
-empty_dict = {}
-# Dictionary with data values
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-```
-
-**Example:**
+Use curly brackets, with a colon between each key and its value:
 
 ```py
 person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-```
-
-The dictionary above shows that a value could be any data types:string, boolean, list, tuple, set or a dictionary.
-
-### Dictionary Length
-
-It checks the number of 'key: value' pairs in the dictionary.
-
-```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-print(len(dct)) # 4
-```
-
-**Example:**
-
-```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_married':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-print(len(person)) # 7
-
-```
-
-### Accessing Dictionary Items
-
-We can access Dictionary items by referring to its key name.
-
-```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-print(dct['key1']) # value1
-print(dct['key4']) # value4
-```
-
-**Example:**
-
-```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-print(person['first_name']) # Asabeneh
-print(person['country'])    # Finland
-print(person['skills'])     # ['JavaScript', 'React', 'Node', 'MongoDB', 'Python']
-print(person['skills'][0])  # JavaScript
-print(person['address']['street']) # Space street
-print(person['city'])       # Error
-```
-
-Accessing an item by key name raises an error if the key does not exist. To avoid this error first we have to check if a key exist or we can use the _get_ method. The get method returns None, which is a NoneType object data type, if the key does not exist.
-```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-print(person.get('first_name')) # Asabeneh
-print(person.get('country'))    # Finland
-print(person.get('skills')) #['JavaScript', 'React', 'Node', 'MongoDB', 'Python']
-print(person.get('city'))   # None
-```
-
-### Adding Items to a Dictionary
-
-We can add new key and value pairs to a dictionary
-
-```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-dct['key5'] = 'value5'
-```
-
-**Example:**
-
-```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-        }
+    'first_name': 'Amina',
+    'age': 25,
+    'country': 'Uganda',
+    'is_married': True,
+    'skills': ['HTML', 'Python'],
+    'address': {'city': 'Kampala', 'street': 'Market Street'}
 }
-person['job_title'] = 'Instructor'
-person['skills'].append('HTML')
-print(person)
+
+print(len(person))  # 6
 ```
 
-### Modifying Items in a Dictionary
+A value can be any data type, including a list or another dictionary. `len()` counts the pairs.
 
-We can modify items in a dictionary
+To start with an empty dictionary, use `{}`.
+
+## Getting Values
+
+Put the key in square brackets:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-dct['key1'] = 'value-one'
+print(person['first_name'])       # Amina
+print(person['skills'][0])        # HTML
+print(person['address']['city'])  # Kampala
 ```
 
-**Example:**
+If the key does not exist, square brackets raise a `KeyError`. Use `get()` when a key might be missing:
 
 ```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-person['first_name'] = 'Eyob'
-person['age'] = 252
+print(person.get('country'))           # Uganda
+print(person.get('phone'))             # None
+print(person.get('phone', 'Unknown'))  # Unknown
 ```
 
-### Checking Keys in a Dictionary
+## Adding and Changing Items
 
-We use the _in_ operator to check if a key exist in a dictionary
+Both use the same code. If the key is new, the item is added. If the key already exists, its value is replaced:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-print('key2' in dct) # True
-print('key5' in dct) # False
+person['job'] = 'Teacher'  # new key: adds an item
+person['age'] = 26         # existing key: changes the value
+
+print(person['job'])  # Teacher
+print(person['age'])  # 26
 ```
 
-### Removing Key and Value Pairs from a Dictionary
-
-- _pop(key)_: removes the item with the specified key name:
-- _popitem()_: removes the last item
-- _del_: removes an item with specified key name
+If a value is a list, we can use list methods on it:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-dct.pop('key1') # removes key1 item
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-dct.popitem() # removes the last item
-del dct['key2'] # removes key2 item
+person['skills'].append('SQL')
+print(person['skills'])  # ['HTML', 'Python', 'SQL']
 ```
 
-**Example:**
+## Checking for a Key
+
+The `in` operator checks the keys, not the values:
 
 ```py
-person = {
-    'first_name':'Asabeneh',
-    'last_name':'Yetayeh',
-    'age':250,
-    'country':'Finland',
-    'is_marred':True,
-    'skills':['JavaScript', 'React', 'Node', 'MongoDB', 'Python'],
-    'address':{
-        'street':'Space street',
-        'zipcode':'02210'
-    }
-    }
-person.pop('first_name')        # Removes the firstname item
-person.popitem()                # Removes the address item
-del person['is_married']        # Removes the is_married item
+print('country' in person)  # True
+print('Uganda' in person)   # False
 ```
 
-### Changing Dictionary to a List of Items
-
-The _items()_ method changes dictionary to a list of tuples.
+## Removing Items
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-print(dct.items()) # dict_items([('key1', 'value1'), ('key2', 'value2'), ('key3', 'value3'), ('key4', 'value4')])
+job = person.pop('job')    # removes the item and returns its value
+print(job)                 # Teacher
+
+del person['is_married']   # removes the item
+print(len(person))         # 5
+
+last_item = person.popitem()  # removes and returns the last item
+print(last_item[0])           # address
 ```
 
-### Clearing a Dictionary
-
-If we don't want the items in a dictionary we can clear them using _clear()_ method
+To remove every item, use `clear()`:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-print(dct.clear()) # None
+scores = {'Maths': 80, 'English': 75}
+scores.clear()
+print(scores)  # {}
 ```
 
-### Deleting a Dictionary
-
-If we do not use the dictionary we can delete it completely
+## Getting Keys, Values and Items
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-del dct
+marks = {'Maths': 80, 'English': 75}
+
+print(list(marks.keys()))    # ['Maths', 'English']
+print(list(marks.values()))  # [80, 75]
+print(list(marks.items()))   # [('Maths', 80), ('English', 75)]
 ```
 
-### Copy a Dictionary
+`items()` gives each pair as a tuple. We use `list()` because these methods return special view objects, not lists. You will use all three with loops on Day 10.
 
-We can copy a dictionary using a _copy()_ method. Using copy we can avoid mutation of the original dictionary.
+## Copying a Dictionary
+
+Using `=` does not make a copy. It gives the same dictionary a second name. Use `copy()`:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-dct_copy = dct.copy() # {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
+same_marks = marks
+marks_copy = marks.copy()
+
+marks['Maths'] = 90
+
+print(same_marks['Maths'])  # 90
+print(marks_copy['Maths'])  # 80
 ```
 
-### Getting Dictionary Keys as a List
+`copy()` copies only the outer dictionary. A list or dictionary stored inside it is still shared.
 
-The _keys()_ method gives us all the keys of a a dictionary as a list.
+## Common Mistakes
+
+**1. Using square brackets for a key that may not exist**
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-keys = dct.keys()
-print(keys)     # dict_keys(['key1', 'key2', 'key3', 'key4'])
+# print(person['phone'])   # KeyError: 'phone'
+print(person.get('phone'))  # None
 ```
 
-### Getting Dictionary Values as a List
-
-The _values_ method gives us all the values of a a dictionary as a list.
+**2. Writing the same key twice.** Python keeps only the last value and gives no error:
 
 ```py
-# syntax
-dct = {'key1':'value1', 'key2':'value2', 'key3':'value3', 'key4':'value4'}
-values = dct.values()
-print(values)     # dict_values(['value1', 'value2', 'value3', 'value4'])
+pupil = {'name': 'Moses', 'name': 'Sarah'}
+print(pupil)  # {'name': 'Sarah'}
 ```
 
-🌕 You are astonishing. Now, you are super charged with the power of dictionaries. You have just completed day 8 challenges and you are 8 steps a head in to your way to greatness. Now do some exercises for your brain and  muscles.
+**3. Printing the result of `clear()`.** It empties the dictionary but returns `None`. Call it first, then print the dictionary.
 
-## 💻 Exercises: Day 8
+## Summary
 
-1. Create  an empty dictionary called dog
+| Task | Code |
+| --- | --- |
+| Get a value | `person['age']` |
+| Get a value safely | `person.get('age')` |
+| Add or change an item | `person['age'] = 26` |
+| Check for a key | `'age' in person` |
+| Remove an item | `person.pop('age')` or `del person['age']` |
+| Remove all items | `person.clear()` |
+| Count the items | `len(person)` |
+| Copy | `person.copy()` |
+
+## Exercises
+
+1. Create an empty dictionary called dog
 2. Add name, color, breed, legs, age to the dog dictionary
 3. Create a student dictionary and add first_name, last_name, gender, age, marital status, skills, country, city and address as keys for the dictionary
 4. Get the length of the student dictionary
@@ -333,10 +181,8 @@ print(values)     # dict_values(['value1', 'value2', 'value3', 'value4'])
 6. Modify the skills values by adding one or two skills
 7. Get the dictionary keys as a list
 8. Get the dictionary values as a list
-9. Change the dictionary to a list of tuples using _items()_ method
+9. Change the dictionary to a list of tuples using the `items()` method
 10. Delete one of the items in the dictionary
-11. Delete one of the dictionaries
+11. Delete one of the dictionaries completely using `del`
 
-🎉 CONGRATULATIONS ! 🎉
-
-[<< Day 7 ](../07_Day_Sets/07_sets.md) | [Day 9 >>](../09_Day_Conditionals/09_conditionals.md)
+[<< Day 7](../07_Day_Sets/07_sets.md) | [Day 9 >>](../09_Day_Conditionals/09_conditionals.md)

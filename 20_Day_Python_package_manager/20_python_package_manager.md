@@ -290,7 +290,7 @@ We organize a large number of files in different folders and sub-folders based o
 
 Create a new folder named mypackage inside 30DaysOfPython folder
 Create an empty **__init__**.py file in the mypackage folder.
-Create modules arithmetic.py and greet.py with following code:
+Create modules arithmetics.py and greet.py with following code:
 
 ```py
 # mypackage/arithmetics.py
@@ -334,7 +334,7 @@ The folder structure of your package should look like this:
 ```sh
 ─ mypackage
     ├── __init__.py
-    ├── arithmetic.py
+    ├── arithmetics.py
     └── greet.py
 ```
 
