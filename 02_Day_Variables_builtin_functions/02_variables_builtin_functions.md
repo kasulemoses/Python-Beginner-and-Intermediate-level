@@ -1,269 +1,179 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 2 - Variables, Builtin Functions</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-
-</div>
+# Day 2 - Variables and Built-in Functions
 
 [<< Day 1](../readme.md) | [Day 3 >>](../03_Day_Operators/03_operators.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 2](#-day-2)
-  - [Built in functions](#built-in-functions)
-  - [Variables](#variables)
-    - [Declaring Multiple Variable in a Line](#declaring-multiple-variable-in-a-line)
-  - [Data Types](#data-types)
-  - [Checking Data types and Casting](#checking-data-types-and-casting)
-  - [Numbers](#numbers)
-  - [💻 Exercises - Day 2](#-exercises---day-2)
-    - [Exercises: Level 1](#exercises-level-1)
-    - [Exercises: Level 2](#exercises-level-2)
+- [Built-in Functions](#built-in-functions)
+- [Variables](#variables)
+- [Naming Variables](#naming-variables)
+- [Several Variables on One Line](#several-variables-on-one-line)
+- [Getting Input from the User](#getting-input-from-the-user)
+- [Data Types](#data-types)
+- [Changing One Type to Another](#changing-one-type-to-another)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-# 📘 Day 2
+## Built-in Functions
 
-## Built in functions
+A function is a named piece of code that does a job for us. Python comes with many functions ready to use. We call a function by writing its name followed by brackets, and we put the values it needs inside the brackets. Those values are called **arguments**.
 
-In Python we have lots of built-in functions. Built-in functions are globally available for your use that mean you can make use of the built-in functions without importing or configuring. Some of the most commonly used Python built-in functions are the following: _print()_, _len()_, _type()_, _int()_, _float()_, _str()_, _input()_, _list()_, _dict()_, _min()_, _max()_, _sum()_, _sorted()_, _open()_, _file()_, _help()_, and _dir()_. In the following table you will see an exhaustive list of Python built-in functions taken from [python documentation](https://docs.python.org/3/library/functions.html).
+```py
+print('Hello, World!')     # Hello, World!
+print(len('Hello'))        # 5
+print(max(20, 75, 40))     # 75
+print(min(20, 75, 40))     # 20
+print(sum([20, 75, 40]))   # 135
+print(round(3.14159, 2))   # 3.14
+```
 
-![Built-in Functions](../images/builtin-functions.png)
-
-Let us open the Python shell and start using some of the most common built-in functions.
-
-![Built-in functions](../images/builtin-functions_practice.png)
-
-Let us practice more by using different built-in functions
-
-![Help and Dir Built in Functions](../images/help_and_dir_builtin.png)
-
-As you can see from the terminal above, Python has got reserved words. We do not use reserved words to declare variables or functions. We will cover variables in the next section.
-
-I believe, by now you are familiar with built-in functions. Let us do one more practice of built-in functions and we will move on to the next section.
-
-![Min Max Sum](../images/builtin-functional-final.png)
+`print()` shows a value on the screen, and `len()` counts the characters in a text. To learn what a function does, run `help()` in the Python shell, for example `help(len)`.
 
 ## Variables
 
-Variables store data in a computer memory. Mnemonic variables are recommended to use in many programming languages. A mnemonic variable is a variable name that can be easily remembered and associated. A variable refers to a memory address in which data is stored.
-Number at the beginning, special character, hyphen are not allowed when naming a variable. A variable can have a short name (like x, y, z), but a more descriptive name (firstname, lastname, age, country) is highly recommended.
-
-Python Variable Name Rules
-
-- A variable name must start with a letter or the underscore character
-- A variable name cannot start with a number
-- A variable name can only contain alpha-numeric characters and underscores (A-z, 0-9, and \_ )
-- Variable names are case-sensitive (firstname, Firstname, FirstName and FIRSTNAME) are different variables)
-
-Here are some example of valid variable names:
-
-```shell
-firstname
-lastname
-age
-country
-city
-first_name
-last_name
-capital_city
-_if # if we want to use reserved word as a variable
-year_2021
-year2021
-current_year_2021
-birth_year
-num1
-num2
-```
-
-Invalid variables names
-
-```shell
-first-name
-first@name
-first$name
-num-1
-1num
-```
-
-We will use standard Python variable naming style which has been adopted by many Python developers. Python developers use snake case(snake_case) variable naming convention. We use underscore character after each word for a variable containing more than one word(eg. first_name, last_name, engine_rotation_speed).  The example below is an example of standard naming of variables, underscore is required when the variable name is more than one word.
-
-When we assign a certain data type to a variable, it is called variable declaration. For instance in the example below my first name is assigned to a variable first_name. The equal sign is an assignment operator. Assigning means storing data in the variable. The equal sign in Python is not equality as in Mathematics.
-
-_Example:_
+A variable is a name for a value, so that we can use the value again later. We create one with a single equal sign:
 
 ```py
-# Variables in Python
-first_name = 'Asabeneh'
-last_name = 'Yetayeh'
-country = 'Finland'
-city = 'Helsinki'
-age = 250
+first_name = 'Amina'
+age = 25
 is_married = True
-skills = ['HTML', 'CSS', 'JS', 'React', 'Python']
-person_info = {
-   'firstname':'Asabeneh',
-   'lastname':'Yetayeh',
-   'country':'Finland',
-   'city':'Helsinki'
-   }
+
+print(first_name)      # Amina
+print(age)             # 25
+print(len(first_name)) # 5
 ```
 
-Let us use the _print()_ and _len()_ built-in functions. Print function takes unlimited number of arguments. An argument is a value which we can be passed or put inside the function parenthesis, see the example below.
-
-**Example:**
+Read `age = 25` as "store 25 in age". We can change the value at any time by assigning again:
 
 ```py
-print('Hello, World!') # The text Hello, World! is an argument
-print('Hello',',', 'World','!') # it can take multiple arguments, four arguments have been passed
-print(len('Hello, World!')) # it takes only one argument
+age = 26
+print(age)  # 26
 ```
 
-Let us print and also find the length of the variables declared at the top:
-
-**Example:**
+`print()` accepts several arguments and puts a space between them:
 
 ```py
-# Printing the values stored in the variables
-
-print('First name:', first_name)
-print('First name length:', len(first_name))
-print('Last name: ', last_name)
-print('Last name length: ', len(last_name))
-print('Country: ', country)
-print('City: ', city)
-print('Age: ', age)
-print('Married: ', is_married)
-print('Skills: ', skills)
-print('Person information: ', person_info)
+print('Name:', first_name, 'Age:', age)  # Name: Amina Age: 26
 ```
 
-### Declaring Multiple Variable in a Line
+## Naming Variables
 
-Multiple variables can also be declared in one line:
+- Start with a letter or an underscore, never a number.
+- Use only letters, numbers and underscores. Spaces and hyphens are not allowed.
+- Capital letters matter: `age` and `Age` are two different variables.
+- Do not use Python's reserved words, such as `if`, `for` and `class`. Run `help('keywords')` to see them all.
 
-**Example:**
+| Valid | Not valid | Why |
+| --- | --- | --- |
+| `first_name` | `first-name` | contains a hyphen |
+| `num1` | `1num` | starts with a number |
+| `capital_city` | `capital city` | contains a space |
+| `class_name` | `class` | is a reserved word |
+
+Python programmers write names in **snake_case**: small letters with underscores between words. Choose names that explain the value. `student_age` is better than `x`.
+
+## Several Variables on One Line
 
 ```py
-first_name, last_name, country, age, is_married = 'Asabeneh', 'Yetayeh', 'Helsink', 250, True
+name, country, year = 'Moses', 'Uganda', 2026
 
-print(first_name, last_name, country, age, is_married)
-print('First name:', first_name)
-print('Last name: ', last_name)
-print('Country: ', country)
-print('Age: ', age)
-print('Married: ', is_married)
+print(name)     # Moses
+print(country)  # Uganda
+print(year)     # 2026
 ```
 
-Getting user input using the _input()_ built-in function. Let us assign the data we get from a user into first_name and age variables.
-**Example:**
+The values are matched to the names in order. Use this only for short, related values.
+
+## Getting Input from the User
+
+`input()` shows a message and waits for the user to type something:
 
 ```py
-first_name = input('What is your name: ')
-age = input('How old are you? ')
+city = input('Which city do you live in? ')
+print('You live in', city)
+```
 
-print(first_name)
-print(age)
+```text
+Which city do you live in? Kampala
+You live in Kampala
 ```
 
 ## Data Types
 
-There are several data types in Python. To identify the data type we use the _type_ built-in function. I would like to ask you to focus on understanding different data types very well. When it comes to programming, it is all about data types. I introduced data types at the very beginning and it comes again, because every topic is related to data types. We will cover data types in more detail in their respective sections.
-
-## Checking Data types and Casting
-
-- Check Data types: To check the data type of certain data/variable we use the _type_
-  **Examples:**
+Every value has a type, and the type decides what we can do with it. `type()` tells us which one it is:
 
 ```py
-# Different python data types
-# Let's declare variables with various data types
-
-first_name = 'Asabeneh'     # str
-last_name = 'Yetayeh'       # str
-country = 'Finland'         # str
-city= 'Helsinki'            # str
-age = 250                   # int, it is not my real age, don't worry about it
-
-# Printing out types
-print(type('Asabeneh'))          # str
-print(type(first_name))          # str
-print(type(10))                  # int
-print(type(3.14))                # float
-print(type(1 + 1j))              # complex
-print(type(True))                # bool
-print(type([1, 2, 3, 4]))        # list
-print(type({'name':'Asabeneh'})) # dict
-print(type((1,2)))               # tuple
-print(type(zip([1,2],[3,4])))    # zip
+print(type('Amina'))         # <class 'str'>
+print(type(10))              # <class 'int'>
+print(type(3.14))            # <class 'float'>
+print(type(True))            # <class 'bool'>
+print(type(1 + 2j))          # <class 'complex'>
+print(type([1, 2, 3]))       # <class 'list'>
+print(type((1, 2)))          # <class 'tuple'>
+print(type({1, 2}))          # <class 'set'>
+print(type({'age': 25}))     # <class 'dict'>
 ```
 
-- Casting: Converting one data type to another data type. We use _int()_, _float()_, _str()_, _list_, _set_
-  When we do arithmetic operations string numbers should be first converted to int or float otherwise it will return an error. If we concatenate a number with a string, the number should be first converted to a string. We will talk about concatenation in String section.
+For now, focus on the first four: text (`str`), whole numbers (`int`), decimal numbers (`float`) and `True`/`False` (`bool`). The others get their own lessons.
 
-  **Examples:**
+## Changing One Type to Another
+
+Changing the type of a value is called **casting**. Use the name of the type you want as a function:
 
 ```py
-# int to float
-num_int = 10
-print('num_int',num_int)         # 10
-num_float = float(num_int)
-print('num_float:', num_float)   # 10.0
-
-# float to int
-gravity = 9.81
-print(int(gravity))             # 9
-
-# int to str
-num_int = 10
-print(num_int)                  # 10
-num_str = str(num_int)
-print(num_str)                  # '10'
-
-# str to int or float
-num_str = '10.6'
-num_float = float(num_str)  # Convert the string to a float first
-num_int = int(num_float)    # Then convert the float to an integer
-print('num_int', int(num_str))      # 10
-print('num_float', float(num_str))  # 10.6
-num_int = int(num_float)
-print('num_int', int(num_int))      # 10
-
-# str to list
-first_name = 'Asabeneh'
-print(first_name)               # 'Asabeneh'
-first_name_to_list = list(first_name)
-print(first_name_to_list)            # ['A', 's', 'a', 'b', 'e', 'n', 'e', 'h']
+print(float(10))          # 10.0
+print(int(9.81))          # 9
+print(int('25') + 1)      # 26
+print(str(25) + ' years') # 25 years
+print(list('abc'))        # ['a', 'b', 'c']
 ```
 
-## Numbers
+`int()` cuts off the decimal part. It does not round.
 
-Number data types in Python:
+## Common Mistakes
 
-1. Integers: Integer(negative, zero and positive) numbers
-   Example:
-   ... -3, -2, -1, 0, 1, 2, 3 ...
+**1. Forgetting that `input()` always gives text.** Cast it before doing calculations:
 
-2. Floating Point Numbers(Decimal numbers)
-   Example:
-   ... -3.5, -2.25, -1.0, 0.0, 1.1, 2.2, 3.5 ...
+```py
+birth_year = int(input('Which year were you born? '))
+print('Age this year:', 2026 - birth_year)
+```
 
-3. Complex Numbers
-   Example:
-   1 + j, 2 + 4j, 1 - 1j
+```text
+Which year were you born? 2000
+Age this year: 26
+```
 
-🌕 You are awesome. You have just completed day 2 challenges and you are two steps ahead on your way to greatness. Now do some exercises for your brain and muscles.
+**2. Joining text and a number with `+`:**
 
-## 💻 Exercises - Day 2
+```py
+# print('Age: ' + 25)    # TypeError
+print('Age: ' + str(25)) # Age: 25
+print('Age:', 25)        # Age: 25
+```
 
-### Exercises: Level 1
+**3. Using `int()` on text that contains a decimal number.** Use `float()` first:
+
+```py
+# print(int('10.6'))      # ValueError
+print(int(float('10.6'))) # 10
+```
+
+## Summary
+
+| Task | Code |
+| --- | --- |
+| Create a variable | `age = 25` |
+| Show a value | `print(age)` |
+| Count characters | `len('Amina')` |
+| Ask the user | `input('Your name: ')` |
+| Find the type | `type(age)` |
+| Change the type | `int()`, `float()`, `str()` |
+
+## Exercises
+
+### Level 1
 
 1. Inside 30DaysOfPython create a folder called day_2. Inside this folder create a file named variables.py
 2. Write a python comment saying 'Day 2: 30 Days of python programming'
@@ -279,7 +189,7 @@ Number data types in Python:
 12. Declare a variable is_light_on and assign a value to it
 13. Declare multiple variable on one line
 
-### Exercises: Level 2
+### Level 2
 
 1. Check the data type of all your variables using type() built-in function
 2. Using the _len()_ built-in function, find the length of your first name
@@ -298,7 +208,5 @@ Number data types in Python:
     3. Take radius as user input and calculate the area.
 13. Use the built-in input function to get first name, last name, country and age from a user and store the value to their corresponding variable names
 14. Run help('keywords') in Python shell or in your file to check for the Python reserved words or keywords
-
-🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 1](../readme.md) | [Day 3 >>](../03_Day_Operators/03_operators.md)

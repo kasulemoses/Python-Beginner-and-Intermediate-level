@@ -1,425 +1,269 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 11 - Functions</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-
-</div>
+# Day 11 - Functions
 
 [<< Day 10](../10_Day_Loops/10_loops.md) | [Day 12 >>](../12_Day_Modules/12_modules.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 11](#-day-11)
-  - [Functions](#functions)
-    - [Defining a Function](#defining-a-function)
-    - [Declaring and Calling a Function](#declaring-and-calling-a-function)
-    - [Function without Parameters](#function-without-parameters)
-    - [Function Returning a Value - Part 1](#function-returning-a-value---part-1)
-    - [Function with Parameters](#function-with-parameters)
-    - [Passing Arguments with Key and Value](#passing-arguments-with-key-and-value)
-    - [Function Returning a Value - Part 2](#function-returning-a-value---part-2)
-    - [Function with Default Parameters](#function-with-default-parameters)
-    - [Arbitrary Number of Arguments](#arbitrary-number-of-arguments)
-    - [Default and Arbitrary Number of Parameters in Functions](#default-and-arbitrary-number-of-parameters-in-functions)
-    - [Function as a Parameter of Another Function](#function-as-a-parameter-of-another-function)
-  - [Testimony](#testimony)
-  - [💻 Exercises: Day 11](#-exercises-day-11)
-    - [Exercises: Level 1](#exercises-level-1)
-    - [Exercises: Level 2](#exercises-level-2)
-    - [Exercises: Level 3](#exercises-level-3)
+- [Creating and Calling a Function](#creating-and-calling-a-function)
+- [Parameters and Arguments](#parameters-and-arguments)
+- [Returning a Value](#returning-a-value)
+- [Keyword Arguments](#keyword-arguments)
+- [Default Values](#default-values)
+- [Any Number of Arguments](#any-number-of-arguments)
+- [Unpacking Arguments](#unpacking-arguments)
+- [Passing a Function to a Function](#passing-a-function-to-a-function)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-# 📘 Day 11
+You have already used built-in functions such as `print()` and `len()`. Today you will write your own. A function lets us write code once and use it many times.
 
-## Functions
+## Creating and Calling a Function
 
-So far we have seen many built-in Python functions. In this section, we will focus on custom functions. What is a function? Before we start making functions, let us learn what a function is and why we need them?
-
-### Defining a Function
-
-A function is a reusable block of code or programming statements designed to perform a certain task. To define or declare a function, Python provides the _def_ keyword. The following is the syntax for defining a function. The function block of code is executed only if the function is called or invoked.
-
-### Declaring and Calling a Function
-
-When we make a function, we call it declaring a function. When we start using the it,  we call it _calling_ or _invoking_ a function. Functions can be declared with or without parameters.
+Use `def`, a name, brackets and a colon. The indented code is the body of the function:
 
 ```py
-# syntax
-# Declaring a function
-def function_name():
-    codes
-    codes
-# Calling a function
-function_name()
+def say_hello():
+    print('Hello!')
+
+say_hello()
+say_hello()
 ```
 
-### Function without Parameters
-
-Function can be declared without parameters.
-
-**Example:**
-
-```py
-def generate_full_name ():
-    first_name = 'Asabeneh'
-    last_name = 'Yetayeh'
-    space = ' '
-    full_name = first_name + space + last_name
-    print(full_name)
-generate_full_name () # calling a function
-
-def add_two_numbers ():
-    num_one = 2
-    num_two = 3
-    total = num_one + num_two
-    print(total)
-add_two_numbers()
+```text
+Hello!
+Hello!
 ```
 
-### Function Returning a Value - Part 1
+Defining a function does not run it. The code runs each time we **call** the function by writing its name with brackets.
 
-Functions return values using the _return_ statement. If a function has no return statement, it returns None. Let us rewrite the above functions using return. From now on, we get a value from a function when we call the function and print it.
+## Parameters and Arguments
+
+A **parameter** is a name in the definition. An **argument** is the value we pass when calling the function:
 
 ```py
-def generate_full_name ():
-    first_name = 'Asabeneh'
-    last_name = 'Yetayeh'
-    space = ' '
-    full_name = first_name + space + last_name
-    return full_name
-print(generate_full_name())
+def greet(name):
+    print(f'Hello, {name}!')
 
-def add_two_numbers ():
-    num_one = 2
-    num_two = 3
-    total = num_one + num_two
-    return total
-print(add_two_numbers())
+greet('Amina')
+greet('Moses')
 ```
 
-### Function with Parameters
-
-In a function we can pass different data types(number, string, boolean, list, tuple, dictionary or set) as parameters.
-
-- Single Parameter: If our function takes a parameter we should call our function with an argument
-
-```py
-  # syntax
-  # Declaring a function
-  def function_name(parameter):
-    codes
-    codes
-  # Calling function
-  print(function_name(argument))
+```text
+Hello, Amina!
+Hello, Moses!
 ```
 
-**Example:**
+A function can have several parameters. Arguments are matched to them in order:
 
 ```py
-def greetings (name):
-    message = name + ', welcome to Python for Everyone!'
-    return message
+def describe(name, city):
+    print(f'{name} lives in {city}')
 
-print(greetings('Asabeneh'))
-
-def add_ten(num):
-    ten = 10
-    return num + ten
-print(add_ten(90))
-
-def square_number(x):
-    return x * x
-print(square_number(2))
-
-def area_of_circle (r):
-    PI = 3.14
-    area = PI * r ** 2
-    return area
-print(area_of_circle(10))
-
-def sum_of_numbers(n):
-    total = 0
-    for i in range(n+1):
-        total+=i
-    return total
-print(sum_of_numbers(10)) # 55
-print(sum_of_numbers(100)) # 5050
+describe('Amina', 'Kampala')
 ```
 
-- Two Parameter: A function may or may not have a parameter or parameters. A function may also have two or more parameters. If our function takes parameters we should call it with arguments. Let us check a function with two parameters:
-
-```py
-  # syntax
-  # Declaring a function
-  def function_name(para1, para2):
-    codes
-    codes
-  # Calling function
-  print(function_name(arg1, arg2))
+```text
+Amina lives in Kampala
 ```
 
-**Example:**
+## Returning a Value
+
+`return` sends a result back, so that we can store it or use it in another calculation:
 
 ```py
-def generate_full_name (first_name, last_name):
-    space = ' '
-    full_name = first_name + space + last_name
-    return full_name
-print('Full Name: ', generate_full_name('Asabeneh','Yetayeh'))
+def add(a, b):
+    return a + b
 
-def sum_two_numbers (num_one, num_two):
-    sum = num_one + num_two
-    return sum
-print('Sum of two numbers: ', sum_two_numbers(1, 9))
-
-def calculate_age (current_year, birth_year):
-    age = current_year - birth_year
-    return age 
-
-print('Age: ', calculate_age(2021, 1819))
-
-def weight_of_object (mass, gravity):
-    weight = str(mass * gravity)+ ' N' # the value has to be changed to a string first
-    return weight
-print('Weight of an object in Newtons: ', weight_of_object(100, 9.81))
+total = add(2, 3)
+print(total)          # 5
+print(add(10, 5) * 2) # 30
 ```
 
-### Passing Arguments with Key and Value
-
-If we pass the arguments with key and value, the order of the arguments does not matter.
+`return` also ends the function. No line after it runs:
 
 ```py
-# syntax
-# Declaring a function
-def function_name(para1, para2):
-    codes
-    codes
-# Calling function
-print(function_name(para1 = 'John', para2 = 'Doe')) # the order of arguments does not matter here
-```
-
-**Example:**
-
-```py
-def print_fullname(firstname, lastname):
-    space = ' '
-    full_name = firstname  + space + lastname
-    print(full_name)
-print_fullname(firstname = 'Asabeneh', lastname = 'Yetayeh')
-
-def add_two_numbers (num1, num2):
-    total = num1 + num2
-    return total
-print(add_two_numbers(num2 = 3, num1 = 2)) # Order does not matter 
-```
-
-### Function Returning a Value - Part 2
-
-If we do not return a value with a function, then our function is returning _None_ by default. To return a value with a function we use the keyword _return_ followed by the variable we are returning. We can return any kind of data types from a function.
-
-- Returning a string:
-**Example:**
-
-```py
-def print_name(firstname):
-    return firstname
-print_name('Asabeneh') # Asabeneh
-
-def print_full_name(firstname, lastname):
-    space = ' '
-    full_name = firstname  + space + lastname
-    return full_name
-print_full_name(firstname='Asabeneh', lastname='Yetayeh')
-```
-
-- Returning a number:
-
-**Example:**
-
-```py
-def add_two_numbers (num1, num2):
-    total = num1 + num2
-    return total
-print(add_two_numbers(2, 3))
-
-def calculate_age (current_year, birth_year):
-    age = current_year - birth_year
-    return age
-print('Age: ', calculate_age(2019, 1819))
-```
-
-- Returning a boolean:
-  **Example:**
-
-```py
-def is_even (n):
-    if n % 2 == 0:
-        return True    # return stops further execution of the function, similar to break 
+def is_even(number):
+    if number % 2 == 0:
+        return True
     return False
-print(is_even(10)) # True
-print(is_even(7)) # False
+
+print(is_even(10))  # True
+print(is_even(7))   # False
 ```
 
-- Returning a list:
-  **Example:**
+A function can return any data type, including a list:
 
 ```py
-def find_even_numbers(n):
+def find_evens(limit):
     evens = []
-    for i in range(n + 1):
-        if i % 2 == 0:
-            evens.append(i)
+    for number in range(limit + 1):
+        if is_even(number):
+            evens.append(number)
     return evens
-print(find_even_numbers(10))
+
+print(find_evens(10))  # [0, 2, 4, 6, 8, 10]
 ```
 
-### Function with Default Parameters
+This example also shows one of our functions calling another.
 
-Sometimes we pass default values to parameters, when we invoke the function. If we do not pass arguments when calling the function, their default values will be used.
+## Keyword Arguments
+
+If we name the arguments, the order does not matter:
 
 ```py
-# syntax
-# Declaring a function
-def function_name(param = value):
-    codes
-    codes
-# Calling function
-function_name()
-function_name(arg)
+describe(city='Entebbe', name='Sarah')
 ```
 
-**Example:**
-
-```py
-def greetings (name = 'Peter'):
-    message = name + ', welcome to Python for Everyone!'
-    return message
-print(greetings())
-print(greetings('Asabeneh'))
-
-def generate_full_name (first_name = 'Asabeneh', last_name = 'Yetayeh'):
-    space = ' '
-    full_name = first_name + space + last_name
-    return full_name
-
-print(generate_full_name())
-print(generate_full_name('David','Smith'))
-
-def calculate_age (birth_year,current_year = 2021):
-    age = current_year - birth_year
-    return age 
-print('Age: ', calculate_age(1821))
-
-def weight_of_object (mass, gravity = 9.81):
-    weight = str(mass * gravity)+ ' N' # the value has to be changed to string first
-    return weight
-print('Weight of an object in Newtons: ', weight_of_object(100)) # 9.81 - average gravity on Earth's surface
-print('Weight of an object in Newtons: ', weight_of_object(100, 1.62)) # gravity on the surface of the Moon
+```text
+Sarah lives in Entebbe
 ```
 
-### Arbitrary Number of Arguments
+## Default Values
 
-If we do not know the number of arguments we pass to our function, we can create a function which can take arbitrary number of arguments by adding \* before the parameter name.
+A default value is used when no argument is given:
 
 ```py
-# syntax
-# Declaring a function
-def function_name(*args):
-    codes
-    codes
-# Calling function
-function_name(param1, param2, param3,..)
+def weight(mass, gravity=9.81):
+    return mass * gravity
+
+print(weight(100))        # 981.0
+print(weight(100, 1.62))  # 162.0
 ```
 
-**Example:**
+Parameters with defaults must come after those without.
+
+## Any Number of Arguments
+
+`*args` collects extra arguments into a **tuple**:
 
 ```py
-def sum_all_nums(*nums):
+def add_all(*numbers):
     total = 0
-    for num in nums:
-        total += num     # same as total = total + num 
+    for number in numbers:
+        total += number
     return total
-print(sum_all_nums(2, 3, 5)) # 10
+
+print(add_all(2, 3))        # 5
+print(add_all(2, 3, 5, 7))  # 17
 ```
 
-### Default and Arbitrary Number of Parameters in Functions
+`**kwargs` collects extra keyword arguments into a **dictionary**:
 
 ```py
-def generate_groups (team,*args):
-    print(team)
-    for i in args:
-        print(i) 
-generate_groups('Team-1','Asabeneh','Brook','David','Eyob')
-```
-### Dictionary unpacking
+def show_details(**details):
+    for key, value in details.items():
+        print(f'{key}: {value}')
 
-You can call a function which has named arguments using a dictionary with matching key names. You do so using ``**``.
+show_details(name='Amina', age=25)
+```
+
+```text
+name: Amina
+age: 25
+```
+
+We can choose the names after `*` and `**`. Many programmers use `args` and `kwargs`. Use these only when you need them, because they hide what the function expects.
+
+## Unpacking Arguments
+
+When we **call** a function, `*` and `**` do the opposite. They unpack a list or dictionary into separate arguments:
 
 ```py
-# Define a function that takes two arguments: 'name' and 'location'
-def greet(name, location):
-    # Print a greeting message using the provided arguments
-    print("Hi there", name, "how is the weather in", location)
+numbers = [4, 6]
+print(add(*numbers))  # 10
 
-# Call the function using keyword arguments
-greet(name="Alice", location="New York")  
-# Output: Hi there Alice how is the weather in New York
-
-# Create a dictionary with keys matching the function's parameter names
-my_dict = {"name": "Alice", "location": "New York"}
-
-# Call the function using dictionary unpacking
-greet(**my_dict)  
-# The ** operator unpacks the dictionary, passing its key-value pairs 
-# as keyword arguments to the function.
-# Output: Hi there Alice how is the weather in New York
+person = {'name': 'Moses', 'city': 'Jinja'}
+describe(**person)
 ```
 
-### Arbitrary Number of Named Arguments
+```text
+10
+Moses lives in Jinja
+```
 
-You can also define a function to accept an arbitrary number of named arguments.
+The dictionary's keys must match the names of the parameters.
+
+## Passing a Function to a Function
+
+A function is a value too, so we can pass it to another function. Write its name **without** brackets:
 
 ```py
-def arbitrary_named_args(**args):
-    print("I received an arbitrary number of arguments, totaling", len(args))
-    print("They are provided as a dictionary in my function:", type(args))
-    print("Let's print them:")
-    for k, v in args.items():
-        print(" * key:", k, "value:", v)
+def square(number):
+    return number * number
+
+def apply(function, value):
+    return function(value)
+
+print(apply(square, 3))  # 9
 ```
 
-Generally avoid this unless required as it makes it harder to understand what the function accepts and does.
+You will use this idea again on Day 14.
 
-### Function as a Parameter of Another Function
+## Common Mistakes
+
+**1. Printing when you should return.** A function without `return` gives back `None`:
 
 ```py
-#You can pass functions around as parameters
-def square_number (n):
-    return n * n
-def do_something(f, x):
-    return f(x)
-print(do_something(square_number, 3)) # 9
+def add_wrong(a, b):
+    print(a + b)
+
+result = add_wrong(2, 3)
+print(result)
 ```
 
-🌕 You achieved quite a lot so far.  Keep going! You have just completed day 11 challenges and you are 11 steps a head in to your way to greatness. Now do some exercises for your brain and muscles.
+```text
+5
+None
+```
 
-## 💻 Exercises: Day 11
+**2. Forgetting the brackets.** `say_hello` is the function itself, and `say_hello()` runs it.
 
-### Exercises: Level 1
+**3. Using a variable outside its function.** A variable created inside a function exists only there. Return its value instead:
+
+```py
+def calculate():
+    answer = 42
+    return answer
+
+# print(answer)     # NameError
+print(calculate())  # 42
+```
+
+**4. Using a list as a default value.** The same list is reused in every call. Use `None` and create the list inside the function:
+
+```py
+def collect(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+print(collect('milk'))   # ['milk']
+print(collect('bread'))  # ['bread']
+```
+
+## Summary
+
+| Task | Code |
+| --- | --- |
+| Create a function | `def greet(name):` |
+| Call it | `greet('Amina')` |
+| Send back a result | `return total` |
+| Set a default | `def greet(name='Guest'):` |
+| Name the arguments | `describe(name='Amina', city='Kampala')` |
+| Accept any number | `def add_all(*numbers):` |
+| Accept any named arguments | `def show_details(**details):` |
+
+## Exercises
+
+### Level 1
 
 1. Declare a function _add_two_numbers_. It takes two parameters and it returns a sum.
 2. Area of a circle is calculated as follows: area = π x r x r. Write a function that calculates _area_of_circle_.
 3. Write a function called add_all_nums which takes arbitrary number of arguments and sums all the arguments. Check if all the list items are number types. If not do give a reasonable feedback.
-4. Temperature in °C can be converted to °F using this formula: °F = (°C x 9/5) + 32. Write a function which converts °C to °F, _convert_celsius_to-fahrenheit_.
-5. Write a function called check-season, it takes a month parameter and returns the season: Autumn, Winter, Spring or Summer.
+4. Temperature in °C can be converted to °F using this formula: °F = (°C x 9/5) + 32. Write a function which converts °C to °F, _convert_celsius_to_fahrenheit_.
+5. Write a function called check_season, it takes a month parameter and returns the season: Autumn, Winter, Spring or Summer.
 6. Write a function called calculate_slope which return the slope of a linear equation
 7. Quadratic equation is calculated as follows: ax² + bx + c = 0. Write a function which calculates solution set of a quadratic equation, _solve_quadratic_eqn_.
 8. Declare a function named print_list. It takes a list as a parameter and it prints out each element of the list.
@@ -463,7 +307,7 @@ print(sum_of_numbers(100)) # 5050
 14. Declare a function named sum_of_odds. It takes a number parameter and it adds all the odd numbers in that range.
 15. Declare a function named sum_of_even. It takes a number parameter and it adds all the even numbers in that - range.
 
-### Exercises: Level 2
+### Level 2
 
 1. Declare a function named evens_and_odds . It takes a positive integer as parameter and it counts number of evens and odds in the number.
 
@@ -493,7 +337,7 @@ print(sum_of_numbers(100)) # 5050
    ```
 
 
-### Exercises: Level 3
+### Level 3
 
 1. Write a function called is_prime, which checks if a number is prime.
 1. Write a functions which checks if all items are unique in the list.
@@ -503,7 +347,5 @@ print(sum_of_numbers(100)) # 5050
 
 - Create a function called the most_spoken_languages in the world. It should return 10 or 20 most spoken languages in the world in descending order
 - Create a function called the most_populated_countries. It should return 10 or 20 most populated countries in descending order.
-
-🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 10](../10_Day_Loops/10_loops.md) | [Day 12 >>](../12_Day_Modules/12_modules.md)

@@ -1,264 +1,180 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 3 - Operators</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-</div>
+# Day 3 - Operators
 
 [<< Day 2](../02_Day_Variables_builtin_functions/02_variables_builtin_functions.md) | [Day 4 >>](../04_Day_Strings/04_strings.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 3](#-day-3)
-  - [Boolean](#boolean)
-  - [Operators](#operators)
-    - [Assignment Operators](#assignment-operators)
-    - [Arithmetic Operators:](#arithmetic-operators)
-    - [Comparison Operators](#comparison-operators)
-    - [Logical Operators](#logical-operators)
-  - [💻 Exercises - Day 3](#-exercises---day-3)
+- [Booleans](#booleans)
+- [Arithmetic Operators](#arithmetic-operators)
+- [Solving Problems with Operators](#solving-problems-with-operators)
+- [Assignment Operators](#assignment-operators)
+- [Comparison Operators](#comparison-operators)
+- [Logical Operators](#logical-operators)
+- [Checking with in and is](#checking-with-in-and-is)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-# 📘 Day 3
+An operator is a symbol or word that works on values. In `3 + 2`, the operator is `+`.
 
-## Boolean
+## Booleans
 
-A boolean data type represents one of the two values: _True_ or _False_. The use of these data types will be clear once we start using the comparison operator. The first letter **T** for True and **F** for False should be capital unlike JavaScript.
-**Example: Boolean Values**
+A boolean is a value that is either `True` or `False`. The first letter must be a capital. You will get booleans whenever you compare values.
 
-```py
-print(True)
-print(False)
-```
+## Arithmetic Operators
 
-## Operators
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `+` | Add | `7 + 2` | `9` |
+| `-` | Subtract | `7 - 2` | `5` |
+| `*` | Multiply | `7 * 2` | `14` |
+| `/` | Divide | `7 / 2` | `3.5` |
+| `//` | Divide and round down | `7 // 2` | `3` |
+| `%` | Remainder (modulus) | `7 % 2` | `1` |
+| `**` | Power | `7 ** 2` | `49` |
 
-Python language supports several types of operators. In this section, we will focus on few of them.
-
-### Assignment Operators
-
-Assignment operators are used to assign values to variables. Let us take = as an example. Equal sign in mathematics shows that two values are equal, however in Python it means we are storing a value in a certain variable and we call it assignment or a assigning value to a variable. The table below shows the different types of python assignment operators, taken from [w3school](https://www.w3schools.com/python/python_operators.asp).
-
-![Assignment Operators](../images/assignment_operators.png)
-
-### Arithmetic Operators:
-
-- Addition(+): a + b
-- Subtraction(-): a - b
-- Multiplication(*): a * b
-- Division(/): a / b
-- Modulus(%): a % b
-- Floor division(//): a // b
-- Exponentiation(**): a ** b
-
-![Arithmetic Operators](../images/arithmetic_operators.png)
-
-**Example:Integers**
+Division with `/` always gives a float, even when it divides exactly:
 
 ```py
-# Arithmetic Operations in Python
-# Integers
-
-print('Addition: ', 1 + 2)        # 3
-print('Subtraction: ', 2 - 1)     # 1
-print('Multiplication: ', 2 * 3)  # 6
-print ('Division: ', 4 / 2)       # 2.0  Division in Python gives floating number
-print('Division: ', 6 / 2)        # 3.0         
-print('Division: ', 7 / 2)        # 3.5
-print('Division without the remainder: ', 7 // 2)   # 3,  gives without the floating number or without the remaining
-print ('Division without the remainder: ',7 // 3)   # 2
-print('Modulus: ', 3 % 2)         # 1, Gives the remainder
-print('Exponentiation: ', 2 ** 3) # 8 it means 2 * 2 * 2
+print(6 / 2)   # 3.0
+print(6 // 2)  # 3
 ```
 
-**Example:Floats**
+The remainder operator is useful for checking whether a number divides exactly. An even number has remainder 0 when divided by 2:
 
 ```py
-# Floating numbers
-print('Floating Point Number, PI', 3.14)
-print('Floating Point Number, gravity', 9.81)
+print(10 % 2)  # 0
+print(11 % 2)  # 1
 ```
 
-**Example:Complex numbers**
+Python follows the usual order of operations. Use brackets to make the order clear:
 
 ```py
-# Complex numbers
-print('Complex number: ', 1 + 1j)
-print('Multiplying complex numbers: ',(1 + 1j) * (1 - 1j))
+print(2 + 3 * 4)    # 14
+print((2 + 3) * 4)  # 20
 ```
 
-Let's declare a variable and assign a number data type. I am going to use single character variable but remember do not develop a habit of declaring such types of variables. Variable names should be all the time mnemonic.
+## Solving Problems with Operators
 
-**Example:**
-
-```python
-# Declaring the variable at the top first
-
-a = 3 # a is a variable name and 3 is an integer data type
-b = 2 # b is a variable name and 3 is an integer data type
-
-# Arithmetic operations and assigning the result to a variable
-total = a + b
-diff = a - b
-product = a * b
-division = a / b
-remainder = a % b
-floor_division = a // b
-exponential = a ** b
-
-# I should have used sum instead of total but sum is a built-in function - try to avoid overriding built-in functions
-print(total) # if you do not label your print with some string, you never know where the result is coming from
-print('a + b = ', total)
-print('a - b = ', diff)
-print('a * b = ', product)
-print('a / b = ', division)
-print('a % b = ', remainder)
-print('a // b = ', floor_division)
-print('a ** b = ', exponential)
-```
-
-**Example:**
+Give each value a name, then calculate:
 
 ```py
-print('== Addition, Subtraction, Multiplication, Division, Modulus ==')
-
-# Declaring values and organizing them together
-num_one = 3
-num_two = 4
-
-# Arithmetic operations
-total = num_one + num_two
-diff = num_two - num_one
-product = num_one * num_two
-div = num_two / num_one
-remainder = num_two % num_one
-
-# Printing values with label
-print('total: ', total)
-print('difference: ', diff)
-print('product: ', product)
-print('division: ', div)
-print('remainder: ', remainder)
-```
-
-Let us start connecting the dots and start making use of what we already know to calculate (area, volume,density,  weight, perimeter, distance, force).
-
-**Example:**
-
-```py
-# Calculating area of a circle
-radius = 10                                 # radius of a circle
-area_of_circle = 3.14 * radius ** 2         # two * sign means exponent or power
-print('Area of a circle:', area_of_circle)
-
-# Calculating area of a rectangle
+# Area of a rectangle
 length = 10
 width = 20
-area_of_rectangle = length * width
-print('Area of rectangle:', area_of_rectangle)
+area = length * width
+print('Area:', area)  # Area: 200
 
-# Calculating a weight of an object
+# Area of a circle
+radius = 10
+area_of_circle = 3.14 * radius ** 2
+print('Area of circle:', area_of_circle)  # Area of circle: 314.0
+
+# Weight of an object
 mass = 75
 gravity = 9.81
 weight = mass * gravity
-print(weight, 'N')                         # Adding unit to the weight
-
-# Calculate the density of a liquid
-mass = 75 # in Kg
-volume = 0.075 # in cubic meter
-density = mass / volume # 1000 Kg/m^3
-print(density, 'Kg/m^3') # Adding unit to the density
-
+print('Weight:', weight, 'N')  # Weight: 735.75 N
 ```
 
-### Comparison Operators
+## Assignment Operators
 
-In programming we compare values, we use comparison operators to compare two values. We check if a value is greater or less or equal to other value. The following table shows Python comparison operators which was taken from [w3shool](https://www.w3schools.com/python/python_operators.asp).
-
-![Comparison Operators](../images/comparison_operators.png)
-**Example: Comparison Operators**
+`=` stores a value. To update a variable using its current value, combine `=` with an arithmetic operator:
 
 ```py
-print(3 > 2)     # True, because 3 is greater than 2
-print(3 >= 2)    # True, because 3 is greater than 2
-print(3 < 2)     # False,  because 3 is greater than 2
-print(2 < 3)     # True, because 2 is less than 3
-print(2 <= 3)    # True, because 2 is less than 3
-print(3 == 2)    # False, because 3 is not equal to 2
-print(3 != 2)    # True, because 3 is not equal to 2
-print(len('mango') == len('avocado'))  # False
-print(len('mango') != len('avocado'))  # True
-print(len('mango') < len('avocado'))   # True
-print(len('milk') != len('meat'))      # False
-print(len('milk') == len('meat'))      # True
-print(len('tomato') == len('potato'))  # True
-print(len('python') > len('dragon'))   # False
+score = 10
+score += 5     # same as score = score + 5
+print(score)   # 15
 
+score -= 3     # same as score = score - 3
+print(score)   # 12
 
-# Comparing something gives either a True or False
-
-print('True == True: ', True == True)
-print('True == False: ', True == False)
-print('False == False:', False == False)
+score *= 2     # same as score = score * 2
+print(score)   # 24
 ```
 
-In addition to the above comparison operator Python uses:
+The same pattern works for `/=`, `//=`, `%=` and `**=`.
 
-- _is_: Returns true if both variables are the same object(x is y)
-- _is not_: Returns true if both variables are not the same object(x is not y)
-- _in_: Returns True if the queried list contains a certain item(x in y)
-- _not in_: Returns True if the queried list doesn't have a certain item(x not in y)
+## Comparison Operators
+
+A comparison always gives `True` or `False`:
+
+| Operator | Meaning | Example | Result |
+| --- | --- | --- | --- |
+| `==` | Equal to | `3 == 2` | `False` |
+| `!=` | Not equal to | `3 != 2` | `True` |
+| `>` | Greater than | `3 > 2` | `True` |
+| `<` | Less than | `3 < 2` | `False` |
+| `>=` | Greater than or equal to | `3 >= 3` | `True` |
+| `<=` | Less than or equal to | `3 <= 2` | `False` |
+
+```py
+print(len('mango') == len('avocado'))  # False
+print(len('tomato') == len('potato'))  # True
+```
+
+## Logical Operators
+
+Logical operators combine conditions:
+
+- `and` is `True` only when both sides are `True`.
+- `or` is `True` when at least one side is `True`.
+- `not` turns `True` into `False`, and `False` into `True`.
+
+```py
+age = 20
+has_ticket = False
+
+print(age >= 18 and has_ticket)  # False
+print(age >= 18 or has_ticket)   # True
+print(not has_ticket)            # True
+```
+
+## Checking with in and is
+
+`in` checks whether a value is inside another one:
+
+```py
+print('a' in 'Kampala')          # True
+print('z' in 'Kampala')          # False
+print('mango' not in ['banana']) # True
+```
+
+`is` checks whether two names refer to the same object, not whether their values are equal. For now, use it only with `None`, the value that means "nothing":
+
+```py
+result = None
+print(result is None)  # True
+```
+
+## Common Mistakes
+
+**1. Mixing up `=` and `==`.** `=` stores a value, and `==` compares two values.
+
+**2. Using `is` to compare values.** Two lists can be equal and still be different objects:
 
 ```py
 list_one = [1, 2, 3]
 list_two = [1, 2, 3]
-print('list_one == list_two:', list_one == list_two)         # True - the values are the same
-print('list_one is list_two:', list_one is list_two)         # False - they are two different objects
-print('list_one is not list_two:', list_one is not list_two) # True
-result = None
-print('result is None:', result is None)  # True - use "is" to check for None
-print('A in Asabeneh', 'A' in 'Asabeneh') # True - A found in the string
-print('B not in Asabeneh', 'B' in 'Asabeneh') # False - there is no uppercase B
-print('coding' in 'coding for all') # True - because coding for all has the word coding
-print('a in an:', 'a' in 'an')      # True
-print('4 == 2 ** 2:', 4 == 2 ** 2)  # True
+
+print(list_one == list_two)  # True
+print(list_one is list_two)  # False
 ```
 
-Use `==` to compare values such as numbers and strings. Use `is` only to check whether two names refer to the same object, most often `None`.
+**3. Using `x` or `^`.** Multiply with `*` and find powers with `**`.
 
-### Logical Operators
+## Summary
 
-Unlike other programming languages python uses keywords _and_, _or_ and _not_ for logical operators. Logical operators are used to combine conditional statements:
+| Task | Operators |
+| --- | --- |
+| Calculate | `+` `-` `*` `/` `//` `%` `**` |
+| Store or update | `=` `+=` `-=` `*=` `/=` |
+| Compare | `==` `!=` `>` `<` `>=` `<=` |
+| Combine conditions | `and` `or` `not` |
+| Check membership | `in` `not in` |
+| Check for `None` | `is None` `is not None` |
 
-![Logical Operators](../images/logical_operators.png)
-
-```py
-print(3 > 2 and 4 > 3) # True - because both statements are true
-print(3 > 2 and 4 < 3) # False - because the second statement is false
-print(3 < 2 and 4 < 3) # False - because both statements are false
-print('True and True: ', True and True)
-print(3 > 2 or 4 > 3)  # True - because both statements are true
-print(3 > 2 or 4 < 3)  # True - because one of the statements is true
-print(3 < 2 or 4 < 3)  # False - because both statements are false
-print('True or False:', True or False)
-print(not 3 > 2)     # False - because 3 > 2 is true, then not True gives False
-print(not True)      # False - Negation, the not operator turns true to false
-print(not False)     # True
-print(not not True)  # True
-print(not not False) # False
-
-```
-
-🌕 You have boundless energy. You have just completed day 3 challenges and you are three steps ahead on your way to greatness. Now do some exercises for your brain and your muscles.
-
-## 💻 Exercises - Day 3
+## Exercises
 
 1. Declare your age as integer variable
 2. Declare your height as a float variable
@@ -294,7 +210,7 @@ The perimeter of the triangle is 12
 17. Even numbers are divisible by 2 and the remainder is zero. How do you check if a number is even or not using python?
 18. Check if the floor division of 7 by 3 is equal to the int converted value of 2.7.
 19. Check if type of '10' is equal to type of 10
-20. Check if int('9.8') is equal to 10
+20. Check if int(float('9.8')) is equal to 10
 21. Write a script that prompts the user to enter hours and rate per hour. Calculate pay of the person?
 
 ```py
@@ -319,7 +235,5 @@ You have lived for 3153600000 seconds.
 4 1 4 16 64
 5 1 5 25 125
 ```
-
-🎉 CONGRATULATIONS ! 🎉
 
 [<< Day 2](../02_Day_Variables_builtin_functions/02_variables_builtin_functions.md) | [Day 4 >>](../04_Day_Strings/04_strings.md)
