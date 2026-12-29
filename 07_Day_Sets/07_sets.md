@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- create a set and use it to remove duplicates
+- add and remove items
+- find what two groups share and how they differ
+- check whether one group is inside another
+
+**In this lesson:**
+
 - [Creating a Set](#creating-a-set)
 - [Adding Items](#adding-items)
 - [Removing Items](#removing-items)
@@ -39,6 +48,8 @@ unique_ages = set(ages)
 print(unique_ages)       # {24, 19, 22}
 print(len(unique_ages))  # 3
 ```
+
+**Try it:** a visitors' book contains `['Amina', 'Moses', 'Amina', 'John', 'Moses']`. How many different people visited? (3)
 
 ## Adding Items
 
@@ -113,21 +124,25 @@ Each symbol has a method that does the same job:
 
 All of these create a new set and leave the originals unchanged.
 
+**Try it:** Amina, Moses and Sarah came to class on Monday. Moses and John came on Tuesday. Find who came on both days, who came only on Monday, and how many different learners came. (`{'Moses'}`, `{'Amina', 'Sarah'}`, 4)
+
 ## Subsets, Supersets and Disjoint Sets
 
 ```py
-numbers = {1, 2, 3, 4, 5, 6}
-evens = {2, 4, 6}
-odds = {1, 3, 5}
+learners = {'Amina', 'Moses', 'Sarah', 'John'}
+prefects = {'Amina', 'John'}
+monitors = {'Moses'}
 
-print(evens.issubset(numbers))    # True
-print(numbers.issuperset(evens))  # True
-print(evens.isdisjoint(odds))     # True
+print(prefects.issubset(learners))    # True
+print(learners.issuperset(prefects))  # True
+print(prefects.isdisjoint(monitors))  # True
 ```
 
 - **Subset:** all its items are in the other set.
 - **Superset:** it contains all the items of the other set.
 - **Disjoint:** the two sets have no items in common.
+
+**Try it:** an exam needs `{'pen', 'ruler', 'calculator'}`. A learner's bag contains `{'pen', 'ruler', 'book'}`. Does the learner have everything? What is missing? (False, `{'calculator'}`)
 
 ## Common Mistakes
 
@@ -138,7 +153,7 @@ print(type({}))     # <class 'dict'>
 print(type(set()))  # <class 'set'>
 ```
 
-**2. Using an index.** `numbers[0]` raises a `TypeError`, because sets have no positions. To use indexes, convert the set to a list first.
+**2. Using an index.** `learners[0]` raises a `TypeError`, because sets have no positions. To use indexes, convert the set to a list first.
 
 **3. Putting a list inside a set.** Items in a set must be immutable, so use a tuple instead of a list:
 
@@ -194,5 +209,10 @@ ages = [22, 19, 24, 25, 26, 24, 25, 24]
 1. Convert the ages to a set and compare the length of the list and the set, which one is bigger?
 2. Explain the difference between the following data types: string, list, tuple and set
 3. _I am a teacher and I love to inspire and teach people._ How many unique words have been used in the sentence? Use the split methods and set to get the unique words.
+
+### Real-Life Practice
+
+1. One shop sells sugar, rice, soap and salt. Another sells soap, salt and milk. Find the items sold in both shops, the items sold only in the second shop, and the number of different items. (soap and salt, milk, 5)
+2. A clinic wants to send one message to each patient, but its list has repeated numbers: `['0772000001', '0701000002', '0772000001', '0758000003', '0701000002']`. How many messages should it send? How many repeated numbers are removed? (3, 2)
 
 [<< Day 6](../06_Day_Tuples/06_tuples.md) | [Day 8 >>](../08_Day_Dictionaries/08_dictionaries.md)

@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- pass a function to another function
+- process lists with `map()`, `filter()` and `reduce()`
+- write a function that creates another function
+- add behaviour to a function with a decorator
+
+**In this lesson:**
+
 - [Passing a Function](#passing-a-function)
 - [Map](#map)
 - [Filter](#filter)
@@ -39,15 +48,17 @@ print(speak(whisper, 'Hello'))  # hello
 `map()` runs a function on every item. Use `list()` to see the results:
 
 ```py
-numbers = [1, 2, 3, 4, 5]
+prices = [2000, 3500, 5000]
 
-def square(number):
-    return number ** 2
+def add_delivery(price):
+    return price + 1000
 
-print(list(map(square, numbers)))              # [1, 4, 9, 16, 25]
-print(list(map(lambda n: n ** 2, numbers)))    # [1, 4, 9, 16, 25]
+print(list(map(add_delivery, prices)))         # [3000, 4500, 6000]
+print(list(map(lambda p: p + 1000, prices)))   # [3000, 4500, 6000]
 print(list(map(int, ['10', '20', '30'])))      # [10, 20, 30]
 ```
+
+**Try it:** the temperatures on three days were `[25, 30, 18]` °C. Use `map()` to change them to °F. Multiply by 9, divide by 5, and add 32. (`[77.0, 86.0, 64.4]`)
 
 ## Filter
 
@@ -57,10 +68,12 @@ print(list(map(int, ['10', '20', '30'])))      # [10, 20, 30]
 names = ['Amina', 'Moses', 'Jo', 'Al']
 
 print(list(filter(lambda name: len(name) > 2, names)))  # ['Amina', 'Moses']
-print(list(filter(lambda n: n % 2 == 0, numbers)))      # [2, 4]
+print(list(filter(lambda price: price > 3000, prices))) # [3500, 5000]
 ```
 
 A list comprehension can do the same jobs as `map()` and `filter()`, and many programmers find it easier to read.
+
+**Try it:** keep only the phone numbers that start with `077`: `['0772000001', '0701000002', '0778000003']`. (the first and the third)
 
 ## Reduce
 
@@ -69,11 +82,11 @@ A list comprehension can do the same jobs as `map()` and `filter()`, and many pr
 ```py
 from functools import reduce
 
-product = reduce(lambda a, b: a * b, numbers)
-print(product)  # 120
+total = reduce(lambda a, b: a + b, prices)
+print(total)  # 10500
 ```
 
-It works in steps: `1 * 2 = 2`, then `2 * 3 = 6`, then `6 * 4 = 24`, then `24 * 5 = 120`. For adding, `sum()` is simpler.
+It works in steps: `2000 + 3500 = 5500`, then `5500 + 5000 = 10500`. For adding, `sum()` is simpler. `reduce()` is useful when there is no ready-made function for the job.
 
 ## Returning a Function
 
@@ -93,6 +106,8 @@ print(triple(5))  # 15
 ```
 
 `make_multiplier()` has finished, but `multiply` still remembers its `factor`. An inner function that remembers values from the function around it is called a **closure**.
+
+**Try it:** write `make_discount(percent)`, which returns a function that lowers a price by that percentage. Use it to create `ten_off`. `ten_off(20000)` should give 18000.0.
 
 ## Decorators
 
@@ -162,17 +177,19 @@ def message():
 print(message())  # ['LEARN', 'PYTHON']
 ```
 
+**Try it:** write a decorator that puts `UGX ` before the value a function returns. Use it on a function that returns 5000. (UGX 5000)
+
 ## Common Mistakes
 
-**1. Calling the function while passing it.** `map(square, numbers)` passes the function. `map(square(), numbers)` tries to run it first and fails.
+**1. Calling the function while passing it.** `map(add_delivery, prices)` passes the function. `map(add_delivery(), prices)` tries to run it first and fails.
 
 **2. Using a `map()` or `filter()` result twice.** It can be used only once, so store it as a list if you need it again:
 
 ```py
-squares = map(square, [1, 2])
+new_prices = map(add_delivery, prices)
 
-print(list(squares))  # [1, 4]
-print(list(squares))  # []
+print(list(new_prices))  # [3000, 4500, 6000]
+print(list(new_prices))  # []
 ```
 
 **3. Forgetting to return in a wrapper.** Without `return`, the decorated function gives back `None`.
@@ -228,5 +245,10 @@ numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
    - Sort countries by name, by capital, by population
    - Sort out the ten most spoken languages by location.
    - Sort out the ten most populated countries.
+
+### Real-Life Practice
+
+1. Three workers sold `[('Amina', 45000), ('Moses', 30000), ('Sarah', 60000)]`. Use `filter()` to keep those who sold at least 40000, `map()` to get their names, and `reduce()` or `sum()` to find the total of their sales. (`['Amina', 'Sarah']`, 105000)
+2. Write a decorator `check_amount` for functions that take one amount. If the amount is zero or less, return `'Invalid amount'` without running the function. Use it on a `deposit(amount)` function and test it with 5000 and -200.
 
 [<< Day 13](../13_Day_List_comprehension/13_list_comprehension.md) | [Day 15 >>](../15_Day_Python_type_errors/15_python_type_errors.md)

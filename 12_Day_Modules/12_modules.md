@@ -4,6 +4,14 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- put your functions in a module and use them in another file
+- import a whole module or only what you need
+- use common built-in modules such as `math`, `random` and `statistics`
+
+**In this lesson:**
+
 - [Creating a Module](#creating-a-module)
 - [Importing a Module](#importing-a-module)
 - [Importing Only What You Need](#importing-only-what-you-need)
@@ -31,6 +39,8 @@ def sum_two_nums(num1, num2):
 ```
 
 Create a second file named `main.py` in the **same folder**. The rest of the examples go in `main.py`.
+
+**Try it:** add a function `percentage(part, whole)` to `mymodule.py`. Import it in `main.py` and find 45 as a percentage of 60. (75.0)
 
 ## Importing a Module
 
@@ -149,6 +159,8 @@ python welcome.py Amina
 
 `sys.argv[0]` is the file name, so the first extra word is at index 1.
 
+**Try it:** a school takes 130 learners on a trip in buses that carry 62 each. Use `math` to find how many buses it needs. Then use `random` to roll two dice and print their total. (3 buses)
+
 ## Exploring a Module
 
 In the Python shell, `dir(math)` lists everything in the module and `help(math.sqrt)` explains one function.
@@ -224,5 +236,11 @@ print(rgb_color_gen())
 
 1. Call your function shuffle_list, it takes a list as a parameter and it returns a shuffled list
 1. Write a function which returns an array of seven random numbers in a range of 0-9. All the numbers must be unique.
+
+### Real-Life Practice
+
+1. Create a module `shop.py` with two functions: `add_vat(price)`, which adds 18 percent, and `get_change(price, paid)`. Use both in another file. Test a price of 10000, and change from 20000 for a price of 11800. (11800.0, 8200)
+2. Eight customers enter a prize draw. Store their names in a list and choose three different winners at random.
+3. The rainfall over five days was 12, 0, 5, 20 and 3 mm. Use `statistics` to find the mean and the median. (8, 5)
 
 [<< Day 11](../11_Day_Functions/11_functions.md) | [Day 13 >>](../13_Day_List_comprehension/13_list_comprehension.md)

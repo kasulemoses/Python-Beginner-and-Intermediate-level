@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- build a list from another list on one line
+- keep only the items you need
+- write a small lambda function
+- sort records by any value
+
+**In this lesson:**
+
 - [List Comprehension](#list-comprehension)
 - [Filtering with if](#filtering-with-if)
 - [Choosing a Value with if and else](#choosing-a-value-with-if-and-else)
@@ -18,24 +27,26 @@ Both topics are shorter ways to write code you already know: a loop that builds 
 
 ## List Comprehension
 
-Here is a loop that builds a list of squares:
+A shop raises every price by 500 shillings. Here is a loop that builds the new list:
 
 ```py
-squares = []
-for number in range(1, 6):
-    squares.append(number ** 2)
+prices = [2000, 3500, 5000]
 
-print(squares)  # [1, 4, 9, 16, 25]
+new_prices = []
+for price in prices:
+    new_prices.append(price + 500)
+
+print(new_prices)  # [2500, 4000, 5500]
 ```
 
 A list comprehension does the same on one line:
 
 ```py
-squares = [number ** 2 for number in range(1, 6)]
-print(squares)  # [1, 4, 9, 16, 25]
+new_prices = [price + 500 for price in prices]
+print(new_prices)  # [2500, 4000, 5500]
 ```
 
-Read it as "give me `number ** 2` for each `number` in the range". The pattern is `[expression for item in items]`.
+Read it as "give me `price + 500` for each `price` in `prices`". The pattern is `[expression for item in items]`.
 
 It works with any collection:
 
@@ -47,16 +58,20 @@ print([letter for letter in 'Hello'])     # ['H', 'e', 'l', 'l', 'o']
 print([(n, n * 10) for n in range(1, 4)]) # [(1, 10), (2, 20), (3, 30)]
 ```
 
+**Try it:** three items cost 10, 25 and 40 dollars. Use an example rate of 3700 shillings for one dollar to build a list of prices in shillings. (`[37000, 92500, 148000]`)
+
 ## Filtering with if
 
 Add `if` at the end to keep only some items:
 
 ```py
-numbers = [-8, -3, 0, 1, 4, 6, 7]
+marks = [45, 82, 67, 30, 91]
 
-print([n for n in numbers if n % 2 == 0])            # [-8, 0, 4, 6]
-print([n for n in numbers if n % 2 == 0 and n > 0])  # [4, 6]
+print([mark for mark in marks if mark >= 50])                # [82, 67, 91]
+print([mark for mark in marks if mark >= 50 and mark < 80])  # [67]
 ```
+
+**Try it:** phones cost `[450000, 1200000, 380000, 900000]` shillings. List the ones below 500000. (`[450000, 380000]`)
 
 ## Choosing a Value with if and else
 
@@ -117,6 +132,8 @@ print(by_mark)  # [('Moses', 65), ('Amina', 72), ('Sarah', 90)]
 ```
 
 You will use lambdas again on Day 14 with `map()` and `filter()`.
+
+**Try it:** sort `[('milk', 2000), ('eggs', 15000), ('bread', 5000)]` by price, with the most expensive first. Hint: `sorted()` also accepts `reverse=True`. (eggs, bread, milk)
 
 ## Common Mistakes
 
@@ -187,5 +204,10 @@ You will use lambdas again on Day 14 with `map()` and `filter()`.
    ['Asabeneh Yetayeh', 'David Smith', 'Donald Trump', 'Bill Gates']
    ```
 7. Write a lambda function which can solve a slope or y-intercept of linear functions.
+
+### Real-Life Practice
+
+1. Get the usernames from `['amina@example.com', 'moses@example.com']`. (`['amina', 'moses']`)
+2. A shop's stock is `{'sugar': 15, 'soap': 0, 'rice': 4}`. Build a list of the items that are finished. Hint: loop through `stock.items()`. (`['soap']`)
 
 [<< Day 12](../12_Day_Modules/12_modules.md) | [Day 14 >>](../14_Day_Higher_order_functions/14_higher_order_functions.md)

@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- repeat an action for every item in a collection
+- repeat an action while a condition is true
+- build a total or a count with a loop
+- stop a loop early or skip an item
+
+**In this lesson:**
+
 - [For Loop](#for-loop)
 - [Looping through a Dictionary](#looping-through-a-dictionary)
 - [Range](#range)
@@ -52,6 +61,8 @@ i
 !
 ```
 
+**Try it:** print a greeting, such as `Welcome, Amina`, for each of three friends in a list.
+
 ## Looping through a Dictionary
 
 A plain loop gives the keys. Use `items()` to get the keys and values together:
@@ -97,6 +108,8 @@ print(list(range(0, 11, 2)))  # [0, 2, 4, 6, 8, 10]
 print(list(range(5, 0, -1)))  # [5, 4, 3, 2, 1]
 ```
 
+**Try it:** print the 7 times table from 1 to 12. The last line should be `7 x 12 = 84`.
+
 ## Enumerate and Zip
 
 Use `enumerate()` when you need the index as well as the item:
@@ -135,15 +148,18 @@ Moses scored 75
 Create a variable before the loop, then update it each time round:
 
 ```py
+sales = [12000, 8500, 30000]
 total = 0
 
-for number in range(1, 6):
-    total += number
+for sale in sales:
+    total += sale
 
-print(total)  # 15
+print(total)  # 50500
 ```
 
 `print(total)` is not indented, so it runs once, after the loop has finished.
+
+**Try it:** a rider's fares are `[2000, 3000, 5000, 2000]`. Use a loop to find the total, and to count the fares above 2500. (12000, 2)
 
 ## While Loop
 
@@ -162,6 +178,8 @@ while count < 3:
 ```
 
 The condition is checked before each repeat. `count += 1` is important: without it, `count` would stay at 0 and the loop would never end.
+
+**Try it:** you save 15000 shillings every week. Use a `while` loop to find how many weeks it takes to reach at least 100000. (7)
 
 ## Break and Continue
 
@@ -188,23 +206,25 @@ continue: 4
 continue: 5
 ```
 
+**Try it:** search for `'sugar'` in `['soap', 'sugar', 'rice']`. Print its index and stop as soon as you find it. (1)
+
 ## Nested Loops
 
 A loop can go inside another loop. The inner loop runs completely for each repeat of the outer loop:
 
 ```py
 for row in range(1, 3):
-    for column in range(1, 4):
-        print(f'row {row}, column {column}')
+    for seat in range(1, 4):
+        print(f'row {row}, seat {seat}')
 ```
 
 ```text
-row 1, column 1
-row 1, column 2
-row 1, column 3
-row 2, column 1
-row 2, column 2
-row 2, column 3
+row 1, seat 1
+row 1, seat 2
+row 1, seat 3
+row 2, seat 1
+row 2, seat 2
+row 2, seat 3
 ```
 
 `print()` normally ends with a new line. Use `end` to stay on the same line:
@@ -347,5 +367,11 @@ The sum of all numbers is 5050.
    1. What are the total number of languages in the data
    2. Find the ten most spoken languages from the data
    3. Find the 10 most populated countries in the world
+
+### Real-Life Practice
+
+1. Print a receipt from `{'bread': 5000, 'milk': 2000, 'eggs': 15000}`, with one item on each line and the total at the end. (22000)
+2. Write a program that gives a user three chances to type the PIN `4321`. Stop when it is correct. After three wrong attempts, print `Account locked`.
+3. A town has 5000 people and grows by 3 percent every year. After how many years does it have more than 6000 people? (7)
 
 [<< Day 9](../09_Day_Conditionals/09_conditionals.md) | [Day 11 >>](../11_Day_Functions/11_functions.md)

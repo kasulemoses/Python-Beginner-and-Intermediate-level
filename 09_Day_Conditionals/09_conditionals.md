@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- make a program choose between two or more actions
+- combine conditions
+- put conditions in the correct order
+- find common mistakes in conditions
+
+**In this lesson:**
+
 - [If](#if)
 - [If Else](#if-else)
 - [If Elif Else](#if-elif-else)
@@ -46,6 +55,8 @@ else:
 You are too young to vote
 ```
 
+**Try it:** a shop gives a 10 percent discount on a bill of 30000 shillings or more. Write a program that prints the amount to pay. Test it with 35000 and 20000. (31500.0, 20000)
+
 ## If Elif Else
 
 Use `elif` when there are more than two choices. Python checks the conditions from top to bottom and runs **only the first one that is `True`**:
@@ -66,6 +77,8 @@ Warm
 ```
 
 You can use as many `elif` parts as you need. The `else` part is optional.
+
+**Try it:** a rider charges 2000 shillings for up to 2 km, 3500 for up to 5 km, and 6000 for longer journeys. Print the fare for 4 km. (3500)
 
 ## Combining Conditions
 
@@ -114,24 +127,27 @@ if 'mango' in fruits:
 We have mangoes
 ```
 
+**Try it:** a login is accepted only if the username is `'admin'` and the password is `'mango26'`. Test your program with a correct and an incorrect password.
+
 ## Nested Conditions
 
 A conditional can go inside another one. Each level is indented further:
 
 ```py
-number = 8
+paid_fees = True
+has_id = False
 
-if number > 0:
-    if number % 2 == 0:
-        print('Positive and even')
+if paid_fees:
+    if has_id:
+        print('Enter the exam room')
     else:
-        print('Positive and odd')
+        print('Bring your ID card')
 else:
-    print('Zero or negative')
+    print('Pay the fees first')
 ```
 
 ```text
-Positive and even
+Bring your ID card
 ```
 
 Nested code is harder to read. When you can, use `and` instead.
@@ -276,5 +292,11 @@ Enter number two: 3
 ```py
     Moses Okello lives in Uganda. He is married.
 ```
+
+### Real-Life Practice
+
+1. A customer has 50000 shillings on a mobile money account. Withdrawing money costs 1000 shillings. Write a program that checks the PIN first, then checks that the balance covers the amount and the charge. Test a withdrawal of 49500 with the correct PIN. (not enough money)
+2. A year is a leap year if it divides exactly by 4, but not by 100, unless it also divides exactly by 400. Write a program to check a year. Test 2024, 1900 and 2000. (leap, not leap, leap)
+3. In an example tariff, the first 15 units of electricity cost 250 shillings each, and every unit after that costs 800 shillings. Find the cost of 10 units and of 40 units. (2500, 23750)
 
 [<< Day 8](../08_Day_Dictionaries/08_dictionaries.md) | [Day 10 >>](../10_Day_Loops/10_loops.md)

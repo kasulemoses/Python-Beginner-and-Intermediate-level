@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- get today's date and the current time
+- show a date in the format you need
+- change text into a date
+- find the time between two dates and work out future dates
+
+**In this lesson:**
+
 - [Getting the Current Date and Time](#getting-the-current-date-and-time)
 - [Creating Dates and Times](#creating-dates-and-times)
 - [Date to Text with strftime](#date-to-text-with-strftime)
@@ -87,6 +96,8 @@ The most useful codes are:
 
 The full list is in the [Python documentation](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes).
 
+**Try it:** a learner was born on 14 May 2008. Create the date and print the day of the week. Then do the same for your own birthday. (Wednesday)
+
 ## Text to Date with strptime
 
 `strptime()` does the opposite. The format must match the text exactly, including spaces and commas:
@@ -114,6 +125,8 @@ print(difference)       # 88 days, 0:00:00
 print(difference.days)  # 88
 ```
 
+**Try it:** Uganda became independent on 9 October 1962. How many days are there from that date to 9 October 2026? (23376)
+
 ## Adding and Subtracting Time
 
 Use a `timedelta` to move a date forwards or backwards:
@@ -129,6 +142,8 @@ print(starts + timedelta(hours=1, minutes=20))  # 2026-03-25 09:50:00
 ```
 
 Python moves to the next month correctly for us.
+
+**Try it:** a loan is given on 15 March 2026 and must be paid back after 90 days. When is it due? (2026-06-13)
 
 ## Common Mistakes
 
@@ -168,5 +183,11 @@ print(datetime.strptime('05-12-2026', '%d-%m-%Y'))  # 2026-12-05 00:00:00
    - Time series analysis
    - To get a timestamp of any activities in an application
    - Adding posts on a blog
+
+### Real-Life Practice
+
+1. A library book is due on 10 March 2026 and is returned on 17 March 2026. The fine is 500 shillings for each late day. Write a program to find the fine. There is no fine if the book is returned early. (3500)
+2. A patient takes medicine every 8 hours, starting at 06:00. Print the times of the next three doses. (14:00, 22:00, 06:00)
+3. A bus leaves at 07:45 and arrives at 13:20 on the same day. How long is the journey? Hint: use two `datetime` values. (5:35:00)
 
 [<< Day 15](../15_Day_Python_type_errors/15_python_type_errors.md) | [Day 17 >>](../17_Day_Exception_handling/17_exception_handling.md)

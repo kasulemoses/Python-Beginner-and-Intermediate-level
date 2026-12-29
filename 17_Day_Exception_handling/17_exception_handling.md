@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- keep a program running when an error happens
+- give a helpful message for each kind of error
+- ask again until the input is correct
+- report a problem with `raise`
+
+**In this lesson:**
+
 - [Try and Except](#try-and-except)
 - [Handling Different Errors](#handling-different-errors)
 - [Getting the Error Message](#getting-the-error-message)
@@ -40,6 +49,8 @@ The program continues
 
 When the error happens, Python leaves the `try` part immediately. If there is no error, the `except` part is skipped.
 
+**Try it:** ask for the price of an item and print the cost of 3. Show a clear message if the user types words instead of a number.
+
 ## Handling Different Errors
 
 Use one `except` for each kind of error, so that each message is helpful:
@@ -59,6 +70,8 @@ print(divide('10', '0'))    # Cannot divide by zero
 ```
 
 If two errors need the same answer, put them in brackets: `except (ValueError, TypeError):`.
+
+**Try it:** write `price_each(total, count)` for goods sold in packets. It returns the price of one item, and a clear message if the count is zero. Test `(12000, 6)` and `(12000, 0)`. (2000.0 and your message)
 
 ## Getting the Error Message
 
@@ -144,6 +157,8 @@ except ValueError as error:
 Marks must be between 0 and 100
 ```
 
+**Try it:** write `set_age(age)`. It raises a `ValueError` if the age is below 0 or above 120. Test it with 150 inside `try`.
+
 ## Common Mistakes
 
 **1. Using `except` without naming an error.** It hides every problem, even your own spelling mistakes:
@@ -200,5 +215,10 @@ Name the error you expect, so that you still see the ones you did not expect.
 ### Level 3
 
 1. Write a function called withdraw which takes a balance and an amount. Raise a ValueError with a clear message if the amount is negative or greater than the balance. Otherwise, return the new balance. Call the function inside try and show the message to the user.
+
+### Real-Life Practice
+
+1. A shop's prices are `{'soap': 3500, 'rice': 5000}`. Write `get_price(item)` that raises a `KeyError` for an item that is not sold. Catch the error and print a message such as `We do not sell sugar`.
+2. A cash machine gives only multiples of 10000 shillings. Write a program that keeps asking for an amount until it is a whole number, a multiple of 10000, and not more than the balance of 150000. Give a different message for each problem.
 
 [<< Day 16](../16_Day_Python_date_time/16_python_datetime.md) | [Day 18 >>](../18_Day_Regular_expressions/18_regular_expressions.md)

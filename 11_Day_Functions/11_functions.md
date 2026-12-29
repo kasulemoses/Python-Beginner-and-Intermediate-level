@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- write a function and call it
+- give a function information through parameters
+- return a result and use it again
+- use default values and any number of arguments
+
+**In this lesson:**
+
 - [Creating and Calling a Function](#creating-and-calling-a-function)
 - [Parameters and Arguments](#parameters-and-arguments)
 - [Returning a Value](#returning-a-value)
@@ -67,6 +76,8 @@ describe('Amina', 'Kampala')
 Amina lives in Kampala
 ```
 
+**Try it:** write a function that takes an item and a price, and prints a line such as `Soap costs UGX 3500`. Call it for three items.
+
 ## Returning a Value
 
 `return` sends a result back, so that we can store it or use it in another calculation:
@@ -83,29 +94,31 @@ print(add(10, 5) * 2) # 30
 `return` also ends the function. No line after it runs:
 
 ```py
-def is_even(number):
-    if number % 2 == 0:
+def has_passed(mark):
+    if mark >= 50:
         return True
     return False
 
-print(is_even(10))  # True
-print(is_even(7))   # False
+print(has_passed(72))  # True
+print(has_passed(35))  # False
 ```
 
 A function can return any data type, including a list:
 
 ```py
-def find_evens(limit):
-    evens = []
-    for number in range(limit + 1):
-        if is_even(number):
-            evens.append(number)
-    return evens
+def find_passes(marks):
+    passes = []
+    for mark in marks:
+        if has_passed(mark):
+            passes.append(mark)
+    return passes
 
-print(find_evens(10))  # [0, 2, 4, 6, 8, 10]
+print(find_passes([72, 35, 50, 88]))  # [72, 50, 88]
 ```
 
 This example also shows one of our functions calling another.
+
+**Try it:** write a function `get_change(price, paid)` that returns the customer's change. Test it with 3500 and 5000. (1500)
 
 ## Keyword Arguments
 
@@ -132,6 +145,8 @@ print(weight(100, 1.62))  # 162.0
 ```
 
 Parameters with defaults must come after those without.
+
+**Try it:** write a function `total_cost(price, quantity=1)`. Test `total_cost(2500)` and `total_cost(2500, 4)`. (2500, 10000)
 
 ## Any Number of Arguments
 
@@ -164,6 +179,8 @@ age: 25
 ```
 
 We can choose the names after `*` and `**`. Many programmers use `args` and `kwargs`. Use these only when you need them, because they hide what the function expects.
+
+**Try it:** write a function `average(*marks)`. Test it with 60, 70 and 80. (70.0)
 
 ## Unpacking Arguments
 
@@ -347,5 +364,11 @@ print(sum_of_numbers(100)) # 5050
 
 - Create a function called the most_spoken_languages in the world. It should return 10 or 20 most spoken languages in the world in descending order
 - Create a function called the most_populated_countries. It should return 10 or 20 most populated countries in descending order.
+
+### Real-Life Practice
+
+1. A rider charges 1000 shillings to start and 500 shillings for each kilometre. Write `fare(distance, start=1000)`. Find the fare for 6 km. At night the start price is 1500: find the fare for 9 km. (4000, 6000)
+2. Friends share a bill equally in whole shillings. Write `split_bill(total, people)` that returns each share and the amount left over. Test it with 50000 shillings and 3 people. (16666 and 2)
+3. Write `is_strong(password)`. It returns `True` if the password has at least 8 characters and contains at least one digit. Test `'kampala2026'` and `'kampala'`. (True, False)
 
 [<< Day 10](../10_Day_Loops/10_loops.md) | [Day 12 >>](../12_Day_Modules/12_modules.md)

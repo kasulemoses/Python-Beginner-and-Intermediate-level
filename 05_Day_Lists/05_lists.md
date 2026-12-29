@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- store several values in a list
+- get, change, add and remove items
+- sort a list and find its smallest, largest and total
+- copy a list safely
+
+**In this lesson:**
+
 - [Creating a List](#creating-a-list)
 - [Getting Items by Index](#getting-items-by-index)
 - [Slicing Lists](#slicing-lists)
@@ -60,6 +69,8 @@ print(fruits[2])   # mango
 print(fruits[-1])  # lemon
 ```
 
+**Try it:** four people are in a queue: `['Amina', 'Moses', 'Sarah', 'John']`. Print the first person, the last person, and the number of people. (Amina, John, 4)
+
 ## Slicing Lists
 
 A slice gives a new list. The item at the stop index is not included:
@@ -115,17 +126,19 @@ print(fruits)  # ['banana', 'apple', 'orange', 'mango', 'lemon', 'lime']
 To join two lists into a **new** list, use `+`:
 
 ```py
-print([1, 2] + [3, 4])  # [1, 2, 3, 4]
+print(['rice', 'beans'] + ['sugar'])  # ['rice', 'beans', 'sugar']
 ```
 
 We can also use `*` to unpack lists inside a new one:
 
 ```py
-evens = [2, 4]
-odds = [1, 3]
+morning = ['Amina', 'Moses']
+evening = ['Sarah']
 
-print([0, *evens, *odds])  # [0, 2, 4, 1, 3]
+print(['Manager', *morning, *evening])  # ['Manager', 'Amina', 'Moses', 'Sarah']
 ```
+
+**Try it:** start with `['sugar', 'soap']`. Add `'rice'` at the end and `'salt'` at the beginning. (`['salt', 'sugar', 'soap', 'rice']`)
 
 ## Removing Items
 
@@ -152,6 +165,8 @@ print(fruits)      # []
 ```
 
 `del fruits`, without an index, deletes the variable itself.
+
+**Try it:** continue with your shopping list. You have found the soap, so remove it by its value. Then use `pop()` to take the last item, and print it. (rice)
 
 ## Counting and Finding Items
 
@@ -191,6 +206,8 @@ letters = ['b', 'c', 'a']
 letters.reverse()
 print(letters)  # ['a', 'c', 'b']
 ```
+
+**Try it:** the times in a race, in seconds, are `[58.2, 55.9, 61.4, 57.0]`. Print the best time and the three fastest times. (55.9, `[55.9, 57.0, 58.2]`)
 
 ## Copying a List
 
@@ -299,5 +316,10 @@ ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24]
 1. Divide the countries list into two equal lists if it is even if not one more country for the first half.
 1. ['China', 'Russia', 'USA', 'Finland', 'Sweden', 'Norway', 'Denmark']. Unpack the first three countries and the rest as scandic countries.
 1. names = ['Finland', 'Sweden', 'Norway', 'Denmark', 'Iceland', 'Estonia', 'Russia']. Unpack the first five countries and store them in a variable nordic_countries, store Estonia and Russia in es and ru respectively.
+
+### Real-Life Practice
+
+1. A shop's sales for one week are 45000, 52000, 38000, 60000, 75000, 90000 and 30000 shillings. Find the total, the average to 2 decimal places, and the best day's sales. (390000, 55714.29, 90000)
+2. The queue at a clinic is `['Okello', 'Nambi']`. Kato and Achieng join the end. The first person is served and leaves. Then an emergency patient, Joy, goes to the front. Print the queue. (`['Joy', 'Nambi', 'Kato', 'Achieng']`)
 
 [<< Day 4](../04_Day_Strings/04_strings.md) | [Day 6 >>](../06_Day_Tuples/06_tuples.md)

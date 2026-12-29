@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- calculate with Python and use the correct order of operations
+- update a variable with operators such as `+=`
+- compare values
+- combine conditions with `and`, `or` and `not`
+
+**In this lesson:**
+
 - [Booleans](#booleans)
 - [Arithmetic Operators](#arithmetic-operators)
 - [Solving Problems with Operators](#solving-problems-with-operators)
@@ -54,6 +63,8 @@ print(2 + 3 * 4)    # 14
 print((2 + 3) * 4)  # 20
 ```
 
+**Try it:** a farmer packs 130 eggs into trays of 30. Use `//` and `%` to find the number of full trays and the eggs left over. (4, 10)
+
 ## Solving Problems with Operators
 
 Give each value a name, then calculate:
@@ -77,6 +88,8 @@ weight = mass * gravity
 print('Weight:', weight, 'N')  # Weight: 735.75 N
 ```
 
+**Try it:** a room is 6 m long and 4.5 m wide. Find its area. One tile covers 0.25 m². How many tiles are needed? (27.0, 108.0)
+
 ## Assignment Operators
 
 `=` stores a value. To update a variable using its current value, combine `=` with an arithmetic operator:
@@ -94,6 +107,8 @@ print(score)   # 24
 ```
 
 The same pattern works for `/=`, `//=`, `%=` and `**=`.
+
+**Try it:** start with `airtime = 5000`. Use `-=` for a call that costs 1200 and `+=` for a top-up of 2000. Print the balance. (5800)
 
 ## Comparison Operators
 
@@ -129,6 +144,8 @@ print(age >= 18 and has_ticket)  # False
 print(age >= 18 or has_ticket)   # True
 print(not has_ticket)            # True
 ```
+
+**Try it:** a person may drive if they are 18 or older **and** have a permit. Write the condition for a person who is 17 and has no permit. Predict the result before you run it. (False)
 
 ## Checking with in and is
 
@@ -235,5 +252,11 @@ You have lived for 3153600000 seconds.
 4 1 4 16 64
 5 1 5 25 125
 ```
+
+### Real-Life Practice
+
+1. A boda-boda rider earns 85000 shillings in a day and spends 22000 on fuel and 10000 on food. Find the profit. The rider saves a quarter of it. How much is saved? (53000, 13250.0)
+2. A video is 7384 seconds long. Use `//` and `%` to write this as hours, minutes and seconds. (2 hours, 3 minutes, 4 seconds)
+3. A shop gives a discount if the bill is more than 50000 shillings or the customer is a member. Write the condition and test it for a member with a bill of 42000. (True)
 
 [<< Day 2](../02_Day_Variables_builtin_functions/02_variables_builtin_functions.md) | [Day 4 >>](../04_Day_Strings/04_strings.md)

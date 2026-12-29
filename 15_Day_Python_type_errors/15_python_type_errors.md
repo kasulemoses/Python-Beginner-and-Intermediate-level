@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- read an error message and find the line that caused it
+- recognise the ten most common errors
+- fix a program step by step
+- explain the difference between an error and a wrong answer
+
+**In this lesson:**
+
 - [Reading an Error Message](#reading-an-error-message)
 - [SyntaxError](#syntaxerror)
 - [NameError](#nameerror)
@@ -95,6 +104,8 @@ TypeError: can only concatenate str (not "int") to str
 
 **Fix:** change the type, for example with `str(25)`. You also get a `TypeError` when you call a function with the wrong number of arguments.
 
+**Try it:** predict the error, run the code, then fix it: `price = '2500'` followed by `print(price + 500)`. (fixed answer: 3000)
+
 ## ValueError
 
 The type is right, but the value makes no sense for this job:
@@ -123,6 +134,8 @@ IndexError: list index out of range
 ```
 
 **Fix:** remember that counting starts at 0, so a list of 3 items ends at index 2.
+
+**Try it:** predict the error, run the code, then fix it to show the last mark: `marks = [70, 65]` followed by `print(marks[2])`. (65)
 
 ## KeyError
 
@@ -208,6 +221,8 @@ print(average)  # 105.0
 
 Test your program with values for which you already know the answer.
 
+**Try it:** this line should take 10 percent off a price of 20000, but it gives 19990: `print(20000 - 10)`. Correct it. (18000.0)
+
 ## Summary
 
 | Error | Usual cause |
@@ -246,6 +261,23 @@ Test your program with values for which you already know the answer.
     for price in prices
         total += price
     print('Total: ' + total)
+    ```
+
+### Real-Life Practice
+
+1. A customer types `5,000` as an amount, and the program stops with `ValueError: invalid literal for int() with base 10: '5,000'`. Explain the cause, then change the code so that `amount` becomes 5000:
+
+    ```python
+    text = '5,000'
+    amount = int(text)
+    ```
+
+2. This program should print the average of three sales, 13500.0. It has one error that stops it and one logic error. Find and fix both:
+
+    ```python
+    sales = {'Monday': 12000, 'Tuesday': 8500, 'Wednesday': 20000}
+    total = sales['Monday'] + sales['tuesday'] + sales['Wednesday']
+    print(total / 2)
     ```
 
 [<< Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [Day 16 >>](../16_Day_Python_date_time/16_python_datetime.md)

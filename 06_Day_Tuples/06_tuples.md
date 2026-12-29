@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- create tuples and get their items
+- unpack a tuple into variables
+- explain why a tuple cannot be changed
+- choose between a list and a tuple
+
+**In this lesson:**
+
 - [Creating a Tuple](#creating-a-tuple)
 - [Getting Items](#getting-items)
 - [Unpacking a Tuple](#unpacking-a-tuple)
@@ -63,6 +72,8 @@ print(others)  # ['orange', 'mango', 'lemon']
 
 The collected items are always in a list.
 
+**Try it:** unpack `('Soap', 3500, 20)` into the name, price and quantity of a product. Print the value of the stock. (70000)
+
 ## Counting and Finding Items
 
 Tuples have only two methods, because they cannot be changed:
@@ -100,6 +111,8 @@ print(fruits)  # ('apple', 'orange', 'mango', 'lemon')
 If you need to do this often, use a list from the start.
 
 We cannot delete one item, but `del fruits` deletes the whole variable.
+
+**Try it:** store a date of birth as `(2008, 5, 14)`. Try to change the year to 2009 and read the error. Then make the change by using a list. (`(2009, 5, 14)`)
 
 ## Common Mistakes
 
@@ -163,5 +176,11 @@ print(type(('mango',)))  # <class 'tuple'>
   ```py
   nordic_countries = ('Denmark', 'Finland','Iceland', 'Norway', 'Sweden')
   ```
+
+### Real-Life Practice
+
+1. A map stores Kampala as `(0.3476, 32.5825)`. Unpack the latitude and longitude, and print them in a clear sentence.
+2. A learner's marks are `(65, 72, 58, 72, 80)`. Find the highest mark, the number of times 72 appears, and the average. (80, 2, 69.4)
+3. Would you use a list or a tuple for each of these? Give a reason: the days of the week, a shopping basket, a person's date of birth, today's sales. (tuple, list, tuple, list)
 
 [<< Day 5](../05_Day_Lists/05_lists.md) | [Day 7 >>](../07_Day_Sets/07_sets.md)

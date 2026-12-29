@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- write a pattern that describes text
+- find every match in a text
+- check that input has the correct form
+- take out, replace or split parts of a text
+
+**In this lesson:**
+
 - [A First Example](#a-first-example)
 - [Building Patterns](#building-patterns)
 - [Examples of Patterns](#examples-of-patterns)
@@ -34,6 +43,8 @@ print(re.findall(r'\d{4}', text))  # ['2019', '2021']
 `\d` means "a digit", `+` means "one or more", and `{4}` means "exactly four".
 
 The `r` before the quotes makes a **raw string**, in which a backslash is an ordinary character. Always use it for patterns.
+
+**Try it:** find all the prices in `'Sugar 5000, soap 3500, rice 12000'` and add them up. Remember to change them to numbers. (20500)
 
 ## Building Patterns
 
@@ -141,6 +152,8 @@ print(is_valid_phone('071234567'))    # False
 print(is_valid_phone('0712345678x'))  # False
 ```
 
+**Try it:** write a function that checks a number plate with three capital letters, a space, three digits and one capital letter. Test `'UBA 123X'` and `'UB 123X'`. (True, False)
+
 ## Capturing Groups
 
 Brackets mark the parts you want to take out:
@@ -152,6 +165,8 @@ print(match.group())   # amina@example.com
 print(match.group(1))  # amina
 print(match.group(2))  # example.com
 ```
+
+**Try it:** take the amount and the name from `'Paid UGX 25,000 to Amina'`. (25,000 and Amina)
 
 ## Replacing and Splitting
 
@@ -263,5 +278,11 @@ distance = 8 -(-12) # 20
     I am a teacher and I love teaching There is nothing as more rewarding as educating and empowering people I found teaching more interesting than any other jobs Does this motivate you to be a teacher
     print(most_frequent_words(cleaned_text)) # [(3, 'I'), (2, 'teaching'), (2, 'teacher')]
     ```
+
+### Real-Life Practice
+
+1. A phone receives this message: `'You have received UGX 50,000 from MOSES. Your balance is UGX 120,000.'` Find both amounts and change them to whole numbers. (`[50000, 120000]`)
+2. Hide the phone numbers in `'Call 0772123456 or 0701234567'`. (`Call [hidden] or [hidden]`)
+3. Find the dates in `'Exams start on 12/05/2026 and end on 3/6/2026'`. The day and month can have one or two digits. (`['12/05/2026', '3/6/2026']`)
 
 [<< Day 17](../17_Day_Exception_handling/17_exception_handling.md) | [Day 19 >>](../19_Day_File_handling/19_file_handling.md)

@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- store information as keys and values
+- get a value safely, even when a key may be missing
+- add, change and remove items
+- get all the keys, values or pairs
+
+**In this lesson:**
+
 - [What is a Dictionary?](#what-is-a-dictionary)
 - [Creating a Dictionary](#creating-a-dictionary)
 - [Getting Values](#getting-values)
@@ -63,6 +72,8 @@ print(person.get('phone'))             # None
 print(person.get('phone', 'Unknown'))  # Unknown
 ```
 
+**Try it:** create `phone = {'brand': 'Tecno', 'price': 450000, 'colors': ['black', 'blue']}`. Print the price, the second color, and the battery. The battery is not in the dictionary, so show `Not stated` instead. (450000, blue, Not stated)
+
 ## Adding and Changing Items
 
 Both use the same code. If the key is new, the item is added. If the key already exists, its value is replaced:
@@ -81,6 +92,8 @@ If a value is a list, we can use list methods on it:
 person['skills'].append('SQL')
 print(person['skills'])  # ['HTML', 'Python', 'SQL']
 ```
+
+**Try it:** a shop has `stock = {'sugar': 20, 'soap': 35}`. It sells 5 packets of sugar and receives 12 packets of rice. Update the dictionary. (`{'sugar': 15, 'soap': 35, 'rice': 12}`)
 
 ## Checking for a Key
 
@@ -123,6 +136,8 @@ print(list(marks.items()))   # [('Maths', 80), ('English', 75)]
 ```
 
 `items()` gives each pair as a tuple. We use `list()` because these methods return special view objects, not lists. You will use all three with loops on Day 10.
+
+**Try it:** the prices in a shop are `{'bread': 5000, 'milk': 2000, 'eggs': 15000}`. Use `values()` with `max()` and `sum()` to find the highest price and the total. (15000, 22000)
 
 ## Copying a Dictionary
 
@@ -184,5 +199,10 @@ print(pupil)  # {'name': 'Sarah'}
 9. Change the dictionary to a list of tuples using the `items()` method
 10. Delete one of the items in the dictionary
 11. Delete one of the dictionaries completely using `del`
+
+### Real-Life Practice
+
+1. Create a phone book with Amina (0772000001) and Moses (0701000002). Add Sarah, change Moses's number, look for John without causing an error, and delete Amina. How many contacts are left? (2)
+2. A report card is stored as `{'name': 'Moses', 'marks': {'Maths': 78, 'English': 65, 'Biology': 82}}`. Print the Biology mark, then find the average mark. (82, 75.0)
 
 [<< Day 7](../07_Day_Sets/07_sets.md) | [Day 9 >>](../09_Day_Conditionals/09_conditionals.md)

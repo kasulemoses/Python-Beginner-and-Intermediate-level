@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- read and write text files
+- save data as JSON and load it again
+- work with CSV tables, and read Excel and XML files
+- avoid erasing a file by mistake
+
+**In this lesson:**
+
 - [Opening a File](#opening-a-file)
 - [Writing to a File](#writing-to-a-file)
 - [Reading Line by Line](#reading-line-by-line)
@@ -92,6 +101,8 @@ print(lines)       # ['Learn Python', 'Practise every day', 'Ask questions']
 print(len(lines))  # 3
 ```
 
+**Try it:** write three shopping items to `shopping.txt`. Add one more item with `'a'`. Then read the file and print the items with numbers, starting from 1.
+
 ## Deleting a File
 
 Check that the file exists first, because deleting a missing file raises an error. A deleted file does not go to the recycle bin:
@@ -145,6 +156,8 @@ print(back['name'])    # Moses
 
 JSON always uses double quotes, and writes `true`, `false` and `null` for `True`, `False` and `None`.
 
+**Try it:** save a product with a name and a price as JSON. Load it, raise the price by 500, and save it again. Open the file to check the new price.
+
 ## CSV Files
 
 CSV stores a table as text, with commas between the values. Spreadsheet programs can open it. `DictReader` uses the first row as the keys:
@@ -173,6 +186,8 @@ with open('./files/marks.csv', 'w', newline='', encoding='utf-8') as file:
 ```
 
 `newline=''` prevents empty lines between the rows on Windows. Every value read from a CSV file is a string, so change numbers with `int()` or `float()`.
+
+**Try it:** read the `marks.csv` file you just created and find the average mark. (77.5)
 
 ## Excel Files
 
@@ -334,5 +349,11 @@ print(root.findtext('city'))  # Helsinki
    1) Count the number of lines containing python or Python
    2) Count the number lines containing JavaScript, javascript or Javascript
    3) Count the number lines containing Java and not JavaScript
+
+### Real-Life Practice
+
+1. A shop records its sales in a CSV file with the columns item and amount: soap 3500, rice 5000, soap 7000, rice 5000. Create the file, then find the total for each item. (soap 10500, rice 10000)
+2. Write an expense tracker. Each time you run it, it asks for an amount, adds it as a new line in `expenses.txt`, and prints the total so far. Test it with 5000, 12000 and 3000. (20000)
+3. Write a phone book that saves its contacts in `contacts.json`. When it starts, it loads the contacts if the file exists. It then adds a new contact and saves the file.
 
 [<< Day 18](../18_Day_Regular_expressions/18_regular_expressions.md) | [Day 20 >>](../20_Day_Python_package_manager/20_python_package_manager.md)

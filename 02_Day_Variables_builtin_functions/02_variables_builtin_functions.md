@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- store information in variables with clear names
+- use built-in functions such as `print()`, `len()` and `round()`
+- ask the user for information
+- check the type of a value and change it
+
+**In this lesson:**
+
 - [Built-in Functions](#built-in-functions)
 - [Variables](#variables)
 - [Naming Variables](#naming-variables)
@@ -19,6 +28,8 @@
 
 A function is a named piece of code that does a job for us. Python comes with many functions ready to use. We call a function by writing its name followed by brackets, and we put the values it needs inside the brackets. Those values are called **arguments**.
 
+The numbers in this example are marks from three tests:
+
 ```py
 print('Hello, World!')     # Hello, World!
 print(len('Hello'))        # 5
@@ -29,6 +40,8 @@ print(round(3.14159, 2))   # 3.14
 ```
 
 `print()` shows a value on the screen, and `len()` counts the characters in a text. To learn what a function does, run `help()` in the Python shell, for example `help(len)`.
+
+**Try it:** three phones cost 450000, 380000 and 520000 shillings. Use built-in functions to print the lowest price, the highest price and the total. (380000, 520000, 1350000)
 
 ## Variables
 
@@ -57,6 +70,8 @@ print(age)  # 26
 print('Name:', first_name, 'Age:', age)  # Name: Amina Age: 26
 ```
 
+**Try it:** store the name and price of something from a shop, and print a line such as `Item: Soda Price: 1500`. Then change the price and print the line again.
+
 ## Naming Variables
 
 - Start with a letter or an underscore, never a number.
@@ -72,6 +87,8 @@ print('Name:', first_name, 'Age:', age)  # Name: Amina Age: 26
 | `class_name` | `class` | is a reserved word |
 
 Python programmers write names in **snake_case**: small letters with underscores between words. Choose names that explain the value. `student_age` is better than `x`.
+
+**Try it:** which of these names are not valid? `phone_number`, `2nd_name`, `total-cost`, `class`, `Class1` (`2nd_name`, `total-cost` and `class`)
 
 ## Several Variables on One Line
 
@@ -98,6 +115,8 @@ print('You live in', city)
 Which city do you live in? Kampala
 You live in Kampala
 ```
+
+**Try it:** ask for a person's name and district, then print one sentence that uses both.
 
 ## Data Types
 
@@ -130,6 +149,8 @@ print(list('abc'))        # ['a', 'b', 'c']
 ```
 
 `int()` cuts off the decimal part. It does not round.
+
+**Try it:** the price of a soda is stored as text: `price = '3500'`. Print the cost of 2 sodas. What do you get if you forget to cast? (7000, `35003500`)
 
 ## Common Mistakes
 
@@ -208,5 +229,11 @@ print(int(float('10.6'))) # 10
     3. Take radius as user input and calculate the area.
 13. Use the built-in input function to get first name, last name, country and age from a user and store the value to their corresponding variable names
 14. Run help('keywords') in Python shell or in your file to check for the Python reserved words or keywords
+
+### Real-Life Practice
+
+1. Write a program that asks for the price of one item and the quantity, then prints the total cost. Test it with a price of 2500 and a quantity of 4. (10000)
+2. A car travels 12 km on one litre of fuel. How many litres does it need for a journey of 245 km? Store the values in variables and round the answer to 1 decimal place. (20.4)
+3. Write a program that asks for a learner's marks in three subjects, then prints the total and the average. Test it with 65, 72 and 58. (195, 65.0)
 
 [<< Day 1](../readme.md) | [Day 3 >>](../03_Day_Operators/03_operators.md)

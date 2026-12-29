@@ -4,6 +4,15 @@
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
+**After this lesson, you can:**
+
+- create and join strings
+- put values into a sentence with f-strings
+- take part of a string by its position
+- clean, search and change text
+
+**In this lesson:**
+
 - [Creating a String](#creating-a-string)
 - [Joining Strings](#joining-strings)
 - [Putting Values into Strings](#putting-values-into-strings)
@@ -81,6 +90,8 @@ print('My name is {}'.format(name))  # My name is Amina
 print('My name is %s' % name)        # My name is Amina
 ```
 
+**Try it:** store an item `Sugar`, a price of 5000 and a quantity of 3. Print `Sugar x 3 = UGX 15,000`. Hint: `{total:,}` puts commas in a number.
+
 ## Escape Sequences
 
 A backslash gives the next character a special meaning:
@@ -134,6 +145,8 @@ print(language[::-1])  # nohtyP
 ```
 
 Leaving out `start` begins at the first character, and leaving out `stop` goes to the end. A step of `-1` reverses the string.
+
+**Try it:** the number plate of a car is `'UBA 123X'`. Use indexes to print the first three letters and the last letter. (UBA, X)
 
 ## String Methods
 
@@ -195,6 +208,8 @@ print('Python3'.isalpha())          # False
 print('first_name'.isidentifier())  # True
 print('1st_name'.isidentifier())    # False
 ```
+
+**Try it:** a form contains the name `'  amina NAKATO '`. Clean it so that it becomes `Amina Nakato`. (`name.strip().title()`)
 
 ## Common Mistakes
 
@@ -302,5 +317,11 @@ The area of a circle with radius 10 is 314 meters square.
 8 // 6 = 1
 8 ** 6 = 262144
 ```
+
+### Real-Life Practice
+
+1. A customer types the phone number `'0772 123 456'`. Remove the spaces. Then check that the result has only digits and is 10 characters long. (0772123456, True, True)
+2. Use `find()` and slicing to separate `'moses@example.com'` into the username and the domain. (moses, example.com)
+3. A receipt must hide most of a phone number. Change `'0772123456'` into `*******456`. Hint: `'*' * 7` gives seven stars.
 
 [<< Day 3](../03_Day_Operators/03_operators.md) | [Day 5 >>](../05_Day_Lists/05_lists.md)
