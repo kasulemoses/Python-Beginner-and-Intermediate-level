@@ -25,34 +25,34 @@
 
 ## Why Use a Virtual Environment?
 
-Imagine two projects on one computer. An old school website needs version 2 of a package, and a new shop website needs version 3. If both share the same Python, installing one version breaks the other project.
+Imagine two projects on one computer. An old school report program needs version 2 of a package, and a new shop report program needs version 3. If both share the same Python, installing one version breaks the other project.
 
 A **virtual environment** is a private folder of packages for one project. It is like giving each learner their own toolbox instead of sharing one:
 
 | Project | Its own environment contains |
 | --- | --- |
-| `school_website` | Flask 2 |
-| `shop_website` | Flask 3 |
+| `school_reports` | pandas 2 |
+| `shop_reports` | pandas 3 |
 
 The tool for this, `venv`, comes with Python. There is nothing to install.
 
 ## Creating an Environment
 
-We will prepare a project named `flask_project`. Open a terminal in your `30DaysOfPython` folder.
+We will prepare a project named `fastapi_project`. Open a terminal in your `30DaysOfPython` folder.
 
 **Windows:**
 
 ```sh
-mkdir flask_project
-cd flask_project
+mkdir fastapi_project
+cd fastapi_project
 py -m venv venv
 ```
 
 **macOS:**
 
 ```sh
-mkdir flask_project
-cd flask_project
+mkdir fastapi_project
+cd fastapi_project
 python3 -m venv venv
 ```
 
@@ -74,7 +74,7 @@ Activating tells the terminal to use this project's Python and packages.
 The name of the environment now appears at the start of the line:
 
 ```text
-(venv) flask_project %
+(venv) fastapi_project %
 ```
 
 While `(venv)` is showing, the command is simply `python` on every computer.
@@ -85,26 +85,30 @@ While `(venv)` is showing, the command is simply `python` on every computer.
 
 ## Installing Packages in the Environment
 
-With the environment active, install Flask, a package for building websites:
+With the environment active, install FastAPI, a package for building websites. You will use it on [Day 26](../26_Day_Python_web/26_python_web.md):
 
 ```sh
-python -m pip install flask
+python -m pip install fastapi
 python -m pip freeze
 ```
 
-The list shows Flask and the packages that Flask itself needs. Your version numbers may be different:
+The list shows FastAPI and the packages that FastAPI itself needs. Your list and version numbers may be a little different:
 
 ```text
-blinker==1.9.0
-click==8.3.1
-Flask==3.1.3
-itsdangerous==2.2.0
-Jinja2==3.1.6
-MarkupSafe==3.0.3
-Werkzeug==3.1.5
+annotated-doc==0.0.7
+annotated-types==0.9.0
+anyio==4.16.0
+fastapi==0.170.2
+idna==3.22
+opentelemetry-api==1.46.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+starlette==1.11.2
+typing-inspection==0.4.5
+typing_extensions==4.16.0
 ```
 
-These packages exist only inside this project.
+You asked for one package, and `pip` installed eleven. These packages exist only inside this project.
 
 ## Leaving the Environment
 
@@ -138,7 +142,7 @@ venv/
 python -m pip install -r requirements.txt
 ```
 
-**Try it:** close the terminal, open a new one, and return to your project. Activate the environment without looking at your notes, then check that Flask is still there.
+**Try it:** close the terminal, open a new one, and return to your project. Activate the environment without looking at your notes, then check that FastAPI is still there.
 
 ## Using the Environment in VS Code
 
@@ -160,7 +164,7 @@ Open the project folder in VS Code. Press `Ctrl + Shift + P` on Windows or `Comm
 | --- | --- | --- |
 | Create | `py -m venv venv` | `python3 -m venv venv` |
 | Activate | `venv\Scripts\activate.bat` | `source venv/bin/activate` |
-| Install a package | `python -m pip install flask` | `python -m pip install flask` |
+| Install a package | `python -m pip install fastapi` | `python -m pip install fastapi` |
 | Save the list | `python -m pip freeze > requirements.txt` | `python -m pip freeze > requirements.txt` |
 | Install from the list | `python -m pip install -r requirements.txt` | `python -m pip install -r requirements.txt` |
 | Leave | `deactivate` | `deactivate` |
@@ -170,7 +174,7 @@ Open the project folder in VS Code. Press `Ctrl + Shift + P` on Windows or `Comm
 1. Create a project directory with a virtual environment, based on the example above.
 2. Create a second project named `prices_project` with its own environment. Install `requests` in it. Use `python -m pip list` in both projects to show that their packages are different.
 3. Save the packages of `prices_project` in `requirements.txt`. Leave the environment, delete its `venv` folder, then build it again from the list.
-4. A friend sends you a project. It runs on their computer, but on yours it says `ModuleNotFoundError: No module named 'flask'`. Their folder contains `app.py` and `requirements.txt`. Write down the commands you would type, in order.
+4. A friend sends you a project. It runs on their computer, but on yours it says `ModuleNotFoundError: No module named 'fastapi'`. Their folder contains `main.py` and `requirements.txt`. Write down the commands you would type, in order.
 5. Explain why we share `requirements.txt` but not the `venv` folder.
 
 [<< Day 22](../22_Day_Web_scraping/22_web_scraping.md) | [Day 24 >>](../24_Day_Statistics/24_statistics.md)
