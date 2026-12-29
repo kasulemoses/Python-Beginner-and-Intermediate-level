@@ -1,1240 +1,497 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 24 - Statistics</h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
-</div>
+# Day 24 - Statistics and NumPy
 
 [<< Day 23](../23_Day_Virtual_environment/23_virtual_environment.md) | [Day 25 >>](../25_Day_Pandas/25_pandas.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 24](#-day-24)
-  - [Python for Statistical Analysis](#python-for-statistical-analysis)
-  - [Statistics](#statistics)
-  - [Data](#data)
-  - [Statistics Module](#statistics-module)
-- [NumPy](#numpy)
+**After this lesson, you can:**
 
-# 📘 Day 24
+- describe a set of numbers with the mean, median, mode and standard deviation
+- create NumPy arrays and calculate with whole arrays at once
+- pick rows, columns and values from a table of numbers
+- draw a line graph and a histogram
 
-## Python for Statistical Analysis
+**In this lesson:**
 
-## Statistics
+- [Statistics and Data](#statistics-and-data)
+- [The statistics Module](#the-statistics-module)
+- [Installing and Importing NumPy](#installing-and-importing-numpy)
+- [Creating Arrays](#creating-arrays)
+- [Calculating with Arrays](#calculating-with-arrays)
+- [Getting Items](#getting-items)
+- [Filtering](#filtering)
+- [Changing Values and Missing Values](#changing-values-and-missing-values)
+- [Creating Arrays Quickly](#creating-arrays-quickly)
+- [Changing the Shape](#changing-the-shape)
+- [Statistics with NumPy](#statistics-with-numpy)
+- [Random Numbers](#random-numbers)
+- [Drawing Graphs](#drawing-graphs)
+- [Working with Matrices](#working-with-matrices)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-Statistics is the discipline that studies the _collection_, _organization_, _displaying_, _analysing_, _interpretation_ and _presentation_ of data.
-Statistics is a branch of Mathematics that is recommended to be a prerequisite for data science and machine learning. Statistics is a very broad field but we will focus in this section only on the most relevant part.
-After completing this challenge, you may go onto the web development, data analysis, machine learning and data science path. Whatever path you may follow, at some point in your career you will get data which you may work on. Having some statistical knowledge will help you to make decisions based on data, _data tells as they say_.
+## Statistics and Data
 
-## Data
+**Data** is information that we collect, such as marks, prices or rainfall. **Statistics** is the work of collecting, organising, showing and explaining data.
 
-What is data? Data is any set of characters that is gathered and translated for some purpose, usually analysis. It can be any character, including text and numbers, pictures, sound, or video. If data is not put in a context, it doesn't make any sense to a human or computer. To make sense from data we need to work on the data using different tools.
+A shop owner who asks "Which day do I sell most?" is asking a statistics question. Python can answer it in seconds, even for thousands of sales.
 
-The work flow of data analysis, data science or machine learning starts from data. Data can be provided from some data source or it can be created. There are structured and unstructured data.
+| Word | Meaning | For 20, 20, 24, 25, 26 |
+| --- | --- | --- |
+| mean | the total divided by how many values there are | 23 |
+| median | the middle value when they are in order | 24 |
+| mode | the value that appears most often | 20 |
+| range | the largest value minus the smallest | 6 |
+| standard deviation | how far the values usually are from the mean | about 2.5 |
 
-Data can be found in small or big format. Most of the data types we will get have been covered in the file handling section.
+A small standard deviation means that the values are close together. A large one means that they are spread out.
 
-## Statistics Module
+## The statistics Module
 
-The Python _statistics_ module provides functions for calculating mathematical statistics of numerical data. The module is not intended to be a competitor to third-party libraries such as NumPy, SciPy, or proprietary full-featured statistics packages aimed at professional statisticians such as Minitab, SAS and Matlab. It is aimed at the level of graphing and scientific calculators.
+The `statistics` module comes with Python. It is enough for a short list:
 
-# NumPy
+```py
+import statistics
 
-In the first section we defined Python as a great general-purpose programming language on its own, but with the help of other popular libraries as(numpy, scipy, matplotlib, pandas etc) it becomes a powerful environment for scientific computing.
+marks = [55, 72, 60, 72, 91]
 
-NumPy is the core library for scientific computing in Python. It provides a high-performance multidimensional array object, and tools for working with arrays.
+print(statistics.mean(marks))    # 70
+print(statistics.median(marks))  # 72
+print(statistics.mode(marks))    # 72
+print(round(statistics.pstdev(marks), 2))  # 12.44
+```
 
-So far, we have been using vscode but from now on I would recommend using Jupyter Notebook. To access jupyter notebook let's install [anaconda](https://www.anaconda.com/). If you are using anaconda most of the common packages are included and you don't have install packages if you installed anaconda.
+`pstdev()` is the standard deviation of a whole group. If your data is only a sample of a bigger group, use `stdev()`.
+
+**Try it:** a trader sold 12, 15, 11, 30 and 12 kg of beans in five days. Find the mean and the median. Which one describes a normal day better, and why? (16, 12. The median, because one unusual day of 30 kg raises the mean.)
+
+## Installing and Importing NumPy
+
+**NumPy** works with large groups of numbers quickly. We also install **Matplotlib**, which draws graphs. Create and activate a virtual environment as on [Day 23](../23_Day_Virtual_environment/23_virtual_environment.md), then type:
 
 ```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython$ pip install numpy
+python -m pip install numpy matplotlib
 ```
 
-## Importing NumPy
-
-Jupyter notebook is available if your are in favor of [jupyter notebook](https://github.com/Asabeneh/data-science-for-everyone/blob/master/numpy/numpy.ipynb)
+Programmers import NumPy with the short name `np`:
 
 ```py
-    # How to import numpy
-    import numpy as np
-    # How to check the version of the numpy package
-    print('numpy:', np.__version__)
-    # Checking the available methods
-    print(dir(np))
+import numpy as np
 ```
 
-## Creating numpy array using
+> You can write these examples in a `.py` file. Many people who work with data use a **Jupyter notebook**, which shows each result under its code. To use one in VS Code, create a file whose name ends in `.ipynb`.
 
-### Creating int numpy arrays
+## Creating Arrays
+
+An **array** is NumPy's kind of list. We can make one from a list or a tuple:
 
 ```py
-    # Creating python List
-    python_list = [1,2,3,4,5]
+prices = np.array([2000, 3500, 5000])
 
-    # Checking data types
-    print('Type:', type (python_list)) # <class 'list'>
-    #
-    print(python_list) # [1, 2, 3, 4, 5]
-
-    two_dimensional_list = [[0,1,2], [3,4,5], [6,7,8]]
-
-    print(two_dimensional_list)  # [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
-
-    # Creating Numpy(Numerical Python) array from python list
-
-    numpy_array_from_list = np.array(python_list)
-    print(type (numpy_array_from_list))   # <class 'numpy.ndarray'>
-    print(numpy_array_from_list) # array([1, 2, 3, 4, 5])
+print(prices)        # [2000 3500 5000]
+print(type(prices))  # <class 'numpy.ndarray'>
+print(prices.tolist())  # [2000, 3500, 5000]
 ```
 
-### Creating float numpy arrays
+NumPy prints arrays without commas. `tolist()` changes an array back into a list.
 
-Creating a float numpy array from list with a float data type parameter
+A list of lists becomes a table, called a **two-dimensional array**. Here each row is a learner and each column is a subject:
 
 ```py
-    # Python list
-    python_list = [1,2,3,4,5]
+# columns: Maths, English, Biology
+marks = np.array([
+    [72, 65, 80],  # Amina
+    [55, 70, 62],  # Moses
+    [90, 84, 88],  # Sarah
+])
 
-    numy_array_from_list2 = np.array(python_list, dtype=float)
-    print(numy_array_from_list2) # array([1., 2., 3., 4., 5.])
+print(marks)
 ```
 
-### Creating boolean numpy arrays
+```text
+[[72 65 80]
+ [55 70 62]
+ [90 84 88]]
+```
 
-Creating a boolean a numpy array from list
+### Shape, Size and Data Type
 
 ```py
-    numpy_bool_array = np.array([0, 1, -1, 0, 0], dtype=bool)
-    print(numpy_bool_array) # array([False,  True,  True, False, False])
+print(marks.shape)  # (3, 3)
+print(marks.size)   # 9
+print(prices.shape) # (3,)
+print(marks.dtype)  # int64
 ```
 
-### Creating multidimensional array using numpy
+- `shape` gives the number of rows, then columns.
+- `size` gives the number of values.
+- `dtype` gives the type of the values. All the values in an array have the same type. `int64` is a whole number and `float64` is a decimal number.
 
-A numpy array may have one or multiple rows and columns
+Use `astype()` to change the type:
 
 ```py
-    two_dimensional_list = [[0,1,2], [3,4,5], [6,7,8]]
-    numpy_two_dimensional_list = np.array(two_dimensional_list)
-    print(type (numpy_two_dimensional_list))
-    print(numpy_two_dimensional_list)
+print(prices.astype(float))              # [2000. 3500. 5000.]
+print(np.array([2.9, 3.1]).astype(int))  # [2 3]
+print(np.array([1, 0, 1]).astype(bool))  # [ True False  True]
 ```
 
-```sh
-    <class 'numpy.ndarray'>
-    [[0 1 2]
-     [3 4 5]
-     [6 7 8]]
+Changing to `int` cuts off the decimal part. It does not round.
+
+**Try it:** create an array with 2 rows and 4 columns for the number of customers in two shops from Monday to Thursday. Check its shape and size. ((2, 4), 8)
+
+## Calculating with Arrays
+
+To add 500 to every price in a list, you need a loop. With an array, one line is enough:
+
+```py
+print(prices + 500)     # [2500 4000 5500]
+print(prices * 2)       # [ 4000  7000 10000]
+print(prices / 1000)    # [2.  3.5 5. ]
+print(prices * 90 // 100)  # [1800 3150 4500]
 ```
 
-### Converting numpy array to list
+The other operators, `-`, `%` and `**`, work in the same way.
+
+Two arrays of the same shape are matched value by value:
+
+```py
+quantities = np.array([10, 4, 6])
+
+print(prices * quantities)        # [20000 14000 30000]
+print((prices * quantities).sum())  # 64000
+```
+
+**Try it:** three workers earn 15000, 20000 and 18000 shillings a day, and worked 5, 6 and 4 days. Find the pay of each worker and the total. (`[75000 120000 72000]`, 267000)
+
+## Getting Items
+
+One-dimensional arrays use indexes and slices like lists. For a table, write `[row, column]`, and count from 0:
+
+```py
+print(marks[0])     # [72 65 80]
+print(marks[0, 2])  # 80
+print(marks[:, 0])  # [72 55 90]
+```
+
+`marks[0]` is Amina's row. `marks[0, 2]` is Amina's Biology mark. A colon means "all", so `marks[:, 0]` is the Maths mark of every learner.
+
+Slices take part of a table. This gives the first two learners and the first two subjects:
+
+```py
+print(marks[0:2, 0:2])
+```
+
+```text
+[[72 65]
+ [55 70]]
+```
+
+A step of `-1` reverses the order, as it does in lists. `marks[::-1]` reverses the rows, and `marks[::-1, ::-1]` reverses the rows and the columns.
+
+## Filtering
+
+A comparison checks every value and gives `True` or `False` for each. Put it in square brackets to keep only the values that are `True`:
+
+```py
+maths = marks[:, 0]
+
+print(maths >= 60)         # [ True False  True]
+print(maths[maths >= 60])  # [72 90]
+print((marks >= 80).sum()) # 4
+```
+
+`sum()` counts `True` as 1, so the last line shows how many marks are 80 or more.
+
+**Try it:** the rainfall in one week, in millimetres, was `[0, 12, 5, 0, 20, 3, 0]`. Print the days with more than 4 mm, and count the days with no rain. (`[12 5 20]`, 3)
+
+## Changing Values and Missing Values
+
+Change a value by its position:
+
+```py
+marks[1, 0] = 58  # Moses's Maths mark was corrected
+print(marks[1])   # [58 70 62]
+```
+
+Sometimes a value is unknown, such as the mark of a learner who was sick. Do not write 0, because 0 is a real mark. Use `np.nan`, which means "not a number":
+
+```py
+english = np.array([65, np.nan, 84])
+
+print(np.mean(english))     # nan
+print(np.nanmean(english))  # 74.5
+```
+
+A normal calculation with `nan` gives `nan`. `nanmean()` leaves the missing values out. There are also `nansum()`, `nanmin()` and `nanmax()`.
+
+## Creating Arrays Quickly
+
+```py
+print(np.zeros(3))              # [0. 0. 0.]
+print(np.ones(3, dtype=int))    # [1 1 1]
+print(np.arange(0, 11, 2))      # [ 0  2  4  6  8 10]
+print(np.linspace(0, 1, 5))     # [0.   0.25 0.5  0.75 1.  ]
+print(np.tile([1, 2], 3))       # [1 2 1 2 1 2]
+print(np.repeat([1, 2], 3))     # [1 1 1 2 2 2]
+```
+
+- `arange(start, stop, step)` works like `range()`, so the stop value is not included.
+- `linspace(start, stop, how_many)` gives evenly spaced values and **includes** the stop value.
+- `tile()` repeats the whole list, and `repeat()` repeats each value.
+
+`np.zeros((2, 3))` gives a table with 2 rows and 3 columns. For values such as 10, 100 and 1000, use `np.logspace(1, 3, 3)`, which gives powers of 10.
+
+## Changing the Shape
+
+`reshape()` arranges the same values in a new number of rows and columns. The total number of values must stay the same:
+
+```py
+sales = np.array([45, 52, 38, 60, 75, 90])  # two weeks, three days each
+weeks = sales.reshape(2, 3)
+
+print(weeks)
+print(weeks.flatten())
+```
+
+```text
+[[45 52 38]
+ [60 75 90]]
+[45 52 38 60 75 90]
+```
+
+`flatten()` changes a table back into one row.
+
+Join arrays with `hstack()` (side by side) or `vstack()` (one above the other):
+
+```py
+morning = np.array([10, 12, 9])
+evening = np.array([20, 25, 18])
+
+print(np.hstack((morning, evening)))
+print(np.vstack((morning, evening)))
+```
+
+```text
+[10 12  9 20 25 18]
+[[10 12  9]
+ [20 25 18]]
+```
+
+## Statistics with NumPy
+
+```py
+print(marks.min())     # 58
+print(marks.max())     # 90
+print(round(marks.mean(), 1))  # 74.3
+print(np.median(marks))        # 72.0
+print(round(marks.std(), 1))   # 11.0
+print(np.percentile(marks, 25))  # 65.0
+```
+
+`np.percentile(marks, 25)` is the value below which about 25 percent of the marks fall.
+
+### Rows or Columns
+
+Usually we want one answer for each learner or each subject. Choose the direction with `axis`:
+
+```py
+print(marks.mean(axis=1).round(1))  # [72.3 63.3 87.3]
+print(marks.mean(axis=0).round(1))  # [73.3 73.  76.7]
+print(marks.max(axis=0))            # [90 84 88]
+```
+
+| Code | Direction | In this table |
+| --- | --- | --- |
+| `axis=1` | across each row | one answer for each learner |
+| `axis=0` | down each column | one answer for each subject |
+
+**Try it:** use your table of customers in two shops. Find the total for each shop and the average for each day.
+
+## Random Numbers
+
+Random numbers are useful for games, for choosing a sample, and for practice data. The results change each time:
+
+```py
+rng = np.random.default_rng()
+
+print(rng.integers(1, 7, size=5))   # e.g. [3 6 1 1 4]
+print(rng.random(2))                # e.g. [0.5312 0.0894]
+print(rng.choice(['red', 'blue'], size=3))  # e.g. ['blue' 'red' 'blue']
+```
+
+`integers(1, 7)` gives whole numbers from 1 to 6, because the stop value is not included.
+
+To get the same numbers every time, give a starting number, called a **seed**: `np.random.default_rng(1)`.
+
+In many large groups, such as people's heights, most values are near the mean and few are far from it. This is called a **normal distribution**. `rng.normal(60, 10, 1000)` makes 1000 values with a mean near 60 and a standard deviation near 10.
+
+## Drawing Graphs
+
+A graph shows a pattern faster than a table of numbers.
+
+### Line Graph
+
+A rider charges 1000 shillings to start and 500 shillings for each kilometre:
 
 ```python
-# We can always convert an array back to a python list using tolist().
-np_to_list = numpy_array_from_list.tolist()
-print(type (np_to_list))
-print('one dimensional array:', np_to_list)
-print('two dimensional array: ', numpy_two_dimensional_list.tolist())
-```
-
-```sh
-    <class 'list'>
-    one dimensional array: [1, 2, 3, 4, 5]
-    two dimensional array:  [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
-```
-
-### Creating numpy array from tuple
-
-```py
-# Numpy array from tuple
-# Creating tuple in Python
-python_tuple = (1,2,3,4,5)
-print(type (python_tuple)) # <class 'tuple'>
-print('python_tuple: ', python_tuple) # python_tuple:  (1, 2, 3, 4, 5)
-
-numpy_array_from_tuple = np.array(python_tuple)
-print(type (numpy_array_from_tuple)) # <class 'numpy.ndarray'>
-print('numpy_array_from_tuple: ', numpy_array_from_tuple) # numpy_array_from_tuple:  [1 2 3 4 5]
-```
-
-### Shape of numpy array
-
-The shape method provide the shape of the array as a tuple. The first is the row and the second is the column. If the array is just one dimensional it returns the size of the array.
-
-```py
-    nums = np.array([1, 2, 3, 4, 5])
-    print(nums)
-    print('shape of nums: ', nums.shape)
-    numpy_two_dimensional_list = np.array([[0,1,2],[3,4,5],[6,7,8]])
-    print(numpy_two_dimensional_list)
-    print('shape of numpy_two_dimensional_list: ', numpy_two_dimensional_list.shape)
-    three_by_four_array = np.array([[0, 1, 2, 3],
-        [4,5,6,7],
-        [8,9,10,11]])
-    print(three_by_four_array)
-    print('shape of three_by_four_array: ', three_by_four_array.shape)
-
-```
-
-```sh
-    [1 2 3 4 5]
-    shape of nums:  (5,)
-    [[0 1 2]
-     [3 4 5]
-     [6 7 8]]
-    shape of numpy_two_dimensional_list:  (3, 3)
-    (3, 4)
-```
-
-### Data type of numpy array
-
-Type of data types: str, int, float, complex, bool, list, None
-
-```py
-int_lists = [-3, -2, -1, 0, 1, 2,3]
-int_array = np.array(int_lists)
-float_array = np.array(int_lists, dtype=float)
-
-print(int_array)
-print(int_array.dtype)
-print(float_array)
-print(float_array.dtype)
-```
-
-```sh
-    [-3 -2 -1  0  1  2  3]
-    int64
-    [-3. -2. -1.  0.  1.  2.  3.]
-    float64
-```
-
-### Size of a numpy array
-
-In numpy to know the number of items in a numpy array list we use size
-
-```py
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-two_dimensional_list = np.array([[0, 1, 2],
-                              [3, 4, 5],
-                              [6, 7, 8]])
-
-print('The size:', numpy_array_from_list.size) # 5
-print('The size:', two_dimensional_list.size)  # 3
-
-```
-
-```sh
-    The size: 5
-    The size: 9
-```
-
-## Mathematical Operation using numpy
-
-NumPy array is not like exactly like python list. To do mathematical operation in Python list we have to loop through the items but numpy can allow to do any mathematical operation without looping.
-Mathematical Operation:
-
-- Addition (+)
-- Subtraction (-)
-- Multiplication (\*)
-- Division (/)
-- Modules (%)
-- Floor Division(//)
-- Exponential(\*\*)
-
-### Addition
-
-```py
-# Mathematical Operation
-# Addition
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_plus_original = numpy_array_from_list  + 10
-print(ten_plus_original)
-
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [11 12 13 14 15]
-```
-
-### Subtraction
-
-```python
-# Subtraction
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_minus_original = numpy_array_from_list  - 10
-print(ten_minus_original)
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [-9 -8 -7 -6 -5]
-```
-
-### Multiplication
-
-```python
-# Multiplication
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_times_original = numpy_array_from_list * 10
-print(ten_times_original)
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [10 20 30 40 50]
-```
-
-### Division
-
-```python
-# Division
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_times_original = numpy_array_from_list / 10
-print(ten_times_original)
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [0.1 0.2 0.3 0.4 0.5]
-```
-
-### Modulus
-
-```python
-# Modulus; Finding the remainder
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_times_original = numpy_array_from_list % 3
-print(ten_times_original)
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [1 2 0 1 2]
-```
-
-### Floor Division
-
-```py
-# Floor division: the division result without the remainder
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_times_original = numpy_array_from_list // 10
-print(ten_times_original)
-```
-
-### Exponential
-
-```py
-# Exponential is finding some number the power of another:
-numpy_array_from_list = np.array([1, 2, 3, 4, 5])
-print('original array: ', numpy_array_from_list)
-ten_times_original = numpy_array_from_list  ** 2
-print(ten_times_original)
-```
-
-```sh
-    original array:  [1 2 3 4 5]
-    [ 1  4  9 16 25]
-```
-
-## Checking data types
-
-```py
-#Int,  Float numbers
-numpy_int_arr = np.array([1,2,3,4])
-numpy_float_arr = np.array([1.1, 2.0,3.2])
-numpy_bool_arr = np.array([-3, -2, 0, 1,2,3], dtype='bool')
-
-print(numpy_int_arr.dtype)
-print(numpy_float_arr.dtype)
-print(numpy_bool_arr.dtype)
-```
-
-```sh
-    int64
-    float64
-    bool
-```
-
-### Converting types
-
-We can convert the data types of numpy array
-
-1. Int to Float
-
-```py
-numpy_int_arr = np.array([1,2,3,4], dtype = 'float')
-numpy_int_arr
-```
-
-    array([1., 2., 3., 4.])
-
-2. Float to Int
-
-```py
-numpy_int_arr = np.array([1., 2., 3., 4.], dtype = 'int')
-numpy_int_arr
-```
-
-```sh
-    array([1, 2, 3, 4])
-```
-
-3. Int ot boolean
-
-```py
-np.array([-3, -2, 0, 1,2,3], dtype='bool')
-
-```
-
-```sh
-    array([ True,  True, False,  True,  True,  True])
-```
-
-4. Int to str
-
-```py
-numpy_float_arr.astype('int').astype('str')
-```
-
-```sh
-    array(['1', '2', '3'], dtype='<U21')
-```
-
-## Multi-dimensional Arrays
-
-```py
-# 2 Dimension Array
-two_dimension_array = np.array([(1,2,3),(4,5,6), (7,8,9)])
-print(type (two_dimension_array))
-print(two_dimension_array)
-print('Shape: ', two_dimension_array.shape)
-print('Size:', two_dimension_array.size)
-print('Data type:', two_dimension_array.dtype)
-```
-
-```sh
-    <class 'numpy.ndarray'>
-    [[1 2 3]
-     [4 5 6]
-     [7 8 9]]
-    Shape:  (3, 3)
-    Size: 9
-    Data type: int64
-```
-
-### Getting items from a numpy array
-
-```py
-# 2 Dimension Array
-two_dimension_array = np.array([[1,2,3],[4,5,6], [7,8,9]])
-first_row = two_dimension_array[0]
-second_row = two_dimension_array[1]
-third_row = two_dimension_array[2]
-print('First row:', first_row)
-print('Second row:', second_row)
-print('Third row: ', third_row)
-```
-
-```sh
-    First row: [1 2 3]
-    Second row: [4 5 6]
-    Third row:  [7 8 9]
-```
-
-```py
-first_column= two_dimension_array[:,0]
-second_column = two_dimension_array[:,1]
-third_column = two_dimension_array[:,2]
-print('First column:', first_column)
-print('Second column:', second_column)
-print('Third column: ', third_column)
-print(two_dimension_array)
-
-```
-
-```sh
-    First column: [1 4 7]
-    Second column: [2 5 8]
-    Third column:  [3 6 9]
-    [[1 2 3]
-     [4 5 6]
-     [7 8 9]]
-```
-
-## Slicing Numpy array
-
-Slicing in numpy is similar to slicing in python list
-
-```py
-two_dimension_array = np.array([[1,2,3],[4,5,6], [7,8,9]])
-first_two_rows_and_columns = two_dimension_array[0:2, 0:2]
-print(first_two_rows_and_columns)
-```
-
-```sh
-    [[1 2]
-     [4 5]]
-```
-
-### How to reverse the rows and the whole array?
-
-```py
-two_dimension_array[::]
-```
-
-```sh
-    array([[1, 2, 3],
-           [4, 5, 6],
-           [7, 8, 9]])
-```
-
-### Reverse the row and column positions
-
-```py
-    two_dimension_array = np.array([[1,2,3],[4,5,6], [7,8,9]])
-    two_dimension_array[::-1,::-1]
-```
-
-```sh
-    array([[9, 8, 7],
-           [6, 5, 4],
-           [3, 2, 1]])
-```
-
-## How to represent missing values ?
-
-```python
-    print(two_dimension_array)
-    two_dimension_array[1,1] = 55
-    two_dimension_array[1,2] =44
-    print(two_dimension_array)
-```
-
-```sh
-    [[1 2 3]
-     [4 5 6]
-     [7 8 9]]
-    [[ 1  2  3]
-     [ 4 55 44]
-     [ 7  8  9]]
-```
-
-```py
-    # Numpy Zeroes
-    # numpy.zeros(shape, dtype=float, order='C')
-    numpy_zeroes = np.zeros((3,3),dtype=int,order='C')
-    numpy_zeroes
-```
-
-```sh
-    array([[0, 0, 0],
-           [0, 0, 0],
-           [0, 0, 0]])
-```
-
-```py
-# Numpy Zeroes
-numpy_ones = np.ones((3,3),dtype=int,order='C')
-print(numpy_ones)
-```
-
-```sh
-    [[1 1 1]
-     [1 1 1]
-     [1 1 1]]
-```
-
-```py
-twoes = numpy_ones * 2
-```
-
-```py
-# Reshape
-# numpy.reshape(), numpy.flatten()
-first_shape  = np.array([(1,2,3), (4,5,6)])
-print(first_shape)
-reshaped = first_shape.reshape(3,2)
-print(reshaped)
-
-```
-
-```sh
-    [[1 2 3]
-     [4 5 6]]
-    [[1 2]
-     [3 4]
-     [5 6]]
-```
-
-```py
-flattened = reshaped.flatten()
-flattened
-```
-
-```sh
-    array([1, 2, 3, 4, 5, 6])
-```
-
-```py
-    ## Horitzontal Stack
-    np_list_one = np.array([1,2,3])
-    np_list_two = np.array([4,5,6])
-
-    print(np_list_one + np_list_two)
-
-    print('Horizontal Append:', np.hstack((np_list_one, np_list_two)))
-```
-
-```sh
-    [5 7 9]
-    Horizontal Append: [1 2 3 4 5 6]
-```
-
-```py
-    ## Vertical Stack
-    print('Vertical Append:', np.vstack((np_list_one, np_list_two)))
-```
-
-```sh
-    Vertical Append: [[1 2 3]
-     [4 5 6]]
-```
-
-#### Generating Random Numbers
-
-```py
-    # Generate a random float  number
-    random_float = np.random.random()
-    random_float
-```
-
-```sh
-    0.018929887384753874
-```
-
-```py
-    # Generate a random float  number
-    random_floats = np.random.random(5)
-    random_floats
-```
-
-```sh
-    array([0.26392192, 0.35842215, 0.87908478, 0.41902195, 0.78926418])
-```
-
-```py
-    # Generating a random integers between 0 and 10
-
-    random_int = np.random.randint(0, 11)
-    random_int
-```
-
-```sh
-    4
-```
-
-```py
-    # Generating a random integers between 2 and 11, and creating a one row array
-    random_int = np.random.randint(2,10, size=4)
-    random_int
-```
-
-```sh
-    array([8, 8, 8, 2])
-```
-
-```py
-    # Generating a random integers between 0 and 10
-    random_int = np.random.randint(2,10, size=(3,3))
-    random_int
-```
-
-```sh
-    array([[3, 5, 3],
-           [7, 3, 6],
-           [2, 3, 3]])
-```
-
-### Generationg random numbers
-
-```py
-    # np.random.normal(mu, sigma, size)
-    normal_array = np.random.normal(79, 15, 80)
-    normal_array
-
-```
-
-```sh
-    array([ 89.49990595,  82.06056961, 107.21445842,  38.69307086,
-            47.85259157,  93.07381061,  76.40724259,  78.55675184,
-            72.17358173,  47.9888899 ,  65.10370622,  76.29696568,
-            95.58234254,  68.14897213,  38.75862686, 122.5587927 ,
-            67.0762565 ,  95.73990864,  81.97454563,  92.54264805,
-            59.37035153,  77.76828101,  52.30752166,  64.43109931,
-            62.63695351,  90.04616138,  75.70009094,  49.87586877,
-            80.22002414,  68.56708848,  76.27791052,  67.24343975,
-            81.86363935,  78.22703433, 102.85737041,  65.15700341,
-            84.87033426,  76.7569997 ,  64.61321853,  67.37244562,
-            74.4068773 ,  58.65119655,  71.66488727,  53.42458179,
-            70.26872028,  60.96588544,  83.56129414,  72.14255326,
-            81.00787609,  71.81264853,  72.64168853,  86.56608717,
-            94.94667321,  82.32676973,  70.5165446 ,  85.43061003,
-            72.45526212,  87.34681775,  87.69911217, 103.02831489,
-            75.28598596,  67.17806893,  92.41274447, 101.06662611,
-            87.70013935,  70.73980645,  46.40368207,  50.17947092,
-            61.75618542,  90.26191397,  78.63968639,  70.84550744,
-            88.91826581, 103.91474733,  66.3064638 ,  79.49726264,
-            70.81087439,  83.90130623,  87.58555972,  59.95462521])
-```
-
-## Numpy and Statistics
-
-```py
 import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set()
-plt.hist(normal_array, color="grey", bins=50)
-```
 
-```sh
-    (array([2., 0., 0., 0., 1., 2., 2., 0., 2., 0., 0., 1., 2., 2., 1., 4., 3.,
-            4., 2., 7., 2., 2., 5., 4., 2., 4., 3., 2., 1., 5., 3., 0., 3., 2.,
-            1., 0., 0., 1., 3., 0., 1., 0., 0., 0., 0., 0., 0., 0., 0., 1.]),
-     array([ 38.69307086,  40.37038529,  42.04769973,  43.72501417,
-             45.4023286 ,  47.07964304,  48.75695748,  50.43427191,
-             52.11158635,  53.78890079,  55.46621523,  57.14352966,
-             58.8208441 ,  60.49815854,  62.17547297,  63.85278741,
-             65.53010185,  67.20741628,  68.88473072,  70.56204516,
-             72.23935959,  73.91667403,  75.59398847,  77.27130291,
-             78.94861734,  80.62593178,  82.30324622,  83.98056065,
-             85.65787509,  87.33518953,  89.01250396,  90.6898184 ,
-             92.36713284,  94.04444727,  95.72176171,  97.39907615,
-             99.07639058, 100.75370502, 102.43101946, 104.1083339 ,
-            105.78564833, 107.46296277, 109.14027721, 110.81759164,
-            112.49490608, 114.17222052, 115.84953495, 117.52684939,
-            119.20416383, 120.88147826, 122.5587927 ]),
-     <a list of 50 Patch objects>)
-```
-
-### Matrix in numpy
-
-```py
-
-four_by_four_matrix = np.matrix(np.ones((4,4), dtype=float))
-```
-
-```py
-four_by_four_matrix
-```
-
-```sh
-matrix([[1., 1., 1., 1.],
-            [1., 1., 1., 1.],
-            [1., 1., 1., 1.],
-            [1., 1., 1., 1.]])
-```
-
-```py
-np.asarray(four_by_four_matrix)[2] = 2
-four_by_four_matrix
-```
-
-```sh
-
-matrix([[1., 1., 1., 1.],
-            [1., 1., 1., 1.],
-            [2., 2., 2., 2.],
-            [1., 1., 1., 1.]])
-```
-
-### Numpy numpy.arange()
-
-#### What is Arrange?
-
-Sometimes, you want to create values that are evenly spaced within a defined interval. For instance, you want to create values from 1 to 10; you can use numpy.arange() function
-
-```py
-# creating list using range(starting, stop, step)
-lst = range(0, 11, 2)
-lst
-```
-
-```python
-range(0, 11, 2)
-```
-
-```python
-for l in lst:
-    print(l)
-```
-
-```sh 0
-    2
-    4
-    6
-    8
-    10
-```
-
-```py
-# Similar to range arange numpy.arange(start, stop, step)
-whole_numbers = np.arange(0, 20, 1)
-whole_numbers
-```
-
-```sh
-array([ 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16,
-           17, 18, 19])
-```
-
-```py
-natural_numbers = np.arange(1, 20, 1)
-natural_numbers
-```
-
-```py
-odd_numbers = np.arange(1, 20, 2)
-odd_numbers
-```
-
-```sh
-    array([ 1,  3,  5,  7,  9, 11, 13, 15, 17, 19])
-```
-
-```py
-even_numbers = np.arange(2, 20, 2)
-even_numbers
-```
-
-```sh
-    array([ 2,  4,  6,  8, 10, 12, 14, 16, 18])
-```
-
-### Creating sequence of numbers using linspace
-
-```py
-# numpy.linspace()
-# numpy.logspace() in Python with Example
-# For instance, it can be used to create 10 values from 1 to 5 evenly spaced.
-np.linspace(1.0, 5.0, num=10)
-```
-
-```sh
-    array([1.        , 1.44444444, 1.88888889, 2.33333333, 2.77777778,
-           3.22222222, 3.66666667, 4.11111111, 4.55555556, 5.        ])
-```
-
-```py
-# not to include the last value in the interval
-np.linspace(1.0, 5.0, num=5, endpoint=False)
-```
-
-```
-array([1. , 1.8, 2.6, 3.4, 4.2])
-```
-
-```py
-# LogSpace
-# LogSpace returns even spaced numbers on a log scale. Logspace has the same parameters as np.linspace.
-
-# Syntax:
-
-# numpy.logspace(start, stop, num, endpoint)
-
-np.logspace(2, 4.0, num=4)
-```
-
-```sh
-
-array([  100.        ,   464.15888336,  2154.43469003, 10000.        ])
-```
-
-```py
-# to check the size of an array
-x = np.array([1,2,3], dtype=np.complex128)
-```
-
-```py
-x
-```
-
-```sh
-    array([1.+0.j, 2.+0.j, 3.+0.j])
-```
-
-```py
-x.itemsize
-```
-
-```sh
-16
-```
-
-```py
-# indexing and Slicing NumPy Arrays in Python
-np_list = np.array([(1,2,3), (4,5,6)])
-np_list
-
-```
-
-```sh
-    array([[1, 2, 3],
-           [4, 5, 6]])
-```
-
-```py
-print('First row: ', np_list[0])
-print('Second row: ', np_list[1])
-
-```
-
-```sh
-
-    First row:  [1 2 3]
-    Second row:  [4 5 6]
-```
-
-```p
-print('First column: ', np_list[:,0])
-print('Second column: ', np_list[:,1])
-print('Third column: ', np_list[:,2])
-
-```
-
-```sh
-    First column:  [1 4]
-    Second column:  [2 5]
-    Third column:  [3 6]
-```
-
-### NumPy Statistical Functions with Example
-
-NumPy has quite useful statistical functions for finding minimum, maximum, mean, median, percentile,standard deviation and variance, etc from the given elements in the array.
-The functions are explained as follows −
-Statistical function
-Numpy is equipped with the robust statistical function as listed below
-
-- Numpy Functions
-  - Min np.min()
-  - Max np.max()
-  - Mean np.mean()
-  - Median np.median()
-  - Variance
-  - Percentile
-  - Standard deviation np.std()
-
-```python
-np_normal_dis = np.random.normal(5, 0.5, 100)
-np_normal_dis
-## min, max, mean, median, sd
-print('min: ', two_dimension_array.min())
-print('max: ', two_dimension_array.max())
-print('mean: ',two_dimension_array.mean())
-# print('median: ', two_dimension_array.median())
-print('sd: ', two_dimension_array.std())
-```
-
-    min:  1
-    max:  55
-    mean:  14.777777777777779
-    sd:  18.913709183069525
-
-```python
-min:  1
-max:  55
-mean:  14.777777777777779
-sd:  18.913709183069525
-```
-
-```python
-print(two_dimension_array)
-print('Column with minimum: ', np.amin(two_dimension_array,axis=0))
-print('Column with maximum: ', np.amax(two_dimension_array,axis=0))
-print('=== Row ==')
-print('Row with minimum: ', np.amin(two_dimension_array,axis=1))
-print('Row with maximum: ', np.amax(two_dimension_array,axis=1))
-```
-
-    [[ 1  2  3]
-     [ 4 55 44]
-     [ 7  8  9]]
-    Column with minimum:  [1 2 3]
-    Column with maximum:  [ 7 55 44]
-    === Row ==
-    Row with minimum:  [1 4 7]
-    Row with maximum:  [ 3 55  9]
-
-### How to create repeating sequences?
-
-```python
-a = [1,2,3]
-
-# Repeat whole of 'a' two times
-print('Tile:   ', np.tile(a, 2))
-
-# Repeat each element of 'a' two times
-print('Repeat: ', np.repeat(a, 2))
-
-```
-
-    Tile:    [1 2 3 1 2 3]
-    Repeat:  [1 1 2 2 3 3]
-
-### How to generate random numbers?
-
-```python
-# One random number between [0,1)
-one_random_num = np.random.random()
-one_random_in = np.random
-print(one_random_num)
-```
-
-    0.6149403282678213
-
-```python
-0.4763968133790438
-```
-
-    0.4763968133790438
-
-```python
-# Random numbers between [0,1) of shape 2,3
-r = np.random.random(size=[2,3])
-print(r)
-```
-
-    [[0.13031737 0.4429537  0.1129527 ]
-     [0.76811539 0.88256594 0.6754075 ]]
-
-```python
-print(np.random.choice(['a', 'e', 'i', 'o', 'u'], size=10))
-```
-
-    ['u' 'o' 'o' 'i' 'e' 'e' 'u' 'o' 'u' 'a']
-
-```python
-['i' 'u' 'e' 'o' 'a' 'i' 'e' 'u' 'o' 'i']
-```
-
-    ['iueoaieuoi']
-
-```python
-## Random numbers between [0, 1] of shape 2, 2
-rand = np.random.rand(2,2)
-rand
-```
-
-    array([[0.97992598, 0.79642484],
-           [0.65263629, 0.55763145]])
-
-```python
-rand2 = np.random.randn(2,2)
-rand2
-
-```
-
-    array([[ 1.65593322, -0.52326621],
-           [ 0.39071179, -2.03649407]])
-
-```python
-# Random integers between [0, 10) of shape 2,5
-rand_int = np.random.randint(0, 10, size=[5,3])
-rand_int
-```
-
-    array([[0, 7, 5],
-           [4, 1, 4],
-           [3, 5, 3],
-           [4, 3, 8],
-           [4, 6, 7]])
-
-```py
-from scipy import stats
-np_normal_dis = np.random.normal(5, 0.5, 1000) # mean, standard deviation, number of samples
-np_normal_dis
-## min, max, mean, median, sd
-print('min: ', np.min(np_normal_dis))
-print('max: ', np.max(np_normal_dis))
-print('mean: ', np.mean(np_normal_dis))
-print('median: ', np.median(np_normal_dis))
-print('mode: ', stats.mode(np_normal_dis))
-print('sd: ', np.std(np_normal_dis))
-```
-
-```sh
-
-    min:  3.557811005458804
-    max:  6.876317743643499
-    mean:  5.035832048106663
-    median:  5.020161980441937
-    mode:  ModeResult(mode=array([3.55781101]), count=array([1]))
-    sd:  0.489682424165213
-
-```
-
-```python
-plt.hist(np_normal_dis, color="grey", bins=21)
+distance = np.arange(0, 11)
+fare = 1000 + 500 * distance
+
+plt.plot(distance, fare)
+plt.title('Fare for a journey')
+plt.xlabel('Distance (km)')
+plt.ylabel('Fare (UGX)')
+plt.grid()
 plt.show()
 ```
 
-![png](../test_files/test_121_0.png)
+![A straight line that rises from 1,000 shillings at 0 km to 6,000 shillings at 10 km](../images/day24_fare_line.png)
+
+The line is straight because every kilometre adds the same amount. This is a **linear** relationship.
+
+### Histogram
+
+A histogram groups values and shows how many are in each group:
 
 ```python
-# numpy.dot(): Dot Product in Python using Numpy
-# Dot Product
-# Numpy is powerful library for matrices computation. For instance, you can compute the dot product with np.dot
+rng = np.random.default_rng(1)
+exam_marks = rng.normal(60, 10, 1000)
 
-# Syntax
-
-# numpy.dot(x, y, out=None)
+plt.hist(exam_marks, bins=20, edgecolor='white')
+plt.title('Marks of 1,000 learners')
+plt.xlabel('Mark')
+plt.ylabel('Number of learners')
+plt.show()
 ```
 
-### Linear Algebra
+![A histogram shaped like a hill, highest near a mark of 60](../images/day24_marks_histogram.png)
 
-1. Dot Product
+Most marks are near 60. Always give a graph a title, and label both axes with their units.
 
-```python
-## Linear algebra
-### Dot product: product of two arrays
-f = np.array([1,2,3])
-g = np.array([4,5,3])
-### 1*4+2*5 + 3*6
-np.dot(f, g)  # 23
-```
+**Try it:** draw a line graph of a week's rainfall: `[0, 12, 5, 0, 20, 3, 0]`. Label both axes.
 
-### NumPy Matrix Multiplication with np.matmul()
+## Working with Matrices
 
-```python
-### Matmul: matruc product of two arrays
-h = [[1,2],[3,4]]
-i = [[5,6],[7,8]]
-### 1*5+2*7 = 19
-np.matmul(h, i)
-```
+This section is for learners who have met matrices in mathematics. In NumPy, a matrix is a two-dimensional array.
 
-```sh
-    array([[19, 22],
-           [43, 50]])
-
-```
+The **dot product** multiplies matching values and adds the results. It gives a shopping bill in one step:
 
 ```py
-## Determinant 2*2 matrix
-### 5*8-7*6np.linalg.det(i)
+print(np.dot(prices, quantities))  # 64000
 ```
 
-```python
-np.linalg.det(i)
+Use `@` to multiply matrices, and `np.linalg.solve()` to solve simultaneous equations. Suppose 2 chapatis and 1 tea cost 3500 shillings, and 1 chapati and 3 teas cost 5500:
+
+```py
+a = np.array([[1, 2], [3, 4]])
+b = np.array([[5, 6], [7, 8]])
+print((a @ b).tolist())            # [[19, 22], [43, 50]]
+print(round(np.linalg.det(b), 1))  # -2.0
+
+amounts = np.array([[2, 1], [1, 3]])
+costs = np.array([3500, 5500])
+print(np.linalg.solve(amounts, costs))  # [1000. 1500.]
 ```
 
-    -1.999999999999999
+A chapati costs 1000 shillings and a tea costs 1500. `a * b` is different: it only multiplies the values in matching positions.
 
-```python
-Z = np.zeros((8,8))
-Z[1::2,::2] = 1
-Z[::2,1::2] = 1
+## Common Mistakes
+
+**1. Forgetting the square brackets.** `np.array(1, 2, 3)` gives a `TypeError`. Write `np.array([1, 2, 3])`.
+
+**2. Expecting a list to calculate like an array.**
+
+```py
+print([2000, 3500] * 2)            # [2000, 3500, 2000, 3500]
+print(np.array([2000, 3500]) * 2)  # [4000 7000]
 ```
 
-```python
-Z
+**3. Changing a slice by accident.** A slice of an array is not a copy, so changing it also changes the original. Use `copy()`:
+
+```py
+original = np.array([10, 20, 30])
+part = original[:2]
+part[0] = 99
+print(original)  # [99 20 30]
+
+safe = original[:2].copy()
+safe[0] = 5
+print(original)  # [99 20 30]
 ```
 
-    array([[0., 1., 0., 1., 0., 1., 0., 1.],
-           [1., 0., 1., 0., 1., 0., 1., 0.],
-           [0., 1., 0., 1., 0., 1., 0., 1.],
-           [1., 0., 1., 0., 1., 0., 1., 0.],
-           [0., 1., 0., 1., 0., 1., 0., 1.],
-           [1., 0., 1., 0., 1., 0., 1., 0.],
-           [0., 1., 0., 1., 0., 1., 0., 1.],
-           [1., 0., 1., 0., 1., 0., 1., 0.]])
+**4. Mixing up `axis=0` and `axis=1`.** Count the answers. If you want one answer for each row, use `axis=1`.
 
-```python
-new_list = [ x + 2 for x in range(0, 11)]
-```
+## Summary
 
-```python
-new_list
-```
+| Task | Code |
+| --- | --- |
+| Create an array | `np.array([1, 2, 3])` |
+| Rows and columns | `a.shape` |
+| Calculate with every value | `a * 2` |
+| One value, one row, one column | `a[0, 2]`, `a[0]`, `a[:, 0]` |
+| Filter | `a[a > 50]` |
+| Average | `a.mean()`, `a.mean(axis=0)` |
+| Ignore missing values | `np.nanmean(a)` |
+| Change the shape | `a.reshape(2, 3)` |
+| Random whole numbers | `np.random.default_rng().integers(1, 7)` |
 
-    [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+### Lists and Arrays
 
-```python
-[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-```
+| List | NumPy array |
+| --- | --- |
+| can mix different types | all values have one type |
+| can grow and shrink | keeps its size; joining makes a new array |
+| needs a loop to calculate | calculates with every value at once |
+| good for general work | faster and uses less memory for many numbers |
 
-    [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+## Exercises
 
-```python
-np_arr = np.array(range(0, 11))
-np_arr + 2
-```
+### Level 1
 
-array([ 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+1. Repeat all the examples in this lesson.
+2. Create an array of the whole numbers from 1 to 20. From it, make an array of the even numbers. Find their sum. (110)
+3. Change the temperatures `[25, 30, 18, 22]` from °C to °F with one line of code. Multiply by 9, divide by 5, and add 32. (`[77. 86. 64.4 71.6]`)
+4. Create a table with 3 rows and 4 columns from the numbers 1 to 12. Print its second row, its last column, and the number in row 3, column 2. (`[5 6 7 8]`, `[ 4  8 12]`, 10)
 
-We use linear equation for quantities which have linear relationship. Let's see the example below:
+### Level 2
 
-```python
-temp = np.array([1,2,3,4,5])
-pressure = temp * 2 + 5
-pressure
-```
+1. The marks of three learners in four tests are `[[60, 72, 55, 80], [45, 50, 62, 58], [90, 85, 88, 95]]`. Find each learner's average (66.75, 53.75, 89.5), each test's average to 1 decimal place (65.0, 69.0, 68.3, 77.7), and the number of marks below 60 (4).
+2. Roll two dice 1000 times with random numbers. Add each pair, and draw a histogram of the totals. Which total appears most often? Explain why.
+3. Create an 8 by 8 table of zeros. Use slices with a step of 2 to change it into a chessboard of 0s and 1s. How many 1s are there? (32)
 
-array([ 7, 9, 11, 13, 15])
+### Level 3
 
-```python
-plt.plot(temp,pressure)
-plt.xlabel('Temperature in oC')
-plt.ylabel('Pressure in atm')
-plt.title('Temperature vs Pressure')
-plt.xticks(np.arange(0, 6, step=0.5))
-plt.show()
-```
+1. The file `data/weight-height.csv` has the heights, in inches, and the weights, in pounds, of 10,000 people. Read the numbers with this code, then answer the questions:
 
-![png](../test_files/test_141_0.png)
+    ```python
+    people = np.loadtxt('./data/weight-height.csv', delimiter=',', skiprows=1, usecols=(1, 2))
+    heights = people[:, 0] * 2.54      # centimetres
+    weights = people[:, 1] * 0.453592  # kilograms
+    ```
 
-To draw the Gaussian normal distribution using numpy. As you can see below, the numpy can generate random numbers. To create random sample, we need the mean(mu), sigma(standard deviation), number of data points.
+   1. Find the mean and the standard deviation of the heights. (168.6 cm, 9.8 cm)
+   2. Find the median weight. (73.1 kg)
+   3. How many people are taller than 180 cm? (1341)
+   4. Draw a histogram of the heights. Where is the highest part, and what does that tell you?
 
-```python
-mu = 28
-sigma = 15
-samples = 100000
+### Real-Life Practice
 
-x = np.random.normal(mu, sigma, samples)
-ax = sns.distplot(x);
-ax.set(xlabel="x", ylabel='y')
-plt.show()
-```
+1. A shop's sales in thousands of shillings, for three weeks from Monday to Saturday, are:
 
-![png](../test_files/test_143_0.png)
+    ```py
+    sales = np.array([
+        [45, 52, 38, 60, 75, 90],
+        [50, 48, 41, 66, 80, 95],
+        [40, 55, 36, 58, 70, 88],
+    ])
+    ```
 
-# Summary
+    Find the total for each week, the average for each day to 1 decimal place, and the best day of the week. (`[360 380 347]`, `[45. 51.7 38.3 61.3 75. 91.]`, Saturday)
 
-To summarize, the main differences with python lists are:
-
-1. Arrays support vectorized operations, while lists don’t.
-1. Once an array is created, you cannot change its size. You will have to create a new array or overwrite the existing one.
-1. Every array has one and only one dtype. All items in it should be of that dtype.
-1. An equivalent numpy array occupies much less space than a python list of lists.
-1. numpy arrays support boolean indexing.
-
-## 💻 Exercises: Day 24
-
-1. Repeat all the examples
-
-🎉 CONGRATULATIONS ! 🎉
+2. A farmer harvests 120, 95 and 140 kg of coffee from three gardens. Their sizes are 2, 1.5 and 2.5 acres. Which garden gives the most coffee for each acre? (the second, with 63.3 kg)
+3. The number of patients at a clinic on seven days was 34, 41, unknown, 38, 52, 47 and 29. Store the unknown value correctly, then find the mean of the other days. (40.17)
 
 [<< Day 23](../23_Day_Virtual_environment/23_virtual_environment.md) | [Day 25 >>](../25_Day_Pandas/25_pandas.md)
