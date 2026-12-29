@@ -118,6 +118,15 @@ To join two lists into a **new** list, use `+`:
 print([1, 2] + [3, 4])  # [1, 2, 3, 4]
 ```
 
+We can also use `*` to unpack lists inside a new one:
+
+```py
+evens = [2, 4]
+odds = [1, 3]
+
+print([0, *evens, *odds])  # [0, 2, 4, 1, 3]
+```
+
 ## Removing Items
 
 - `remove()` removes the first item with a given **value**.
@@ -289,5 +298,6 @@ ages = [19, 22, 19, 24, 20, 25, 26, 24, 25, 24]
 1. Find the middle country(ies) in the [countries list](../data/countries.py)
 1. Divide the countries list into two equal lists if it is even if not one more country for the first half.
 1. ['China', 'Russia', 'USA', 'Finland', 'Sweden', 'Norway', 'Denmark']. Unpack the first three countries and the rest as scandic countries.
+1. names = ['Finland', 'Sweden', 'Norway', 'Denmark', 'Iceland', 'Estonia', 'Russia']. Unpack the first five countries and store them in a variable nordic_countries, store Estonia and Russia in es and ru respectively.
 
 [<< Day 4](../04_Day_Strings/04_strings.md) | [Day 6 >>](../06_Day_Tuples/06_tuples.md)

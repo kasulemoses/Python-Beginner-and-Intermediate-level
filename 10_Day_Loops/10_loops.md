@@ -7,6 +7,7 @@
 - [For Loop](#for-loop)
 - [Looping through a Dictionary](#looping-through-a-dictionary)
 - [Range](#range)
+- [Enumerate and Zip](#enumerate-and-zip)
 - [Building a Result with a Loop](#building-a-result-with-a-loop)
 - [While Loop](#while-loop)
 - [Break and Continue](#break-and-continue)
@@ -95,6 +96,39 @@ print(list(range(1, 6)))      # [1, 2, 3, 4, 5]
 print(list(range(0, 11, 2)))  # [0, 2, 4, 6, 8, 10]
 print(list(range(5, 0, -1)))  # [5, 4, 3, 2, 1]
 ```
+
+## Enumerate and Zip
+
+Use `enumerate()` when you need the index as well as the item:
+
+```py
+for index, fruit in enumerate(['banana', 'orange']):
+    print(index, fruit)
+```
+
+```text
+0 banana
+1 orange
+```
+
+To count from 1, write `enumerate(items, start=1)`.
+
+Use `zip()` to go through two lists together:
+
+```py
+names = ['Amina', 'Moses']
+scores = [80, 75]
+
+for name, score in zip(names, scores):
+    print(f'{name} scored {score}')
+```
+
+```text
+Amina scored 80
+Moses scored 75
+```
+
+`zip()` stops when the shorter list ends.
 
 ## Building a Result with a Loop
 
@@ -234,6 +268,8 @@ print(numbers)  # [1, 3]
 | Go through items | `for item in items:` |
 | Repeat 10 times | `for number in range(10):` |
 | Go through a dictionary | `for key, value in data.items():` |
+| Get the index and the item | `for index, item in enumerate(items):` |
+| Go through two lists | `for a, b in zip(list_a, list_b):` |
 | Repeat while true | `while condition:` |
 | Stop the loop | `break` |
 | Skip to the next repeat | `continue` |

@@ -1,197 +1,163 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 16 - Python Date time </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small>Second Edition: July, 2021</small>
-  </sub>
-</div>
+# Day 16 - Date and Time
 
 [<< Day 15](../15_Day_Python_type_errors/15_python_type_errors.md) | [Day 17 >>](../17_Day_Exception_handling/17_exception_handling.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-- [📘 Day 16](#-day-16)
-  - [Python *datetime*](#python-datetime)
-    - [Getting *datetime* Information](#getting-datetime-information)
-    - [Formatting Date Output Using *strftime*](#formatting-date-output-using-strftime)
-    - [String to Time Using *strptime*](#string-to-time-using-strptime)
-    - [Using *date* from *datetime*](#using-date-from-datetime)
-    - [Time Objects to Represent Time](#time-objects-to-represent-time)
-    - [Difference Between Two Points in Time Using](#difference-between-two-points-in-time-using)
-    - [Difference Between Two Points in Time Using *timedelta*](#difference-between-two-points-in-time-using-timedelta)
-  - [💻 Exercises: Day 16](#-exercises-day-16)
-# 📘 Day 16
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-## Python *datetime*
+- [Getting the Current Date and Time](#getting-the-current-date-and-time)
+- [Creating Dates and Times](#creating-dates-and-times)
+- [Date to Text with strftime](#date-to-text-with-strftime)
+- [Text to Date with strptime](#text-to-date-with-strptime)
+- [Difference between Two Dates](#difference-between-two-dates)
+- [Adding and Subtracting Time](#adding-and-subtracting-time)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-Python has got _datetime_ module to handle date and time.
+The built-in `datetime` module works with dates and times. We will use four parts of it:
+
+| Name | Stores |
+| --- | --- |
+| `date` | a date: year, month, day |
+| `time` | a time of day: hour, minute, second |
+| `datetime` | a date and a time together |
+| `timedelta` | a length of time, such as 3 days |
+
+Import them at the top of your file:
 
 ```py
-import datetime
-print(dir(datetime))
-['MAXYEAR', 'MINYEAR', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__', 'date', 'datetime', 'datetime_CAPI', 'sys', 'time', 'timedelta', 'timezone', 'tzinfo']
+from datetime import date, time, datetime, timedelta
 ```
 
-With dir or help built-in commands it is possible to know the available functions in a certain module. As you can see, in the datetime module there are many functions, but we will focus on _date_, _datetime_, _time_ and _timedelta_. Let se see them one by one.
-
-### Getting *datetime* Information
+## Getting the Current Date and Time
 
 ```py
-from datetime import datetime
 now = datetime.now()
-print(now)                      # 2021-07-08 07:34:46.549883
-day = now.day                   # 8
-month = now.month               # 7
-year = now.year                 # 2021
-hour = now.hour                 # 7
-minute = now.minute             # 38
-second = now.second
-timestamp = now.timestamp()
-print(day, month, year, hour, minute)
-print('timestamp', timestamp)
-print(f'{day}/{month}/{year}, {hour}:{minute}')  # 8/7/2021, 7:38
+
+print(now)           # e.g. 2026-12-29 14:45:30.120394
+print(now.year)      # e.g. 2026
+print(now.hour)      # e.g. 14
+print(date.today())  # e.g. 2026-12-29
 ```
 
-Timestamp or Unix timestamp is the number of seconds elapsed from 1st of January 1970 UTC.
+`now.timestamp()` gives the number of seconds since 1 January 1970 (UTC). Computers often store times this way.
 
-### Formatting Date Output Using *strftime*
+## Creating Dates and Times
+
+Give the values in order, from the largest to the smallest:
 
 ```py
-from datetime import datetime
-new_year = datetime(2020, 1, 1)
-print(new_year)      # 2020-01-01 00:00:00
-day = new_year.day
-month = new_year.month
-year = new_year.year
-hour = new_year.hour
-minute = new_year.minute
-second = new_year.second
-print(day, month, year, hour, minute) #1 1 2020 0 0
-print(f'{day}/{month}/{year}, {hour}:{minute}')  # 1/1/2020, 0:0
+independence = date(1962, 10, 9)
+lesson_time = time(8, 30)
+exam = datetime(2026, 11, 2, 9, 0)
 
+print(independence)        # 1962-10-09
+print(lesson_time)         # 08:30:00
+print(exam)                # 2026-11-02 09:00:00
+print(independence.month)  # 10
+print(exam.day)            # 2
 ```
 
-Formatting date time using *strftime* method and the documentation can be found [here](https://strftime.org/).
+## Date to Text with strftime
+
+`strftime()` turns a date into text in the format we choose:
 
 ```py
-from datetime import datetime
-# current date and time
-now = datetime.now()
-t = now.strftime("%H:%M:%S")
-print("time:", t)           # time: 18:21:40
-time_one = now.strftime("%m/%d/%Y, %H:%M:%S")
-# mm/dd/YY H:M:S format
-print("time one:", time_one)        # time one: 06/28/2022, 18:21:40
-time_two = now.strftime("%d/%m/%Y, %H:%M:%S")
-# dd/mm/YY H:M:S format
-print("time two:", time_two)        # time two: 28/06/2022, 18:21:40
+print(exam.strftime('%d/%m/%Y'))         # 02/11/2026
+print(exam.strftime('%A, %d %B %Y'))     # Monday, 02 November 2026
+print(exam.strftime('%H:%M'))            # 09:00
+print(exam.strftime('%I:%M %p'))         # 09:00 AM
 ```
 
-```sh
-time: 01:05:01
-time one: 12/05/2019, 01:05:01
-time two: 05/12/2019, 01:05:01
-```
+The most useful codes are:
 
-Here are all the _strftime_ symbols we use to format time. An example of all the formats for this module.
+| Code | Meaning | Example |
+| --- | --- | --- |
+| `%d` | day | `02` |
+| `%m` | month as a number | `11` |
+| `%B` | month name | `November` |
+| `%b` | short month name | `Nov` |
+| `%Y` | year | `2026` |
+| `%A` | day of the week | `Monday` |
+| `%H` | hour, 24-hour clock | `09` |
+| `%I` | hour, 12-hour clock | `09` |
+| `%M` | minute | `00` |
+| `%S` | second | `00` |
+| `%p` | AM or PM | `AM` |
 
-![strftime](../images/strftime.png)
+The full list is in the [Python documentation](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes).
 
-### String to Time Using *strptime*
-Here is a [documentation](https://www.programiz.com/python-programming/datetime/strptime) hat helps to understand the format. 
+## Text to Date with strptime
+
+`strptime()` does the opposite. The format must match the text exactly, including spaces and commas:
 
 ```py
-from datetime import datetime
-date_string = "5 December, 2019"
-print("date_string =", date_string)     # date_string = 5 December, 2019
-date_object = datetime.strptime(date_string, "%d %B, %Y")
-print("date_object =", date_object)     # date_object = 2019-12-05 00:00:00
+text = '5 December, 2026'
+result = datetime.strptime(text, '%d %B, %Y')
+
+print(result)         # 2026-12-05 00:00:00
+print(result.date())  # 2026-12-05
 ```
 
-```sh
-date_string = 5 December, 2019
-date_object = 2019-12-05 00:00:00
-```
+To remember which is which: **f** is for **f**ormat, and **p** is for **p**arse, which means "read".
 
-### Using *date* from *datetime*
+## Difference between Two Dates
+
+Subtract one date from another to get a `timedelta`:
 
 ```py
-from datetime import date
-d = date(2020, 1, 1)
-print(d)        # 2020-01-01
-print('Current date:', d.today())    # 2019-12-05
-# date object of today's date
-today = date.today()
-print("Current year:", today.year)   # 2019
-print("Current month:", today.month) # 12
-print("Current day:", today.day)     # 5
+start = date(2026, 2, 2)
+end = date(2026, 5, 1)
+difference = end - start
+
+print(difference)       # 88 days, 0:00:00
+print(difference.days)  # 88
 ```
 
-### Time Objects to Represent Time
+## Adding and Subtracting Time
+
+Use a `timedelta` to move a date forwards or backwards:
 
 ```py
-from datetime import time
-# time(hour = 0, minute = 0, second = 0)
-a = time()
-print("a =", a)     # a = 00:00:00
-# time(hour, minute and second)
-b = time(10, 30, 50)
-print("b =", b)     # b = 10:30:50
-# time(hour, minute and second)
-c = time(hour=10, minute=30, second=50)
-print("c =", c)     # c = 10:30:50
-# time(hour, minute, second, microsecond)
-d = time(10, 30, 50, 200555)
-print("d =", d)     # d = 10:30:50.200555
+borrowed = date(2026, 3, 25)
+
+print(borrowed + timedelta(days=14))   # 2026-04-08
+print(borrowed - timedelta(weeks=1))   # 2026-03-18
+
+starts = datetime(2026, 3, 25, 8, 30)
+print(starts + timedelta(hours=1, minutes=20))  # 2026-03-25 09:50:00
 ```
 
-output  
-a = 00:00:00  
-b = 10:30:50  
-c = 10:30:50  
-d = 10:30:50.200555
+Python moves to the next month correctly for us.
 
-### Difference Between Two Points in Time Using
+## Common Mistakes
+
+**1. Confusing `%m` and `%M`.** Small `%m` is the month, and capital `%M` is the minute.
+
+**2. Using a format that does not match the text.** This raises a `ValueError`:
 
 ```py
-from datetime import date, datetime
-today = date(year=2019, month=12, day=5)
-new_year = date(year=2020, month=1, day=1)
-time_left_for_newyear = new_year - today
-# Time left for new year:  27 days, 0:00:00
-print('Time left for new year: ', time_left_for_newyear)  # Time left for new year:  27 days, 0:00:00
-
-t1 = datetime(year = 2019, month = 12, day = 5, hour = 0, minute = 59, second = 0)
-t2 = datetime(year = 2020, month = 1, day = 1, hour = 0, minute = 0, second = 0)
-diff = t2 - t1
-print('Time left for new year:', diff) # Time left for new year: 26 days, 23: 01: 00
+# datetime.strptime('05-12-2026', '%d/%m/%Y')  # ValueError
+print(datetime.strptime('05-12-2026', '%d-%m-%Y'))  # 2026-12-05 00:00:00
 ```
 
-### Difference Between Two Points in Time Using *timedelta*
+**3. Writing numbers with a zero in front.** `date(2026, 05, 12)` is a `SyntaxError`. Write `date(2026, 5, 12)`.
 
-```py
-from datetime import timedelta
-t1 = timedelta(weeks=12, days=10, hours=4, seconds=20)
-t2 = timedelta(days=7, hours=5, minutes=3, seconds=30)
-t3 = t1 - t2
-print("t3 =", t3)
-```
+**4. Subtracting a `date` from a `datetime`.** Both must be the same type. Use `.date()` to get the date from a `datetime`.
 
-```sh
-    date_string = 5 December, 2019
-    date_object = 2019-12-05 00:00:00
-    t3 = 86 days, 22:56:50
-```
+## Summary
 
-🌕 You are an extraordinary. You are 16 steps a head to your way to greatness. Now do some exercises for your brain and muscles.
+| Task | Code |
+| --- | --- |
+| Current date and time | `datetime.now()` |
+| Today's date | `date.today()` |
+| Create a date | `date(2026, 12, 5)` |
+| Date to text | `d.strftime('%d/%m/%Y')` |
+| Text to date | `datetime.strptime(text, '%d/%m/%Y')` |
+| Days between dates | `(end - start).days` |
+| Move a date | `d + timedelta(days=7)` |
 
-## 💻 Exercises: Day 16
+## Exercises
 
 1. Get the current day, month, year, hour, minute and timestamp from datetime module
 2. Format the current date using this format: "%m/%d/%Y, %H:%M:%S")
@@ -201,8 +167,6 @@ print("t3 =", t3)
 6. Think, what can you use the datetime module for? Examples:
    - Time series analysis
    - To get a timestamp of any activities in an application
-   - Adding posts on a blog 
-
-🎉 CONGRATULATIONS ! 🎉
+   - Adding posts on a blog
 
 [<< Day 15](../15_Day_Python_type_errors/15_python_type_errors.md) | [Day 17 >>](../17_Day_Exception_handling/17_exception_handling.md)

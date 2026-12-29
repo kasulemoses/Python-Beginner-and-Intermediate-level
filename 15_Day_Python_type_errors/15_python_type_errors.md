@@ -1,361 +1,251 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 15 - Python Type Errors </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small> Second Edition: July, 2021</small>
-  </sub>
-
-</div>
+# Day 15 - Python Errors
 
 [<< Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [Day 16 >>](../16_Day_Python_date_time/16_python_datetime.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
-- [📘 Day 15](#-day-15)
-  - [Python Error Types](#python-error-types)
-    - [SyntaxError](#syntaxerror)
-    - [NameError](#nameerror)
-    - [IndexError](#indexerror)
-    - [ModuleNotFoundError](#modulenotfounderror)
-    - [AttributeError](#attributeerror)
-    - [KeyError](#keyerror)
-    - [TypeError](#typeerror)
-    - [ImportError](#importerror)
-    - [ValueError](#valueerror)
-    - [ZeroDivisionError](#zerodivisionerror)
-  - [💻 Exercises: Day 15](#-exercises-day-15)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-# 📘 Day 15
+- [Reading an Error Message](#reading-an-error-message)
+- [SyntaxError](#syntaxerror)
+- [NameError](#nameerror)
+- [TypeError](#typeerror)
+- [ValueError](#valueerror)
+- [IndexError](#indexerror)
+- [KeyError](#keyerror)
+- [AttributeError](#attributeerror)
+- [ModuleNotFoundError and ImportError](#modulenotfounderror-and-importerror)
+- [ZeroDivisionError](#zerodivisionerror)
+- [How to Fix Any Error](#how-to-fix-any-error)
+- [Errors without a Message](#errors-without-a-message)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-## Python Error Types
+Every programmer gets errors. An error message is not a punishment: it tells you what went wrong and where. Learning to read it is one of the most useful skills in programming.
 
-When we write code it is common that we make a typo or some other common error. If our code fails to run, the Python interpreter will display a message, containing feedback with information on where the problem occurs and the type of an error. It will also sometimes gives us suggestions on a possible fix. Understanding different types of errors in programming languages will help us to debug our code quickly and also it makes us better at what we do.
+## Reading an Error Message
 
-Let us see the most common error types one by one. First let us open our Python interactive shell. Go to your you computer terminal and write 'python'. The python interactive shell will be opened.
+Save this program as `main.py` and run it:
 
-### SyntaxError
+```python
+def divide(total, count):
+    return total / count
 
-**Example 1: SyntaxError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> print 'hello world'
-  File "<stdin>", line 1
-    print 'hello world'
-                      ^
-SyntaxError: Missing parentheses in call to 'print'. Did you mean print('hello world')?
->>>
+print(divide(10, 0))
 ```
 
-As you can see we made a syntax error because we forgot to enclose the string with parenthesis and Python already suggests the solution. Let us fix it.
+Python stops and shows a **traceback**. The exact layout depends on your Python version:
 
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> print 'hello world'
-  File "<stdin>", line 1
-    print 'hello world'
-                      ^
-SyntaxError: Missing parentheses in call to 'print'. Did you mean print('hello world')?
->>> print('hello world')
-hello world
->>>
-```
-
-The error was a _SyntaxError_. After the fix our code was executed without a hitch. Let see more error types.
-
-### NameError
-
-**Example 1: NameError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> print(age)
+```text
 Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'age' is not defined
->>>
-```
-
-As you can see from the message above, name age is not defined. Yes, it is true that we did not define an age variable but we were trying to print it out as if we had had declared it. Now, lets fix this by declaring it and assigning with a value.
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> print(age)
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-NameError: name 'age' is not defined
->>> age = 25
->>> print(age)
-25
->>>
-```
-
-The type of error was a _NameError_. We debugged the error by defining the variable name.
-
-### IndexError
-
-**Example 1: IndexError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> numbers = [1, 2, 3, 4, 5]
->>> numbers[5]
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-IndexError: list index out of range
->>>
-```
-
-In the example above, Python raised an _IndexError_, because the list has only indexes from 0 to 4 , so it was out of range.
-
-### ModuleNotFoundError
-
-**Example 1: ModuleNotFoundError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import maths
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ModuleNotFoundError: No module named 'maths'
->>>
-```
-
-In the example above, I added an extra s to math deliberately and _ModuleNotFoundError_ was raised. Lets fix it by removing the extra s from math.
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import maths
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ModuleNotFoundError: No module named 'maths'
->>> import math
->>>
-```
-
-We fixed it, so let's use some of the functions from the math module.
-
-### AttributeError
-
-**Example 1: AttributeError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import maths
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ModuleNotFoundError: No module named 'maths'
->>> import math
->>> math.PI
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-AttributeError: module 'math' has no attribute 'PI'
->>>
-```
-
-As you can see, I made a mistake again! Instead of pi, I tried to call a PI constant from maths module. It raised an attribute error, it means, that the attribute does not exist in the module. Lets fix it by changing from PI to pi.
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import maths
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ModuleNotFoundError: No module named 'maths'
->>> import math
->>> math.PI
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-AttributeError: module 'math' has no attribute 'PI'
->>> math.pi
-3.141592653589793
->>>
-```
-
-Now, when we call pi from the math module we got the result.
-
-### KeyError
-
-**Example 1: KeyError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> users = {'name':'Asab', 'age':250, 'country':'Finland'}
->>> users['name']
-'Asab'
->>> users['county']
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-KeyError: 'county'
->>>
-```
-
-As you can see, there was a typo in the key used to get the dictionary value. so, this is a key error and the fix is quite straight forward. Let's do this!
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> user = {'name':'Asab', 'age':250, 'country':'Finland'}
->>> user['name']
-'Asab'
->>> user['county']
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-KeyError: 'county'
->>> user['country']
-'Finland'
->>>
-```
-
-We debugged the error, our code ran and we got the value.
-
-### TypeError
-
-**Example 1: TypeError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> 4 + '3'
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-TypeError: unsupported operand type(s) for +: 'int' and 'str'
->>>
-```
-
-In the example above, a TypeError is raised because we cannot add a number to a string. First solution would be to convert the string to int or float. Another solution would be converting the number to a string (the result then would be '43'). Let us follow the first fix.
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> 4 + '3'
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-TypeError: unsupported operand type(s) for +: 'int' and 'str'
->>> 4 + int('3')
-7
->>> 4 + float('3')
-7.0
->>>
-```
-
-Error removed and we got the result we expected.
-
-### ImportError
-
-**Example 1: TypeError**
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from math import power
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ImportError: cannot import name 'power' from 'math'
->>>
-```
-
-There is no function called power in the math module, it goes with a different name: _pow_. Let's correct it:
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from math import power
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ImportError: cannot import name 'power' from 'math'
->>> from math import pow
->>> pow(2,3)
-8.0
->>>
-```
-
-### ValueError
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> int('12a')
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-ValueError: invalid literal for int() with base 10: '12a'
->>>
-```
-
-In this case we cannot change the given string to a number, because of the 'a' letter in it.
-
-### ZeroDivisionError
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> 1/0
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
+  File "main.py", line 4, in <module>
+    print(divide(10, 0))
+  File "main.py", line 2, in divide
+    return total / count
 ZeroDivisionError: division by zero
->>>
 ```
 
-We cannot divide a number by zero.
+Read it from the **bottom up**:
 
-We have covered some of the python error types, if you want to check more about it check the python documentation about python error types.
-If you are good at reading the error types, then you will be able to fix your bugs fast and you will also become a better programmer.
+1. The last line gives the type of error and the reason: something was divided by zero.
+2. The lines above it show where it happened: line 2, inside `divide`.
+3. The lines above that show how the program got there: line 4 called `divide`.
 
-🌕 You are excelling. You made it to half way to your way to greatness. Now do some exercises for your brain and for your muscle.
+Each example below shows only the last line of the message.
 
-## 💻 Exercises: Day 15
+## SyntaxError
 
-1. Open you python interactive shell and try all the examples covered in this section.
+The code breaks Python's writing rules, so the program does not start at all:
 
-🎉 CONGRATULATIONS ! 🎉
+```py
+print('Hello'
+```
+
+```text
+SyntaxError: '(' was never closed
+```
+
+**Fix:** look for a missing bracket, quote or colon on the line shown, or on the line just before it.
+
+An `IndentationError` is a kind of `SyntaxError`. It means the spaces at the start of a line are wrong.
+
+## NameError
+
+We used a name that Python does not know:
+
+```py
+print(student_age)
+```
+
+```text
+NameError: name 'student_age' is not defined
+```
+
+**Fix:** check the spelling and capital letters, and make sure the variable is created before that line.
+
+## TypeError
+
+We used a value of the wrong type:
+
+```py
+print('Age: ' + 25)
+```
+
+```text
+TypeError: can only concatenate str (not "int") to str
+```
+
+**Fix:** change the type, for example with `str(25)`. You also get a `TypeError` when you call a function with the wrong number of arguments.
+
+## ValueError
+
+The type is right, but the value makes no sense for this job:
+
+```py
+print(int('12a'))
+```
+
+```text
+ValueError: invalid literal for int() with base 10: '12a'
+```
+
+**Fix:** check the value before using it. `int()` can only change text that looks like a whole number.
+
+## IndexError
+
+We used a position that does not exist:
+
+```py
+numbers = [10, 20, 30]
+print(numbers[3])
+```
+
+```text
+IndexError: list index out of range
+```
+
+**Fix:** remember that counting starts at 0, so a list of 3 items ends at index 2.
+
+## KeyError
+
+We used a dictionary key that does not exist:
+
+```py
+user = {'name': 'Amina', 'country': 'Uganda'}
+print(user['county'])
+```
+
+```text
+KeyError: 'county'
+```
+
+**Fix:** check the spelling, or use `user.get('county')`.
+
+## AttributeError
+
+We used a method or value that this object does not have:
+
+```py
+numbers = (1, 2, 3)
+numbers.append(4)
+```
+
+```text
+AttributeError: 'tuple' object has no attribute 'append'
+```
+
+**Fix:** check the spelling, and check the type of the value with `type()`.
+
+## ModuleNotFoundError and ImportError
+
+The module does not exist or is not installed:
+
+```py
+import maths
+```
+
+```text
+ModuleNotFoundError: No module named 'maths'
+```
+
+The module exists, but the name inside it does not:
+
+```py
+from math import squareroot
+```
+
+The last line of the message begins with `ImportError: cannot import name 'squareroot' from 'math'`.
+
+**Fix:** check the spelling. The correct names are `math` and `sqrt`.
+
+## ZeroDivisionError
+
+```py
+print(10 / 0)
+```
+
+```text
+ZeroDivisionError: division by zero
+```
+
+**Fix:** check that the number is not zero before dividing.
+
+## How to Fix Any Error
+
+1. Read the last line of the message.
+2. Go to the line number shown.
+3. Print the variables on that line, and their types, to see what they really contain.
+4. Change **one** thing and run the program again.
+
+## Errors without a Message
+
+Sometimes a program runs but gives the wrong answer. This is called a **logic error**, and Python cannot find it for you:
+
+```py
+marks = [60, 70, 80]
+average = sum(marks) / 2  # wrong: there are 3 marks
+
+print(average)  # 105.0
+```
+
+Test your program with values for which you already know the answer.
+
+## Summary
+
+| Error | Usual cause |
+| --- | --- |
+| `SyntaxError` | missing bracket, quote or colon |
+| `NameError` | misspelled or undefined name |
+| `TypeError` | wrong type, or wrong number of arguments |
+| `ValueError` | right type, but unsuitable value |
+| `IndexError` | position does not exist |
+| `KeyError` | dictionary key does not exist |
+| `AttributeError` | object does not have that method or value |
+| `ModuleNotFoundError` | module name is wrong or not installed |
+| `ImportError` | name does not exist in the module |
+| `ZeroDivisionError` | dividing by zero |
+
+## Exercises
+
+1. Open your Python interactive shell and try all the examples covered in this section.
+2. Each line below has one error. Predict the type of error, then run the line to check:
+
+    ```python
+    print('Hello)
+    int('ten')
+    'Kampala'[10]
+    len(5)
+    {'name': 'Moses'}['age']
+    'hello'.uppercase()
+    ```
+
+3. Correct each line in question 2 so that it runs.
+4. Find and fix the three errors in this program:
+
+    ```python
+    prices = ['100', 200, 300]
+    total = 0
+    for price in prices
+        total += price
+    print('Total: ' + total)
+    ```
 
 [<< Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md) | [Day 16 >>](../16_Day_Python_date_time/16_python_datetime.md)
