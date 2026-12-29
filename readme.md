@@ -29,10 +29,10 @@ A beginner's course in 30 lessons. Each lesson has short explanations, examples 
 | 23 | [Virtual Environments](./23_Day_Virtual_environment/23_virtual_environment.md) |
 | 24 | [Statistics and NumPy](./24_Day_Statistics/24_statistics.md) |
 | 25 | [Pandas](./25_Day_Pandas/25_pandas.md) |
-| 26 | [Python web](./26_Day_Python_web/26_python_web.md) |
+| 26 | [Python for the web with FastAPI](./26_Day_Python_web/26_python_web.md) |
 | 27 | [Python with MongoDB](./27_Day_Python_with_mongodb/27_python_with_mongodb.md) |
-| 28 | [API](./28_Day_API/28_API.md) |
-| 29 | [Building API](./29_Day_Building_API/29_building_API.md) |
+| 28 | [APIs](./28_Day_API/28_API.md) |
+| 29 | [Building an API](./29_Day_Building_API/29_building_API.md) |
 | 30 | [Conclusions](./30_Day_Conclusions/30_conclusions.md) |
 
 <sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>

@@ -8,10 +8,10 @@
 
 /* === css variables === */
 :root {
-    --header-bg-color: #4a7799;
+    --header-bg-color: #2f5d7c;
     --textarea-bg-color: rgb(250, 246, 246);
-    --body-bg-color: rgb(210, 214, 210);
-    --nav-link-color: #bbb;
+    --body-bg-color: #f3f5f4;
+    --nav-link-color: #ffffff;
 }
 
 /* === body style === */
@@ -19,10 +19,9 @@ body {
     background: var(--body-bg-color);
     margin: auto;
     line-height: 1.75;
-    font-weight: 900;
     word-spacing: 1.5px;
-    font-family: 'Lato',sans-serif;
-    font-weight: 300;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
 }
 
 /* === header style === */
@@ -32,20 +31,20 @@ header {
 /* === title and subtitle style === */
 h1,
 h2 {
-    margin: 20px;
-    font-weight: 300;
-    font-family: Nunito;
-}
+    margin: 20px 0;
+    font-weight: 400;
+    }
 
 /* === header menu style === */
 
 .menu-container {
     width: 90%;
     display: flex;
-    justify-content: space-around;
+    margin: auto;
+    justify-content: space-between;
     align-items: center;
     color: rgb(221, 215, 215);
-    padding: 25px;
+    padding: 25px 0;
 }
 
 .nav-lists {
@@ -72,7 +71,7 @@ h2 {
 /* === paragraph text style === */
 p {
     font-size: 22px;
-    font-weight: 300;
+    font-weight: 400;
 }
 
 /* === main style === */
@@ -84,8 +83,7 @@ main {
 /* === container div inside main style === */
 
 .container {
-    background: rgb(210, 214, 210);
-    padding: 20px;
+    padding: 20px 0;
     margin: auto;
 }
 
@@ -104,9 +102,8 @@ main {
     background: var(--header-bg-color);
     color: var(--nav-link-color);
     font-size: 20px;
-    margin: 5px;
     border: 1px solid var(--header-bg-color);
-    font-family: Lato;
+    font-family: inherit;
     cursor: pointer;
 }
 
@@ -122,8 +119,8 @@ textarea {
     outline: 2px solid rgba(207, 203, 203, 0.25);
     border: none;
     font-size: 18px;
-    font-family: Lato;
-    font-weight: 300;
+    font-family: inherit;
+    font-weight: 400;
 }
 
 textarea:focus {
@@ -132,9 +129,21 @@ textarea:focus {
     background: var(--textarea-bg-color);
     font-size: 18px;
     caret-color: var(--header-bg-color);
-    font-family: Lato;
-    font-weight: 300;
+    font-family: inherit;
+    font-weight: 400;
 
+}
+
+/* === result table style === */
+.result-table {
+    font-size: 20px;
+    border-collapse: collapse;
+}
+.result-table th,
+.result-table td {
+    text-align: left;
+    padding: 6px 24px 6px 0;
+    border-bottom: 1px solid #ccc;
 }
 
 /* === responsiveness === */

@@ -1,162 +1,298 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 28 - API </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
-
-</div>
-</div>
+# Day 28 - APIs
 
 [<< Day 27](../27_Day_Python_with_mongodb/27_python_with_mongodb.md) | [Day 29 >>](../29_Day_Building_API/29_building_API.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 28](#-day-28)
-- [Application Programming Interface(API)](#application-programming-interfaceapi)
-  - [API](#api)
-  - [Building API](#building-api)
-  - [HTTP(Hypertext Transfer Protocol)](#httphypertext-transfer-protocol)
-  - [Structure of HTTP](#structure-of-http)
-  - [Initial Request Line(Status Line)](#initial-request-linestatus-line)
-    - [Initial Response Line(Status Line)](#initial-response-linestatus-line)
-    - [Header Fields](#header-fields)
-    - [The message body](#the-message-body)
-    - [Request Methods](#request-methods)
-  - [💻 Exercises: Day 28](#-exercises-day-28)
+**After this lesson, you can:**
 
-# 📘 Day 28
+- explain what an API is and when it is useful
+- read an HTTP request and its response
+- get data from an API with Python, and handle errors
+- build a small API that reads data
 
-# Application Programming Interface(API)
+**In this lesson:**
 
-## API
+- [What is an API?](#what-is-an-api)
+- [A Small API](#a-small-api)
+- [Requests and Responses](#requests-and-responses)
+- [Request Methods](#request-methods)
+- [Status Codes](#status-codes)
+- [Using an API from Python](#using-an-api-from-python)
+- [Using a Public API](#using-a-public-api)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-API stands for Application Programming Interface. The kind of API we will cover in this section is going to be Web APIs.
-Web APIs are the defined interfaces through which interactions happen between an enterprise and applications that use its assets, which also is a Service Level Agreement (SLA) to specify the functional provider and expose the service path or URL for its API users.
+## What is an API?
 
-In the context of web development, an API is defined as a set of specifications, such as Hypertext Transfer Protocol (HTTP) request messages, along with a definition of the structure of response messages, usually in an XML or a JavaScript Object Notation (JSON) format.
+**API** stands for Application Programming Interface. It is a way for one program to ask another program for data or for a service.
 
-Web API has been moving away from Simple Object Access Protocol (SOAP) based web services and service-oriented architecture (SOA) towards more direct representational state transfer (REST) style web resources.
+Think of a shop with a counter. You ask for sugar, and the shopkeeper brings it. You do not walk into the store room, and you do not need to know how it is arranged. An API is the counter: it says what you may ask for, how to ask, and what you will get back.
 
-Social media services, web APIs have allowed web communities to share content and data between communities and different platforms. 
+A web page is made for people. An API is made for programs:
 
-Using API, content that is created in one place dynamically can be posted and updated to multiple locations on the web.
+| | Web page | API |
+| --- | --- | --- |
+| Who uses it | a person | a program |
+| What it returns | HTML, with colours and menus | data, usually JSON |
 
-For example, Twitter's REST API allows developers to access core Twitter data and the Search API provides methods for developers to interact with Twitter Search and trends data.
+APIs are behind many things you use. A weather app asks a weather API. A shop website asks a payment API whether the customer has paid. One API can serve a website, a phone app and a report at the same time.
 
-Many applications provide API end points. Some  examples of API such as the [REST Countries API](https://restcountries.com/), [cat's breed API](https://api.thecatapi.com/v1/breeds).
+## A Small API
 
-In this section, we will cover a RESTful API that uses HTTP request methods to GET, PUT, POST and DELETE data.
+The best way to learn is to have your own API to test. In the `python_for_web` folder, with the virtual environment active, create this file:
 
-## Building API
+**`prices.py`**
 
-RESTful API is an application program interface (API) that uses HTTP requests to GET, PUT, POST and DELETE data. In the previous sections, we have learned about python, flask and mongoDB. We will use the knowledge we acquire to develop a RESTful API using Python flask and mongoDB database. Every application which has CRUD(Create, Read, Update, Delete) operation has an API to create data, to get data, to update data or to delete data from a database.
+```python
+from fastapi import FastAPI, HTTPException
 
-To build an API, it is good to understand HTTP protocol and HTTP request and response cycle.
+app = FastAPI(title='Shop prices')
 
-## HTTP(Hypertext Transfer Protocol)
+PRICES = {'sugar': 5000, 'soap': 3500, 'rice': 5500, 'bread': 6000}
 
-HTTP is an established communication protocol between a client and a server. A client in this case is a browser and server is the place where you access data. HTTP is a network protocol used to deliver resources which could be files on the World Wide Web, whether they are HTML files, image files, query results, scripts, or other file types.
 
-A browser is an HTTP client because it sends requests to an HTTP server (Web server), which then sends responses back to the client.
+@app.get('/prices')
+def list_prices(max_price: int | None = None):
+    if max_price is None:
+        return PRICES
+    return {item: price for item, price in PRICES.items() if price <= max_price}
 
-## Structure of HTTP
 
-HTTP uses client-server model. An HTTP client opens a connection and sends a request message to an HTTP server and the HTTP server returns response message which is the requested resources. When the request response cycle completes the server closes the connection.
-
-![HTTP request response cycle](../images/http_request_response_cycle.png)
-
-The format of the request and response messages are similar. Both kinds of messages have
-
-- an initial line,
-- zero or more header lines,
-- a blank line (i.e. a CRLF by itself), and
-- an optional message body (e.g. a file, or query data, or query output).
-
-Let us an example of request and response messages by navigating this site:https://thirtydaysofpython-v1-final.herokuapp.com/. This site has been deployed on Heroku free dyno and in some months may not work because of high request. Support this work to make the server run all the time. 
-
-![Request and Response header](../images/request_response_header.png)
-
-## Initial Request Line(Status Line)
-
-The initial request line is different from the response.
-A request line has three parts, separated by spaces:
-
-- method name(GET, POST, HEAD)
-- path of the requested resource,
-- the version of HTTP being used. eg GET / HTTP/1.1
-
-GET is the most common HTTP that helps to get or read resource and POST is a common request method to create resource.
-
-### Initial Response Line(Status Line)
-
-The initial response line, called the status line, also has three parts separated by spaces:
-
-- HTTP version
-- Response status code that gives the result of the request, and a reason which describes the status code. Example of status lines are:
-  HTTP/1.0 200 OK
-  or
-  HTTP/1.0 404 Not Found
-  Notes:
-
-The most common status codes are:
-200 OK: The request succeeded, and the resulting resource (e.g. file or script output) is returned in the message body.
-500 Server Error
-A complete list of HTTP status code can be found [here](https://httpstatuses.com/). It can be also found [here](https://httpstatusdogs.com/).
-
-### Header Fields
-
-As you have seen in the above screenshot, header lines provide information about the request or response, or about the object sent in the message body.
-
-```sh
-GET / HTTP/1.1
-Host: thirtydaysofpython-v1-final.herokuapp.com
-Connection: keep-alive
-Pragma: no-cache
-Cache-Control: no-cache
-Upgrade-Insecure-Requests: 1
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/79.0.3945.79 Safari/537.36
-Sec-Fetch-User: ?1
-Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9
-Sec-Fetch-Site: same-origin
-Sec-Fetch-Mode: navigate
-Referer: https://thirtydaysofpython-v1-final.herokuapp.com/post
-Accept-Encoding: gzip, deflate, br
-Accept-Language: en-GB,en;q=0.9,fi-FI;q=0.8,fi;q=0.7,en-CA;q=0.6,en-US;q=0.5,fr;q=0.4
+@app.get('/prices/{item}')
+def get_price(item: str):
+    if item not in PRICES:
+        raise HTTPException(status_code=404, detail='Item not found')
+    return {'item': item, 'price': PRICES[item]}
 ```
 
-### The message body
+Stop the server from Day 26 if it is running. Then start this one:
 
-An HTTP message may have a body of data sent after the header lines. In a response, this is where the requested resource is returned to the client (the most common use of the message body), or perhaps explanatory text if there's an error. In a request, this is where user-entered data or uploaded files are sent to the server.
+```sh
+fastapi dev prices.py
+```
 
-If an HTTP message includes a body, there are usually header lines in the message that describe the body. In particular,
+Open these addresses in your browser:
 
-The Content-Type: header gives the MIME-type of the data in the body(text/html, application/json, text/plain, text/css, image/gif).
-The Content-Length: header gives the number of bytes in the body.
+| Address | Response |
+| --- | --- |
+| <http://127.0.0.1:8000/prices/soap> | `{"item":"soap","price":3500}` |
+| <http://127.0.0.1:8000/prices?max_price=5000> | `{"sugar":5000,"soap":3500}` |
+| <http://127.0.0.1:8000/prices/milk> | `{"detail":"Item not found"}` |
 
-### Request Methods
+There are two ways to send a value in an address:
 
-The GET, POST, PUT and DELETE are the HTTP request methods which we are going to implement an API or a CRUD operation application.
+- **Path value:** `/prices/soap`. It names one thing. The name `item` is in the route's curly brackets.
+- **Query value:** `/prices?max_price=5000`. It filters or changes a list. It comes after `?`, and the name `max_price` is only in the function. Join several values with `&`.
 
-1. GET: GET method is used to retrieve and get information from the given server using a given URI. Requests using GET should only retrieve data and should have no other effect on the data.
+`int | None = None` means "a whole number, or nothing". It makes the value optional.
 
-2. POST: POST request is used to create data and send data to the server, for example, creating a new post, file upload, etc. using HTML forms.
+Everything these functions return becomes **JSON**, the text format you met on Day 19. It looks almost like a Python dictionary.
 
-3. PUT: Replaces all current representations of the target resource with the uploaded content and we use it modify or update data.
+**Try it:** open <http://127.0.0.1:8000/docs> and run both routes from that page. Then type a word as the `max_price`. What does the API answer? (an error with the code 422)
 
-4. DELETE: Removes data
+## Requests and Responses
 
-## 💻 Exercises: Day 28
+**HTTP** is the set of rules that browsers, programs and servers follow when they talk. The one who asks is the **client**. The one who answers is the **server**.
 
-1. Read about API and HTTP
+![HTTP request and response cycle](../images/http_request_response_cycle.png)
 
-🎉 CONGRATULATIONS ! 🎉
+When you open `/prices/soap`, the client sends text like this:
+
+```text
+GET /prices/soap HTTP/1.1
+Host: 127.0.0.1:8000
+Accept: */*
+```
+
+The first line has the **method** (`GET`), the **path** and the HTTP version. The lines below it are **headers**, which give extra information. The server answers:
+
+```text
+HTTP/1.1 200 OK
+content-length: 28
+content-type: application/json
+
+{"item":"soap","price":3500}
+```
+
+| Part | In the example | Meaning |
+| --- | --- | --- |
+| Status line | `200 OK` | did it work? |
+| Headers | `content-type: application/json` | information about the answer |
+| Empty line | | the headers end here |
+| Body | `{"item":"soap","price":3500}` | the data |
+
+A request can have a body too. A form sends its text in the body of a POST request.
+
+**See it yourself:** open `/prices/soap` in Chrome, Edge or Firefox. Press `F12` (on a Mac: `Option + Command + I`), choose the **Network** tab and refresh the page. Click the first line to see the headers and the response.
+
+**Try it:** open any website with the Network tab showing. How many requests does one page make?
+
+## Request Methods
+
+The method says what the client wants to do. Four methods cover most work with data. Together these actions are called **CRUD**:
+
+| Method | CRUD action | Example |
+| --- | --- | --- |
+| GET | **R**ead | `GET /students` lists the students |
+| POST | **C**reate | `POST /students` adds a student |
+| PUT | **U**pdate | `PUT /students/15` replaces the details of student 15 |
+| DELETE | **D**elete | `DELETE /students/15` removes student 15 |
+
+The address names a thing, and the method is the action. An API built this way, with HTTP and usually JSON, is called a **REST API**.
+
+GET must never change data. A browser or a search engine can repeat a GET request at any time. Imagine an address that deletes a student each time someone opens it!
+
+**Try it:** which method and address would you use for these actions? List all books. Add a book. Delete book 7. (`GET /books`, `POST /books`, `DELETE /books/7`)
+
+## Status Codes
+
+Every response has a number that says what happened. The first digit gives the group:
+
+| Group | Meaning | Common codes |
+| --- | --- | --- |
+| 2xx | It worked | `200` OK, `201` Created |
+| 3xx | Look somewhere else | `301` Moved Permanently |
+| 4xx | The client made a mistake | `400` Bad Request, `401` Unauthorized, `404` Not Found, `422` invalid data |
+| 5xx | The server has a problem | `500` Internal Server Error, `503` Service Unavailable |
+
+The difference between 4xx and 5xx helps you to find a problem. For 4xx, check your request. For 5xx, check the server. There is a [full list on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status).
+
+**Try it:** which code do you expect from `/prices/milk`? Check it in the Network tab. (404)
+
+## Using an API from Python
+
+Leave the server running. Open a **second** terminal, activate the virtual environment and install `requests`, which you know from Day 20:
+
+```sh
+python -m pip install requests
+```
+
+Create a file named `client.py`:
+
+```py
+import requests
+
+base = 'http://127.0.0.1:8000'
+
+response = requests.get(f'{base}/prices/soap', timeout=10)
+print(response.status_code)  # 200
+print(response.headers['content-type'])  # application/json
+
+data = response.json()
+print(data)  # {'item': 'soap', 'price': 3500}
+print(data['price'] * 4)  # 14000
+```
+
+`response.json()` changes the JSON text into a Python dictionary. After that, you can work with it as usual.
+
+Give query values as a dictionary. `requests` builds the address:
+
+```py
+response = requests.get(f'{base}/prices', params={'max_price': 5000}, timeout=10)
+print(response.url)  # http://127.0.0.1:8000/prices?max_price=5000
+print(response.json())  # {'sugar': 5000, 'soap': 3500}
+```
+
+Always check the status before you use the data. The internet can fail too, so handle both problems:
+
+```py
+def get_price(item):
+    try:
+        response = requests.get(f'{base}/prices/{item}', timeout=10)
+    except requests.RequestException:
+        return 'Cannot reach the server'
+    if response.status_code == 404:
+        return f'We do not sell {item}'
+    if response.status_code != 200:
+        return f'Problem: {response.status_code}'
+    return response.json()['price']
+
+
+print(get_price('rice'))  # 5500
+print(get_price('milk'))  # We do not sell milk
+```
+
+**Try it:** stop the server and run `client.py` with only the function and the last two lines. What does it print? (Cannot reach the server, two times)
+
+## Using a Public API
+
+Many organisations share data through APIs. This one gives exchange rates, and it does not need an account:
+
+```python
+import requests
+
+response = requests.get('https://open.er-api.com/v6/latest/USD', timeout=10)
+response.raise_for_status()  # stops with an error if the status is 4xx or 5xx
+data = response.json()
+
+rate = data['rates']['UGX']
+print(data['time_last_update_utc'])
+print(f'1 US dollar = {rate:,.0f} shillings')
+print(f'A phone of 120 dollars costs UGX {120 * rate:,.0f}')
+```
+
+The numbers change every day. On 29 December 2026, the rate was about 4,310 shillings. If you show these rates on a website, the owner asks you to add a link to [Exchange Rate API](https://www.exchangerate-api.com).
+
+Before you use any public API, read its documentation and check:
+
+- **Do you need a key?** An **API key** is like a password that says who you are. Keep it in the `.env` file, never in your code.
+- **What are the limits?** Many APIs allow a certain number of requests each day. Save the answer and use it again when you can.
+- **Can it change?** APIs stop or change their addresses. Your program should show a clear message when that happens.
+
+**Try it:** convert 50,000 shillings to US dollars and to Kenyan shillings (`KES`). Hint: change to dollars first.
+
+## Common Mistakes
+
+**1. `JSONDecodeError`.** The response is not JSON. Often the address is wrong, or the server sent an error page. Print `response.status_code` and `response.text`.
+
+**2. Not checking the status.** `requests` gives no error for a 404. `response.json()['price']` then fails with a `KeyError`.
+
+**3. No `timeout`.** Without it, your program can wait forever for a silent server.
+
+**4. `Cannot reach the server` on your own API.** The server is not running, or it uses another port.
+
+**5. Putting secrets in the address.** Addresses are saved in the browser history and in server records. Never send a password or a key as a query value unless the documentation leaves no other way.
+
+## Summary
+
+| Task | Code |
+| --- | --- |
+| Path value | `/prices/{item}` |
+| Optional query value | `def f(max_price: int \| None = None)` |
+| Answer "not found" | `raise HTTPException(status_code=404, detail='...')` |
+| Send a GET request | `requests.get(url, timeout=10)` |
+| Add query values | `params={'max_price': 5000}` |
+| Status | `response.status_code` |
+| Data | `response.json()` |
+| Stop on an error status | `response.raise_for_status()` |
+
+## Exercises
+
+### Level 1
+
+1. In your own words, explain these terms to a friend: API, client, server, request, response.
+2. Match each situation with a status code: a student was created; the address does not exist; the database is not running; the age was sent as a word. (201, 404, 503, 422)
+3. In the address `https://example.com/books?author=Okot&limit=5`, what is the path, and what are the query values? (`/books`; author and limit)
+
+### Level 2
+
+Add these to `prices.py`, and test them in `/docs`.
+
+1. A query value `min_price`, which works alone or together with `max_price`. Test it with a minimum of 5,000 and a maximum of 5,500. (sugar, rice)
+2. A route `/total` with the query values `item` and `quantity`. What does it give for 3 packets of rice? (16,500)
+3. If the quantity is less than 1, answer with the status code 400 and a clear message.
+
+### Level 3
+
+1. Write a program that asks for a shopping list, such as `soap, rice, milk`, and gets each price from your API. Print the total and the items that the shop does not sell. (UGX 9,000; milk)
+2. Save the exchange rates in a JSON file. The next time the program runs, read the file if it was saved today, and call the API only if it was not.
+
+### Real-Life Practice
+
+1. **Weather for farmers.** [Open-Meteo](https://open-meteo.com/) gives free weather data without a key, for non-commercial use. Call `https://api.open-meteo.com/v1/forecast` with these query values: `latitude` 0.35, `longitude` 32.58, `daily` `precipitation_sum`, `timezone` `Africa/Kampala`. Print the rain expected on each of the next 7 days in Kampala, and mark the days with more than 10 mm.
+2. **Boda-boda fares.** Build an API with the route `/fare` and the query values `distance` and `rain`. The fare is UGX 1,000 plus UGX 500 for each kilometre. When it rains, add UGX 1,000. What does a journey of 6 km cost in the rain? (UGX 5,000)
+3. **Look around you.** Choose an app on your phone. Write down three requests that it probably sends to a server, with a method and an address for each.
 
 [<< Day 27](../27_Day_Python_with_mongodb/27_python_with_mongodb.md) | [Day 29 >>](../29_Day_Building_API/29_building_API.md)

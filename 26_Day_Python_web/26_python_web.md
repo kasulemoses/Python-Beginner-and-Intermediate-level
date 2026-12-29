@@ -1,571 +1,493 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 26 - Python for web </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
+# Day 26 - Python for the Web with FastAPI
 
-  <sub>Author:
-  <a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-  <small>Second Edition: July, 2021</small>
-  </sub>
-</div>
-</div>
+[<< Day 25](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)
 
-[<< Day 25 ](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+**After this lesson, you can:**
 
-- [📘 Day 26](#-day-26)
-  - [Python for Web](#python-for-web)
-    - [Flask](#flask)
-      - [Folder structure](#folder-structure)
-    - [Setting up your project directory](#setting-up-your-project-directory)
-    - [Creating routes](#creating-routes)
-    - [Creating templates](#creating-templates)
-    - [Python Script](#python-script)
-    - [Navigation](#navigation)
-    - [Creating a layout](#creating-a-layout)
-      - [Serving Static File](#serving-static-file)
-    - [Deployment](#deployment)
-      - [Creating Heroku account](#creating-heroku-account)
-      - [Login to Heroku](#login-to-heroku)
-      - [Create requirements and Procfile](#create-requirements-and-procfile)
-      - [Pushing project to heroku](#pushing-project-to-heroku)
-  - [Exercises: Day 26](#exercises-day-26)
+- build a website with Python and FastAPI
+- show changing data in HTML pages
+- receive text from a form and work on it
+- put your website on the internet
 
-# 📘 Day 26
+**In this lesson:**
 
-## Python for Web
+- [How a Website Works](#how-a-website-works)
+- [Setting Up the Project](#setting-up-the-project)
+- [Your First Route](#your-first-route)
+- [Values in the Address](#values-in-the-address)
+- [HTML Pages](#html-pages)
+- [One Layout for Every Page](#one-layout-for-every-page)
+- [Building a Text Analyzer](#building-a-text-analyzer)
+- [Putting It on the Internet](#putting-it-on-the-internet)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-Python is a general purpose programming language and it can be used for many places. In this section, we will see how we use Python for the web. There are many Python web frame works. Django and Flask are the most popular ones. Today, we will see how to use Flask for web development.
+## How a Website Works
 
-### Flask
+When you open a web page, two programs talk to each other:
 
-Flask is a web development framework written in Python. Flask uses Jinja2 template engine. Flask can be also used with other modern front libraries such as React.
+1. Your **browser** sends a **request**: "Please give me the page `/about`."
+2. A **server** receives it, prepares the page and sends back a **response**.
 
-If you did not install the virtualenv package yet install it first. Virtual environment will allows to isolate project dependencies from the local machine dependencies.
+Until now your programs ran once and stopped. A server keeps running and waits for requests. **FastAPI** is a Python package for writing servers. You write a function for each page, and FastAPI runs the right function for each request.
 
-#### Folder structure
+Today we build a website that counts the words in a text. On Day 27 we give it a database, and on Day 29 we give it an API.
 
-After completing all the step, your project file structure should look like this:
+## Setting Up the Project
+
+You learned about virtual environments on [Day 23](../23_Day_Virtual_environment/23_virtual_environment.md). Open a terminal in your `30DaysOfPython` folder.
+
+**macOS**
 
 ```sh
-
-├── Procfile
-├── app.py
-├── env
-│   ├── bin
-├── requirements.txt
-├── static
-│   └── css
-│       └── main.css
-└── templates
-    ├── about.html
-    ├── home.html
-    ├── layout.html
-    ├── post.html
-    └── result.html
+mkdir python_for_web
+cd python_for_web
+python3 -m venv venv
+source venv/bin/activate
+python -m pip install "fastapi[standard]"
 ```
 
-### Setting up your project directory
+**Windows (Command Prompt)**
 
-Follow the following steps to get started with Flask.
-
-Step 1: install virtualenv using the following command.
-
-```sh
-pip install virtualenv
+```bat
+mkdir python_for_web
+cd python_for_web
+py -m venv venv
+venv\Scripts\activate
+python -m pip install "fastapi[standard]"
 ```
 
-Step 2:
+Keep the quotation marks. `[standard]` also installs the server and the tools for forms and HTML pages.
 
-```sh
-asabeneh@Asabeneh:~/Desktop$ mkdir python_for_web
-asabeneh@Asabeneh:~/Desktop$ cd python_for_web/
-asabeneh@Asabeneh:~/Desktop/python_for_web$ virtualenv venv
-asabeneh@Asabeneh:~/Desktop/python_for_web$ source venv/bin/activate
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip install Flask
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze
-Click==7.0
-Flask==1.1.1
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-Werkzeug==0.16.0
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$
+At the end of this lesson, the folder will look like this:
+
+```text
+python_for_web
+├── venv
+├── main.py              the pages of the website
+├── analysis.py          counts the words
+├── requirements.txt     the packages we need
+├── templates            the HTML files
+│   ├── layout.html
+│   ├── home.html
+│   ├── about.html
+│   ├── analyzer.html
+│   └── result.html
+└── static
+    └── css
+        └── main.css     colours and sizes
 ```
 
-We created a project director named python_for_web. Inside the project we created a virtual environment *venv* which could be any name but I prefer to call it _venv_. Then we activated the virtual environment. We used pip freeze to check the installed packages in the project directory. The result of pip freeze was empty because a package was not installed yet.
+The finished project is in the [python_for_web](../python_for_web) folder of this course. It also has the files from Days 27 and 29. Write your own first, then compare.
 
-Now, let's create app.py file in the project directory and write the following code. The app.py file will be the main file in the project. The following code has flask module, os module.
+## Your First Route
 
-### Creating routes
+Create a file named `main.py`:
 
-The home route.
+**`main.py`**
 
-```py
-# let's import the flask
-from flask import Flask
-import os # importing operating system module
+```python
+from fastapi import FastAPI
 
-app = Flask(__name__)
+app = FastAPI()
 
-@app.route('/') # this decorator create the home route
-def home ():
-    return '<h1>Welcome</h1>'
 
-if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
-```
+@app.get('/')
+def home():
+    return {'message': 'Welcome'}
 
-To run the flask application, write python app.py in the main flask application directory.
 
-After you run _python app.py_ check local host 5000.
-
-Let us add additional route.
-Creating about route
-
-```py
-# let's import the flask
-from flask import Flask
-import os # importing operating system module
-
-app = Flask(__name__)
-
-@app.route('/') # this decorator create the home route
-def home ():
-    return '<h1>Welcome</h1>'
-
-@app.route('/about')
+@app.get('/about')
 def about():
-    return '<h1>About us</h1>'
-
-if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+    return {'message': 'About us'}
 ```
 
-Now, we added the about route in the above code. How about if we want to render an HTML file instead of string? It is possible to render HTML file using the function *render_template*. Let us create a folder called templates and create home.html and about.html in the project directory. Let us also import the *render_template* function from flask.
+Start the server:
 
-### Creating templates
+```sh
+fastapi dev main.py
+```
 
-Create the HTML files inside templates folder.
+Open <http://127.0.0.1:8000> in your browser. You will see `{"message":"Welcome"}`. Then open <http://127.0.0.1:8000/about>.
 
-home.html
+How it works:
+
+- `app = FastAPI()` creates the website.
+- `@app.get('/')` is a decorator, from [Day 14](../14_Day_Higher_order_functions/14_higher_order_functions.md). It connects an address to the function below it. This connection is called a **route**.
+- `127.0.0.1` means "this computer". Only you can see the site for now.
+
+The server restarts by itself every time you save the file. To stop it, press `Ctrl + C` in the terminal.
+
+**Try it:** add a route `/contact` that returns a phone number. Save the file and open the page without restarting the server.
+
+## Values in the Address
+
+Part of an address can change. Put it in curly brackets, and use the same name in the function. Add this to `main.py`:
+
+**`main.py` (add)**
+
+```python
+@app.get('/fare/{distance}')
+def fare(distance: int):
+    return {'distance': distance, 'fare': 1000 + distance * 500}
+```
+
+Open <http://127.0.0.1:8000/fare/8>:
+
+```json
+{"distance":8,"fare":5000}
+```
+
+`distance: int` is a **type hint**. It tells FastAPI to expect a whole number and to change the text `8` into the number `8`. Now open `/fare/far`. FastAPI refuses it and explains the problem. You did not write any code for that.
+
+**See all your routes:** open <http://127.0.0.1:8000/docs>. FastAPI makes this page for you. Click a route, then **Try it out**, then **Execute**. We will use this page a lot on Days 28 and 29.
+
+**Try it:** add a route `/greet/{name}` that returns a message such as `Hello Amina`. Which type hint does `name` need? (`str`)
+
+## HTML Pages
+
+People expect real pages, not dictionaries. Browsers read **HTML**, a language that marks each part of a page with tags:
+
+| Tag | Meaning |
+| --- | --- |
+| `<h1>` | main heading |
+| `<p>` | paragraph |
+| `<ul>` and `<li>` | list, and one item of the list |
+| `<a href="/about">` | link to another page |
+
+We keep HTML in separate files called **templates**. A template can have gaps that Python fills in.
+
+Create a folder named `templates`. In it, create `home.html`:
+
+**`templates/home.html`**
 
 ```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-  </head>
-
-  <body>
-    <h1>Welcome Home</h1>
-  </body>
-</html>
-```
-
-about.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About</title>
-  </head>
-
-  <body>
-    <h1>About Us</h1>
-  </body>
-</html>
-```
-
-### Python Script
-
-app.py
-
-```py
-# let's import the flask
-from flask import Flask, render_template
-import os # importing operating system module
-
-app = Flask(__name__)
-
-@app.route('/') # this decorator create the home route
-def home ():
-    return render_template('home.html')
-
-@app.route('/about')
-def about():
-    return render_template('about.html')
-
-if __name__ == '__main__':
-    # for deployment we use the environ
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
-```
-
-As you can see to go to different pages or to navigate we need a navigation. Let's add a link to each page or let's create a layout which we use to every page.
-
-### Navigation
-
-```html
+<h1>Welcome to 30 Days of Python</h1>
+<p>It was built with:</p>
 <ul>
-  <li><a href="/">Home</a></li>
-  <li><a href="/about">About</a></li>
+  {% for tool in tools %}
+  <li>{{ tool }}</li>
+  {% endfor %}
 </ul>
 ```
 
-Now, we can navigate between the pages using the above link. Let us create additional page which handle form data. You can call it any name, I like to call it post.html.
+The template language is called **Jinja**. It has two kinds of brackets:
 
-We can inject data to the HTML files using Jinja2 template engine.
+- `{{ tool }}` shows a value.
+- `{% for ... %}` and `{% if ... %}` control the page. HTML has no indentation rules, so each one needs an end, such as `{% endfor %}`.
 
-```py
-# let's import the flask
-from flask import Flask, render_template, request, redirect, url_for
-import os # importing operating system module
+Now change `main.py`. Replace everything with this:
 
-app = Flask(__name__)
+**`main.py`**
 
-@app.route('/') # this decorator create the home route
-def home ():
-    techs = ['HTML', 'CSS', 'Flask', 'Python']
-    name = '30 Days Of Python Programming'
-    return render_template('home.html', techs=techs, name = name, title = 'Home')
+```python
+from fastapi import FastAPI, Request
+from fastapi.templating import Jinja2Templates
 
-@app.route('/about')
-def about():
-    name = '30 Days Of Python Programming'
-    return render_template('about.html', name = name, title = 'About Us')
-
-@app.route('/post')
-def post():
-    name = 'Text Analyzer'
-    return render_template('post.html', name = name, title = name)
+app = FastAPI(title='30 Days of Python')
+templates = Jinja2Templates(directory='templates')
 
 
-if __name__ == '__main__':
-    # for deployment
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+@app.get('/')
+def home(request: Request):
+    tools = ['Python', 'FastAPI', 'HTML', 'CSS']
+    return templates.TemplateResponse(request, 'home.html', {'tools': tools})
 ```
 
-Let's see the templates too:
+`TemplateResponse` needs three things: the request, the name of the template, and a dictionary with the values for the gaps. Refresh the page to see a heading and a list.
 
-home.html
+**Try it:** add your favourite package to the `tools` list. You changed the page without touching the HTML.
+
+## One Layout for Every Page
+
+Every page needs the same menu and the same style. If you copy them into each file, a small change means editing every page. Write them once in a **layout** instead:
+
+**`templates/layout.html`**
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home{% endblock %} - 30 Days of Python</title>
+    <link rel="stylesheet" href="/static/css/main.css">
   </head>
-
-  <body>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-    <h1>Welcome to {{name}}</h1>
-     <ul>
-    {% for tech in techs %}
-      <li>{{tech}}</li>
-    {% endfor %}
-    </ul>
-  </body>
-</html>
-```
-
-about.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About Us</title>
-  </head>
-
-  <body>
-    <ul>
-      <li><a href="/">Home</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-    <h1>About Us</h1>
-    <h2>{{name}}</h2>
-  </body>
-</html>
-```
-
-### Creating a layout
-
-In the template files, there are lots of repeated codes, we can write a layout and we can remove the repetition. Let's create layout.html inside the templates folder.
-After we create the layout we will import to every file.
-
-#### Serving Static File
-
-Create a static folder in your project directory. Inside the static folder create CSS or styles folder and create a CSS stylesheet. We use the *url_for* module to serve the static file. 
-
-layout.html
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Lato:300,400|Nunito:300,400|Raleway:300,400,500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/main.css') }}"
-    />
-    {% if title %}
-    <title>30 Days of Python - {{ title}}</title>
-    {% else %}
-    <title>30 Days of Python</title>
-    {% endif %}
-  </head>
-
   <body>
     <header>
-      <div class="menu-container">
-        <div>
-          <a class="brand-name nav-link" href="/">30DaysOfPython</a>
-        </div>
+      <nav class="menu-container">
+        <a class="brand-name nav-link" href="/">30 Days of Python</a>
         <ul class="nav-lists">
-          <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('home') }}">Home</a>
-          </li>
-          <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('about') }}">About</a>
-          </li>
-          <li class="nav-list">
-            <a class="nav-link active" href="{{ url_for('post') }}"
-              >Text Analyzer</a
-            >
-          </li>
+          <li class="nav-list"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-list"><a class="nav-link" href="/about">About</a></li>
+          <li class="nav-list"><a class="nav-link" href="/analyzer">Text Analyzer</a></li>
         </ul>
-      </div>
+      </nav>
     </header>
-    <main>
-      {% block content %} {% endblock %}
+    <main class="container">
+      {% block content %}{% endblock %}
     </main>
   </body>
 </html>
 ```
 
-Now, lets remove all the repeated code in the other template files and import the layout.html. The href is using _url_for_ function with the name of the route function to connect each navigation route.
+A `block` is an empty space that each page fills. Now each page has only its own part:
 
-home.html
+**`templates/home.html`**
 
 ```html
-{% extends 'layout.html' %} {% block content %}
-<div class="container">
-  <h1>Welcome to {{name}}</h1>
-  <p>
-    This application clean texts and analyse the number of word, characters and
-    most frequent words in the text. Check it out by click text analyzer at the
-    menu. You need the following technologies to build this web application:
-  </p>
-  <ul class="tech-lists">
-    {% for tech in techs %}
-    <li class="tech">{{tech}}</li>
+{% extends 'layout.html' %}
 
-    {% endfor %}
-  </ul>
-</div>
-
+{% block content %}
+<h1>Welcome to 30 Days of Python</h1>
+<p>This website counts the words and characters in a text, and finds the most common words. Open the Text Analyzer to try it.</p>
+<p>It was built with:</p>
+<ul class="tech-lists">
+  {% for tool in tools %}
+  <li class="tech">{{ tool }}</li>
+  {% endfor %}
+</ul>
 {% endblock %}
 ```
 
-about.html
+**`templates/about.html`**
 
 ```html
-{% extends 'layout.html' %} {% block content %}
-<div class="container">
-  <h1>About {{name}}</h1>
-  <p>
-    This is a 30 days of python programming challenge. If you have been coding
-    this far, you are awesome. Congratulations for the job well done!
-  </p>
-</div>
+{% extends 'layout.html' %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<h1>About 30 Days of Python</h1>
+<p>This is a 30 days of Python programming challenge. If you have been coding this far, you are awesome. Congratulations on a job well done!</p>
 {% endblock %}
 ```
 
-post.html
+The file `main.css` holds the colours and sizes. Files that never change, such as CSS and images, are called **static files**. Create the folders `static/css` and copy [main.css](../python_for_web/static/css/main.css) into it. You do not need to write the CSS yourself.
 
-```html
-{% extends 'layout.html' %} {% block content %}
-<div class="container">
-  <h1>Text Analyzer</h1>
-  <form action="https://thirtydaysofpython-v1.herokuapp.com/post" method="POST">
-    <div>
-      <textarea rows="25" name="content" autofocus></textarea>
-    </div>
-    <div>
-      <input type="submit" class="btn" value="Process Text" />
-    </div>
-  </form>
-</div>
+The last step is to tell FastAPI about the `static` folder. We do that in the next section.
 
-{% endblock %}
+## Building a Text Analyzer
+
+The visitor types a text and clicks a button. The website answers with the number of words. We need three parts.
+
+**1. A function that does the work.** It knows nothing about websites, so you can test it alone:
+
+**`analysis.py`**
+
+```python
+import re
+from collections import Counter
+
+
+def analyze_text(text):
+    words = re.findall(r"\w+(?:['’]\w+)*", text.lower())
+    return {
+        'characters': len(text),
+        'words': len(words),
+        'different_words': len(set(words)),
+        'most_common': Counter(words).most_common(5),
+    }
 ```
 
-Request methods, there are different request methods(GET, POST, PUT, DELETE) are the common request methods which allow us to do CRUD(Create, Read, Update, Delete) operation.
-
-In the post, route we will use GET and POST method alternative depending on the type of request, check how it looks in the code below. The request method is a function to handle request methods and also to access form data.
-app.py
+The pattern finds words, and keeps words such as *don't* in one piece. You met `re` on [Day 18](../18_Day_Regular_expressions/18_regular_expressions.md). Test the function in the Python shell. Start the shell in the project folder:
 
 ```py
-# let's import the flask
-from flask import Flask, render_template, request, redirect, url_for
-import os # importing operating system module
+from analysis import analyze_text
 
-app = Flask(__name__)
-# to stop caching static file
-app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
-
-
-
-@app.route('/') # this decorator create the home route
-def home ():
-    techs = ['HTML', 'CSS', 'Flask', 'Python']
-    name = '30 Days Of Python Programming'
-    return render_template('home.html', techs=techs, name = name, title = 'Home')
-
-@app.route('/about')
-def about():
-    name = '30 Days Of Python Programming'
-    return render_template('about.html', name = name, title = 'About Us')
-
-@app.route('/result')
-def result():
-    return render_template('result.html')
-
-@app.route('/post', methods= ['GET','POST'])
-def post():
-    name = 'Text Analyzer'
-    if request.method == 'GET':
-         return render_template('post.html', name = name, title = name)
-    if request.method =='POST':
-        content = request.form['content']
-        print(content)
-        return redirect(url_for('result'))
-
-if __name__ == '__main__':
-    # for deployment
-    # to make it work for both production and development
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+result = analyze_text('Rain, rain, go away!')
+print(result['words'])  # 4
+print(result['different_words'])  # 3
+print(result['most_common'][0])  # ('rain', 2)
 ```
 
-So far, we have seen how to use template and how to inject data to template, how to a common layout.
-Now, lets handle static file. Create a folder called static in the project director and create a folder called css. Inside css folder create main.css. Your main. css file will be linked to the layout.html.
+**2. A page with a form,** and a page for the result:
 
-You don't have to write the css file, copy and use it. Let's move on to deployment.
+**`templates/analyzer.html`**
 
-### Deployment
+```html
+{% extends 'layout.html' %}
 
-#### Creating Heroku account
+{% block title %}Text Analyzer{% endblock %}
 
-Heroku provides a free deployment service for both front end and fullstack applications. Create an account on [heroku](https://www.heroku.com/) and install the heroku [CLI](https://devcenter.heroku.com/articles/heroku-cli) for you machine.
-After installing heroku write the following command
+{% block content %}
+<h1>Text Analyzer</h1>
+<form action="/analyzer" method="post">
+  <p><label for="content">Type or paste your text:</label></p>
+  <textarea id="content" name="content" rows="12" required></textarea>
+  <p><button class="btn" type="submit">Analyze</button></p>
+</form>
+{% endblock %}
+```
 
-#### Login to Heroku
+**`templates/result.html`**
+
+```html
+{% extends 'layout.html' %}
+
+{% block title %}Result{% endblock %}
+
+{% block content %}
+<h1>Text Analysis Result</h1>
+<p>Characters: {{ result.characters }}</p>
+<p>Words: {{ result.words }}</p>
+<p>Different words: {{ result.different_words }}</p>
+
+<h2>Most common words</h2>
+<table class="result-table">
+  <tr><th>Word</th><th>Times</th></tr>
+  {% for word, count in result.most_common %}
+  <tr><td>{{ word }}</td><td>{{ count }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/analyzer">Analyze another text</a></p>
+{% endblock %}
+```
+
+In a template, `result.words` means the same as `result['words']`.
+
+**3. Two routes.** A request has a **method** that says what the visitor wants:
+
+- **GET** asks for a page. Opening an address always sends GET.
+- **POST** sends data to the server. Our form sends POST, because of `method="post"`.
+
+The same address can have one function for each method. This is the complete `main.py`:
+
+**`main.py`**
+
+```python
+from fastapi import FastAPI, Form, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+
+from analysis import analyze_text
+
+app = FastAPI(title='30 Days of Python')
+app.mount('/static', StaticFiles(directory='static'), name='static')
+templates = Jinja2Templates(directory='templates')
+
+
+@app.get('/')
+def home(request: Request):
+    tools = ['Python', 'FastAPI', 'HTML', 'CSS']
+    return templates.TemplateResponse(request, 'home.html', {'tools': tools})
+
+
+@app.get('/about')
+def about(request: Request):
+    return templates.TemplateResponse(request, 'about.html')
+
+
+@app.get('/analyzer')
+def show_form(request: Request):
+    return templates.TemplateResponse(request, 'analyzer.html')
+
+
+@app.post('/analyzer')
+def analyze(request: Request, content: str = Form('')):
+    result = analyze_text(content)
+    return templates.TemplateResponse(request, 'result.html', {'result': result})
+```
+
+- `app.mount(...)` lets the browser open the files in the `static` folder.
+- `content: str = Form('')` takes the text from the form. The name must match `name="content"` in the HTML. The empty text `''` is used if nothing was sent.
+
+Open <http://127.0.0.1:8000/analyzer> and analyze this text:
+
+```text
+The rain came early this year. The maize is growing well, and the beans are growing too.
+```
+
+![The result page of the text analyzer](../images/day26_result.png)
+
+**Try it:** analyze `<h1>Hello</h1>`. The word h1 is counted twice, but the page does not show a big heading. Jinja shows a visitor's text as ordinary text, never as part of the page. This protects your website.
+
+## Putting It on the Internet
+
+Your computer cannot serve the whole world, so we send the project to a **hosting** company. This is called **deploying**. [FastAPI Cloud](https://fastapicloud.com/) is made by the FastAPI team. In December 2026 it has a free plan for 3 small projects, with no bank card. Free plans change, so read the [pricing page](https://fastapicloud.com/pricing) first.
+
+**1. List the packages** in a file named `requirements.txt`:
+
+**`requirements.txt`**
+
+```text
+fastapi[standard]
+```
+
+**2. Leave out the `venv` folder.** It is large and works only on your computer. Create a file named `.fastapicloudignore` with one line:
+
+**`.fastapicloudignore`**
+
+```text
+venv/
+```
+
+**3. Deploy:**
 
 ```sh
-asabeneh@Asabeneh:~$ heroku login
-heroku: Press any key to open up the browser to login or q to exit:
+fastapi deploy
 ```
 
-Let's see the result by clicking any key from the keyboard. When you press any key from you keyboard it will open the heroku login page and click the login page. Then you will local machine will be connected to the remote heroku server. If you are connected to remote server, you will see this.
+The first time, your browser opens so that you can create an account. When the command finishes, it shows the address of your website. Open it on your phone.
 
-```sh
-asabeneh@Asabeneh:~$ heroku login
-heroku: Press any key to open up the browser to login or q to exit:
-Opening browser to https://cli-auth.heroku.com/auth/browser/be12987c-583a-4458-a2c2-ba2ce7f41610
-Logging in... done
-Logged in as asabeneh@gmail.com
-asabeneh@Asabeneh:~$
-```
+After you change the code, run `fastapi deploy` again. On the free plan the website sleeps when nobody uses it, so the first visit can be slow.
 
-#### Create requirements and Procfile
+## Common Mistakes
 
-Before we push our code to remote server, we need requirements
+**1. `Address already in use`.** The server is already running in another terminal. Stop it with `Ctrl + C`, or use another port: `fastapi dev main.py --port 8001`.
 
-- requirements.txt
-- Procfile
+**2. `TemplateNotFound`.** The folder must be named `templates`, and you must start the server from the project folder.
 
-```sh
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze
-Click==7.0
-Flask==1.1.1
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-Werkzeug==0.16.0
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ touch requirements.txt
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ pip freeze > requirements.txt
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ cat requirements.txt
-Click==7.0
-Flask==1.1.1
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-Werkzeug==0.16.0
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ touch Procfile
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$ ls
-Procfile          env/              static/
-app.py            requirements.txt  templates/
-(env) asabeneh@Asabeneh:~/Desktop/python_for_web$
-```
+**3. The page has no colours.** Check that the file is at `static/css/main.css` and that `app.mount(...)` is in `main.py`.
 
-The Procfile will have the command which run the application in the web server in our case on Heroku.
+**4. `Method Not Allowed`.** The form sends POST, but the address has only a `@app.get` function. Add an `@app.post` function.
 
-```sh
-web: python app.py
-```
+**5. The form data is always empty.** The `name` in the HTML and the name in the Python function are different.
 
-#### Pushing project to heroku
+## Summary
 
-Now, it is ready to be deployed. Steps to deploy the application on heroku
+| Task | Code |
+| --- | --- |
+| Create the website | `app = FastAPI()` |
+| Start the server | `fastapi dev main.py` |
+| Add a page | `@app.get('/about')` |
+| Value in the address | `@app.get('/fare/{distance}')` |
+| Show a template | `templates.TemplateResponse(request, 'home.html', {...})` |
+| Show a value in HTML | `{{ name }}` |
+| Repeat in HTML | `{% for x in items %}` ... `{% endfor %}` |
+| Receive a form | `@app.post('/analyzer')` and `Form('')` |
+| Deploy | `fastapi deploy` |
 
-1. git init
-2. git add .
-3. git commit -m "commit message"
-4. heroku create 'name of the app as one word'
-5. git push heroku master
-6. heroku open(to launch the deployed application)
+## Exercises
 
-After this step you will get an application like [this](http://thirdaysofpython-practice.herokuapp.com/)
+### Level 1
 
-## Exercises: Day 26
+1. Build the text analyzer from this lesson and run it on your computer.
+2. Add a page `/contact` with its own template. Put a link to it in the menu. In how many files did you change the menu? (1)
+3. Add a route `/area/{length}/{width}` that returns the area of a rectangle. Test it with `/area/5/4`. (20)
 
-1. You will build [this application](https://thirtydaysofpython-v1-final.herokuapp.com/). Only the text analyser part is left
+### Level 2
 
+Improve the text analyzer. Use the rain and maize text from the lesson to check your answers.
 
-🎉 CONGRATULATIONS ! 🎉
+1. Show the longest word. (growing)
+2. Show the number of sentences. (2)
+3. Leave out small words such as *the*, *and*, *is* and *are* from the most common words. Which word is now first? (growing, 2 times)
+4. Show the reading time in minutes, for a person who reads 200 words per minute. How long does a text of 500 words take? (2.5 minutes)
 
-[<< Day 25 ](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)
+### Level 3
+
+1. Make a page `/fare` with a form for the distance. Show the fare on a result page. The fare is UGX 1,000 plus UGX 500 for each kilometre. What does a journey of 12 km cost? (UGX 7,000)
+2. Show a clear message if the visitor types a negative distance.
+3. Deploy your website, and send the address to a friend.
+
+### Real-Life Practice
+
+1. **Shop price list.** Store these items in `main.py` as a list of dictionaries: sugar 5,000 (20 in stock), soap 3,500 (0 in stock), rice 5,500 (12 in stock). Show them in an HTML table. Use `{% if %}` to write "Out of stock" beside an item with no stock. Below the table, show the value of all the stock. (UGX 166,000)
+2. **Water bill.** A landlord charges UGX 4,000 for each unit of water, and UGX 2,000 for service. Make a form for the old and the new meter reading, and show the bill. What does a tenant pay when the meter moves from 130 to 142? (UGX 50,000) What should the page say if the new reading is smaller than the old one?
+3. **Your own page.** Choose a real group that you know, such as a school club, a church choir or a small business. Build a website of three pages for it, and ask them what to improve.
+
+[<< Day 25](../25_Day_Pandas/25_pandas.md) | [Day 27 >>](../27_Day_Python_with_mongodb/27_python_with_mongodb.md)

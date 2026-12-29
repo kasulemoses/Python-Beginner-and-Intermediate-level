@@ -1,8 +1,19 @@
 {% extends 'layout.html' %}
+
+{% block title %}Result{% endblock %}
+
 {% block content %}
-<div class="container">
-    <h1>Text Analysis Result </h1>
-</div>
+<h1>Text Analysis Result</h1>
+<p>Characters: {{ result.characters }}</p>
+<p>Words: {{ result.words }}</p>
+<p>Different words: {{ result.different_words }}</p>
 
-
+<h2>Most common words</h2>
+<table class="result-table">
+  <tr><th>Word</th><th>Times</th></tr>
+  {% for word, count in result.most_common %}
+  <tr><td>{{ word }}</td><td>{{ count }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/analyzer">Analyze another text</a></p>
 {% endblock %}

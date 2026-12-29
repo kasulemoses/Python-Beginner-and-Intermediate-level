@@ -1,37 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Lato:300,400|Nunito:300,400|Raleway:300,400,500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
-    {% if title %}
-    <title>30 Days of Python - {{ title}}</title>
-    {% else %}
-    <title>30 Days of Python</title>
-    {% endif %}
-</head>
-
-<body>
+    <title>{% block title %}Home{% endblock %} - 30 Days of Python</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+  </head>
+  <body>
     <header>
-        <div class="menu-container">
-            <div>
-                <a class="brand-name nav-link" href="/">30DaysOfPython</a>
-            </div>
-            <ul class="nav-lists">
-                <li class="nav-list"><a class="nav-link active" href="{{ url_for('home') }}">Home</a></li>
-                <li class="nav-list"><a class="nav-link active" href="{{ url_for('about') }}">About</a></li>
-                <li class="nav-list"><a class="nav-link active" href="{{ url_for('post') }}">Text Analyzer</a></li>
-            </ul>
-        </div>
-
-
+      <nav class="menu-container">
+        <a class="brand-name nav-link" href="/">30 Days of Python</a>
+        <ul class="nav-lists">
+          <li class="nav-list"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-list"><a class="nav-link" href="/about">About</a></li>
+          <li class="nav-list"><a class="nav-link" href="/analyzer">Text Analyzer</a></li>
+        </ul>
+      </nav>
     </header>
-    <main>
-            {% block content %} {% endblock %}
+    <main class="container">
+      {% block content %}{% endblock %}
     </main>
-</body>
-
+  </body>
 </html>

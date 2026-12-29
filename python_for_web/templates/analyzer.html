@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+
+{% block title %}Text Analyzer{% endblock %}
+
+{% block content %}
+<h1>Text Analyzer</h1>
+<form action="/analyzer" method="post">
+  <p><label for="content">Type or paste your text:</label></p>
+  <textarea id="content" name="content" rows="12" required></textarea>
+  <p><button class="btn" type="submit">Analyze</button></p>
+</form>
+{% endblock %}
