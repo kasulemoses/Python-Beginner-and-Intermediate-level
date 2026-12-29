@@ -119,8 +119,10 @@ The "dnspython" module must be installed to use mongodb+srv:// URIs. The dnspyth
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
+db = client['thirty_days_of_python'] # accessing the database
 print(client.list_database_names())
 
 app = Flask(__name__)
@@ -153,6 +155,7 @@ db = client['name_of_database']
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 # Creating database
@@ -192,8 +195,10 @@ We can use for loop to inset many documents at once.
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
+db = client['thirty_days_of_python'] # accessing the database
 
 students = [
         {'name':'David','country':'UK','city':'London','age':34},
@@ -223,6 +228,7 @@ Let us use the _find_one()_ method to get a document in a database collection.
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
 db = client['thirty_days_of_python'] # accessing the database
@@ -250,6 +256,7 @@ The above query returns the first entry but we can target specific document usin
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 from bson.objectid import ObjectId # id object
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
@@ -277,6 +284,7 @@ We have seen, how to use _find_one()_ using the above examples. Let's move one t
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
@@ -306,6 +314,7 @@ We can specify which fields to return by passing second object in the _find({}, 
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)
@@ -337,6 +346,7 @@ In mongoDB find take a query object. We can pass a query object and we can filte
 # let's import the flask
 from flask import Flask, render_template
 import os # importing operating system module
+import pymongo
 
 MONGODB_URI = 'mongodb+srv://asabeneh:your_password_goes_here@30daysofpython-twxkr.mongodb.net/test?retryWrites=true&w=majority'
 client = pymongo.MongoClient(MONGODB_URI)

@@ -171,8 +171,8 @@ print(sum_of_numbers(100)) # 5050
 ```py
 def generate_full_name (first_name, last_name):
     space = ' '
-      full_name = first_name + space + last_name
-      return full_name
+    full_name = first_name + space + last_name
+    return full_name
 print('Full Name: ', generate_full_name('Asabeneh','Yetayeh'))
 
 def sum_two_numbers (num_one, num_two):
@@ -403,17 +403,13 @@ Generally avoid this unless required as it makes it harder to understand what th
 ```py
 #You can pass functions around as parameters
 def square_number (n):
-    return n ** n
+    return n * n
 def do_something(f, x):
     return f(x)
-print(do_something(square_number, 3)) # 27
+print(do_something(square_number, 3)) # 9
 ```
 
 🌕 You achieved quite a lot so far.  Keep going! You have just completed day 11 challenges and you are 11 steps a head in to your way to greatness. Now do some exercises for your brain and muscles.
-
-## Testimony
-
-Now it is time to express your thoughts about the Author and 30DaysOfPython. You can leave your testimonial on this [link](https://testimonial-s3sw.onrender.com/)
 
 ## 💻 Exercises: Day 11
 

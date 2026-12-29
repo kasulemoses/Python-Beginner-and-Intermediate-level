@@ -259,11 +259,11 @@ print(response.text) # gives all the text from the page
 {'date': 'Sun, 08 Dec 2019 18:00:31 GMT', 'last-modified': 'Fri, 07 Nov 2003 05:51:11 GMT', 'etag': '"17e9-3cb82080711c0;50c0b26855880-gzip"', 'accept-ranges': 'bytes', 'cache-control': 'max-age=31536000', 'expires': 'Mon, 07 Dec 2020 18:00:31 GMT', 'vary': 'Accept-Encoding', 'content-encoding': 'gzip', 'access-control-allow-origin': '*', 'content-length': '1616', 'content-type': 'text/plain', 'strict-transport-security': 'max-age=15552000; includeSubdomains; preload', 'content-security-policy': 'upgrade-insecure-requests'}
 ```
 
-- Let us read from an API. API stands for Application Program Interface. It is a means to exchange structure data between servers primarily a json data. An example of an API:https://restcountries.eu/rest/v2/all. Let us read this API using _requests_ module.
+- Let us read from an API. API stands for Application Program Interface. It is a means to exchange structure data between servers primarily a json data. For practice, we will read the countries data stored as JSON in this course's repository. Reading a real API works the same way.
 
 ```py
 import requests
-url = 'https://restcountries.eu/rest/v2/all'  # countries api
+url = 'https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/data/countries_data.json'  # countries data
 response = requests.get(url)  # opening a network and fetching a data
 print(response) # response object
 print(response.status_code)  # status code, success:200
@@ -274,53 +274,12 @@ print(countries[:1])  # we sliced only the first country, remove the slicing to 
 ```sh
 <Response [200]>
 200
-[{'alpha2Code': 'AF',
-  'alpha3Code': 'AFG',
-  'altSpellings': ['AF', 'Afġānistān'],
-  'area': 652230.0,
-  'borders': ['IRN', 'PAK', 'TKM', 'UZB', 'TJK', 'CHN'],
-  'callingCodes': ['93'],
+[{'name': 'Afghanistan',
   'capital': 'Kabul',
-  'cioc': 'AFG',
-  'currencies': [{'code': 'AFN', 'name': 'Afghan afghani', 'symbol': '؋'}],
-  'demonym': 'Afghan',
-  'flag': 'https://restcountries.eu/data/afg.svg',
-  'gini': 27.8,
-  'languages': [{'iso639_1': 'ps',
-                 'iso639_2': 'pus',
-                 'name': 'Pashto',
-                 'nativeName': 'پښتو'},
-                {'iso639_1': 'uz',
-                 'iso639_2': 'uzb',
-                 'name': 'Uzbek',
-                 'nativeName': 'Oʻzbek'},
-                {'iso639_1': 'tk',
-                 'iso639_2': 'tuk',
-                 'name': 'Turkmen',
-                 'nativeName': 'Türkmen'}],
-  'latlng': [33.0, 65.0],
-  'name': 'Afghanistan',
-  'nativeName': 'افغانستان',
-  'numericCode': '004',
+  'languages': ['Pashto', 'Uzbek', 'Turkmen'],
   'population': 27657145,
-  'region': 'Asia',
-  'regionalBlocs': [{'acronym': 'SAARC',
-                     'name': 'South Asian Association for Regional Cooperation',
-                     'otherAcronyms': [],
-                     'otherNames': []}],
-  'subregion': 'Southern Asia',
-  'timezones': ['UTC+04:30'],
-  'topLevelDomain': ['.af'],
-  'translations': {'br': 'Afeganistão',
-                   'de': 'Afghanistan',
-                   'es': 'Afganistán',
-                   'fa': 'افغانستان',
-                   'fr': 'Afghanistan',
-                   'hr': 'Afganistan',
-                   'it': 'Afghanistan',
-                   'ja': 'アフガニスタン',
-                   'nl': 'Afghanistan',
-                   'pt': 'Afeganistão'}}]
+  'flag': 'https://restcountries.eu/data/afg.svg',
+  'currency': 'Afghan afghani'}]
 ```
 
 We use _json()_ method from response object, if the we are fetching JSON data. For txt, html, xml and other file formats we can use _text_.
@@ -448,10 +407,10 @@ The **__init__**.py exposes specified resources from its modules to be imported 
    1. the min, max, mean, median, standard deviation of cats' weight in metric units.
    2. the min, max, mean, median, standard deviation of cats' lifespan in years.
    3. Create a frequency table of country and breed of cats
-3. Read the [countries API](https://restcountries.eu/rest/v2/all) and find
-   1. the 10 largest countries
+3. Read the [countries data](https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/data/countries_data.json) and find
+   1. the 10 most populated countries
    2. the 10 most spoken languages
-   3. the total number of languages in the countries API
+   3. the total number of languages in the countries data
 4. UCI is one of the most common places to get data sets for data science and machine learning. Read the content of UCL (https://archive.ics.uci.edu/ml/datasets.php). Without additional libraries it will be difficult, so you may try it with BeautifulSoup4
 
 🎉 CONGRATULATIONS ! 🎉

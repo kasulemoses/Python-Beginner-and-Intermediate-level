@@ -37,22 +37,6 @@
 <small>🧡🧡🧡 HAPPY CODING 🧡🧡🧡</small>
 
 ---
-<div>
-<h2>💖 Sponsors</h2>
-
-Your company Logo will be displayed here
-
-</div>
--->
-
-
-### 🙌 Become a Sponsor
-
-You can support this project by becoming a sponsor on **[GitHub Sponsors](https://github.com/sponsors/asabeneh)** or through [PayPal](https://www.paypal.me/asabeneh).
-
-Every contribution, big or small, makes a huge difference. Thank you for your support! 🌟
-
----
 
 <div align="center">
   <h1> 30 Days Of Python: Day 1 - Introduction</h1>
@@ -88,7 +72,6 @@ RU [Russian](./Russian/readme.md)
 ![30DaysOfPython](./images/30DaysOfPython_banner3@2x.png)
 
 - [🐍 30 Days Of Python](#-30-days-of-python)
-    - [🙌 Become a Sponsor](#-become-a-sponsor)
 - [📘 Day 1](#-day-1)
   - [Welcome](#welcome)
   - [Introduction](#introduction)

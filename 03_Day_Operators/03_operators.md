@@ -217,14 +217,21 @@ In addition to the above comparison operator Python uses:
 - _not in_: Returns True if the queried list doesn't have a certain item(x not in y)
 
 ```py
-print('1 is 1', 1 is 1)                   # True - because the data values are the same
-print('1 is not 2', 1 is not 2)           # True - because 1 is not 2
+list_one = [1, 2, 3]
+list_two = [1, 2, 3]
+print('list_one == list_two:', list_one == list_two)         # True - the values are the same
+print('list_one is list_two:', list_one is list_two)         # False - they are two different objects
+print('list_one is not list_two:', list_one is not list_two) # True
+result = None
+print('result is None:', result is None)  # True - use "is" to check for None
 print('A in Asabeneh', 'A' in 'Asabeneh') # True - A found in the string
 print('B not in Asabeneh', 'B' in 'Asabeneh') # False - there is no uppercase B
 print('coding' in 'coding for all') # True - because coding for all has the word coding
 print('a in an:', 'a' in 'an')      # True
-print('4 is 2 ** 2:', 4 is 2 ** 2)   # True
+print('4 == 2 ** 2:', 4 == 2 ** 2)  # True
 ```
+
+Use `==` to compare values such as numbers and strings. Use `is` only to check whether two names refer to the same object, most often `None`.
 
 ### Logical Operators
 

@@ -177,7 +177,7 @@ The shape method provide the shape of the array as a tuple. The first is the row
     print('shape of numpy_two_dimensional_list: ', numpy_two_dimensional_list.shape)
     three_by_four_array = np.array([[0, 1, 2, 3],
         [4,5,6,7],
-        [8,9,10,11]]
+        [8,9,10,11]])
     print(three_by_four_array)
     print('shape of three_by_four_array: ', three_by_four_array.shape)
 
@@ -407,7 +407,7 @@ np.array([-3, -2, 0, 1,2,3], dtype='bool')
 4. Int to str
 
 ```py
-numpy_float_list.astype('int').astype('str')
+numpy_float_arr.astype('int').astype('str')
 ```
 
 ```sh
