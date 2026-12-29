@@ -1,300 +1,204 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 20 - PIP </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small>Second Edition: July, 2021</small>
-</sub>
-</div>
+# Day 20 - Python Package Manager
 
 [<< Day 19](../19_Day_File_handling/19_file_handling.md) | [Day 21 >>](../21_Day_Classes_and_objects/21_classes_and_objects.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 20](#-day-20)
-  - [Python PIP - Python Package Manager](#python-pip---python-package-manager)
-    - [What is PIP ?](#what-is-pip-)
-    - [Installing PIP](#installing-pip)
-    - [Installing packages using pip](#installing-packages-using-pip)
-    - [Uninstalling Packages](#uninstalling-packages)
-    - [List of Packages](#list-of-packages)
-    - [Show Package](#show-package)
-    - [PIP Freeze](#pip-freeze)
-    - [Reading from URL](#reading-from-url)
-    - [Creating a Package](#creating-a-package)
-    - [Further Information About Packages](#further-information-about-packages)
-  - [Exercises: Day 20](#exercises-day-20)
+**After this lesson, you can:**
 
-# 📘 Day 20
+- install, check and remove packages with pip
+- save a list of the packages a project needs
+- read text and JSON data from the internet
+- create your own package
 
-## Python PIP - Python Package Manager
+**In this lesson:**
 
-### What is PIP ?
+- [What is pip?](#what-is-pip)
+- [Installing a Package](#installing-a-package)
+- [Managing Packages](#managing-packages)
+- [Sharing a List of Packages](#sharing-a-list-of-packages)
+- [Modules You Already Have](#modules-you-already-have)
+- [Reading Data from the Internet](#reading-data-from-the-internet)
+- [Creating Your Own Package](#creating-your-own-package)
+- [Useful Packages](#useful-packages)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-PIP stands for Preferred installer program. We use _pip_ to install different Python packages.
-Package is a Python module that can contain one or more modules or other packages. A module or modules that we can install to our application is a package.
-In programming, we do not have to write every utility program, instead we install packages and import them to our applications.
+## What is pip?
 
-### Installing PIP
+On Day 12 you used modules that come with Python. Other people have also written code and shared it for free. We download that code as a **package**, so that we do not have to write everything ourselves.
 
-If you did not install pip, let us install it now. Go to your terminal or command prompt and copy and paste this:
+**pip** is the tool that installs packages. It comes with Python and downloads from a website called [PyPI](https://pypi.org/).
 
-```sh
-asabeneh@Asabeneh:~$ pip install pip
-```
+Type pip commands in the **terminal**, not in a Python file and not after `>>>`. Check that pip works.
 
-Check if pip is installed by writing
+**Windows:**
 
 ```sh
-pip --version
+py -m pip --version
 ```
+
+**macOS:**
+
+```sh
+python3 -m pip --version
+```
+
+You will often see the short form `pip install ...`. Writing `py -m pip` or `python3 -m pip` is safer, because the package goes to the same Python that runs your programs.
+
+## Installing a Package
+
+NumPy is a popular package for working with many numbers at once.
+
+**Windows:**
+
+```sh
+py -m pip install numpy
+```
+
+**macOS:**
+
+```sh
+python3 -m pip install numpy
+```
+
+Now you can import it. Suppose a shop raises all its prices by 500 shillings:
 
 ```py
-asabeneh@Asabeneh:~$ pip --version
-pip 21.1.3 from /usr/local/lib/python3.7/site-packages/pip (python 3.9.6)
+import numpy
+
+prices = numpy.array([2000, 3500, 5000])
+
+print(prices + 500)  # [2500 4000 5500]
+print(prices * 2)    # [ 4000  7000 10000]
 ```
 
-As you can see, I am using pip version 21.1.3, if you see some number a bit below or above that, means you have pip installed.
+With a normal list you would need a loop. You will learn more about NumPy on Day 24 and pandas on Day 25.
 
-Let us check some of the packages used in the Python community for different purposes. Just to let you know that there are lots of packages available for use with different applications.
+> **If you see `externally-managed-environment`,** your computer is protecting its own copy of Python. Do not force the installation. Create a virtual environment first, as shown on [Day 23](../23_Day_Virtual_environment/23_virtual_environment.md), then install the package there.
 
-### Installing packages using pip
+## Managing Packages
 
-Let us try to install _numpy_, called numeric python. It is one of the most popular packages in machine learning and data science community.
+The commands below use `python3`. On Windows, type `py` instead.
 
-- NumPy is the fundamental package for scientific computing with Python. It contains among other things:
-  - a powerful N-dimensional array object
-  - sophisticated (broadcasting) functions
-  - tools for integrating C/C++ and Fortran code
-  - useful linear algebra, Fourier transform, and random number capabilities
+| Task | Command |
+| --- | --- |
+| See all installed packages | `python3 -m pip list` |
+| See details about one package | `python3 -m pip show numpy` |
+| Install a chosen version | `python3 -m pip install numpy==2.6.0` |
+| Update a package | `python3 -m pip install --upgrade numpy` |
+| Remove a package | `python3 -m pip uninstall numpy` |
+| List packages with their versions | `python3 -m pip freeze` |
+
+**Try it:** install a package named `cowsay`, then run `import cowsay` and `cowsay.cow('Hello')` in the Python shell. Use pip to find its version, then remove it.
+
+## Sharing a List of Packages
+
+If you send your project to a friend, they need the same packages. Save the list in a file named `requirements.txt`:
 
 ```sh
-asabeneh@Asabeneh:~$ pip install numpy
+python3 -m pip freeze > requirements.txt
 ```
 
-Let us start using numpy. Open your python interactive shell, write python and then import numpy as follows:
-
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import numpy
->>> numpy.version.version
-'1.20.1'
->>> lst = [1, 2, 3,4, 5]
->>> np_arr = numpy.array(lst)
->>> np_arr
-array([1, 2, 3, 4, 5])
->>> len(np_arr)
-5
->>> np_arr * 2
-array([ 2,  4,  6,  8, 10])
->>> np_arr  + 2
-array([3, 4, 5, 6, 7])
->>>
-```
-
-Pandas is an open source, BSD-licensed library providing high-performance, easy-to-use data structures and data analysis tools for the Python programming language. Let us install the big brother of numpy, _pandas_:
+The file has one package on each line, such as `numpy==2.6.0`. Your friend installs everything with one command:
 
 ```sh
-asabeneh@Asabeneh:~$ pip install pandas
+python3 -m pip install -r requirements.txt
 ```
 
-```py
-asabeneh@Asabeneh:~$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import pandas
+## Modules You Already Have
+
+Before installing a package, check whether Python already includes what you need. For example, `webbrowser` opens web pages, and there is nothing to install:
+
+```python
+import webbrowser
+
+pages = ['https://www.python.org', 'https://pypi.org']
+
+for page in pages:
+    webbrowser.open_new_tab(page)
 ```
 
-This section is not about numpy nor pandas, here we are trying to learn how to install packages and how to import them. If it is needed, we will talk about different packages in other sections.
+## Reading Data from the Internet
 
-Let us import a web browser module, which can help us to open any website. We do not need to install this module, it is already installed by default with Python 3. For instance if you like to open any number of websites at any time or if you like to schedule something, this _webbrowser_ module can be used.
-
-```py
-import webbrowser # web browser module to open websites
-
-# list of urls: python
-url_lists = [
-    'http://www.python.org',
-    'https://www.linkedin.com/in/asabeneh/',
-    'https://github.com/Asabeneh',
-    'https://twitter.com/Asabeneh',
-]
-
-# opens the above list of websites in a different tab
-for url in url_lists:
-    webbrowser.open_new_tab(url)
-```
-
-### Uninstalling Packages
-
-If you do not like to keep the installed packages, you can remove them using the following command.
-
-```sh
-pip uninstall packagename
-```
-
-### List of Packages
-
-To see the installed packages on our machine. We can use pip followed by list.
-
-```sh
-pip list
-```
-
-### Show Package
-
-To show information about a package
-
-```sh
-pip show packagename
-```
-
-```sh
-asabeneh@Asabeneh:~$ pip show pandas
-Name: pandas
-Version: 1.2.3
-Summary: Powerful data structures for data analysis, time series, and statistics
-Home-page: http://pandas.pydata.org
-Author: None
-Author-email: None
-License: BSD
-Location: /usr/local/lib/python3.7/site-packages
-Requires: python-dateutil, pytz, numpy
-Required-by:
-```
-
-If we want even more details, just add --verbose
-
-```sh
-asabeneh@Asabeneh:~$ pip show --verbose pandas
-Name: pandas
-Version: 1.2.3
-Summary: Powerful data structures for data analysis, time series, and statistics
-Home-page: http://pandas.pydata.org
-Author: None
-Author-email: None
-License: BSD
-Location: /usr/local/lib/python3.7/site-packages
-Requires: numpy, pytz, python-dateutil
-Required-by:
-Metadata-Version: 2.1
-Installer: pip
-Classifiers:
-  Development Status :: 5 - Production/Stable
-  Environment :: Console
-  Operating System :: OS Independent
-  Intended Audience :: Science/Research
-  Programming Language :: Python
-  Programming Language :: Python :: 3
-  Programming Language :: Python :: 3.5
-  Programming Language :: Python :: 3.6
-  Programming Language :: Python :: 3.7
-  Programming Language :: Python :: 3.8
-  Programming Language :: Cython
-  Topic :: Scientific/Engineering
-Entry-points:
-  [pandas_plotting_backends]
-  matplotlib = pandas:plotting._matplotlib
-```
-
-### PIP Freeze
-
-Generate installed Python packages with their version and the output is suitable to use it in a requirements file. A requirements.txt file is a file that should contain all the installed Python packages in a Python project.
-
-```sh
-asabeneh@Asabeneh:~$ pip freeze
-docutils==0.11
-Jinja2==2.7.2
-MarkupSafe==0.19
-Pygments==1.6
-Sphinx==1.2.2
-```
-
-The pip freeze gave us the packages used, installed and their version. We use it with requirements.txt file for deployment.
-
-### Reading from URL
-
-By now you are familiar with how to read or write on a file located on you local machine. Sometimes, we would like to read from a website using url or from an API.
-API stands for Application Program Interface. It is a means to exchange structured data between servers primarily as json data. To open a network connection, we need a package called _requests_ - it allows to open a network connection and to implement CRUD(create, read, update and delete) operations. In this section, we will cover only reading ore getting part of a CRUD.
-
-Let us install _requests_:
-
-```py
-asabeneh@Asabeneh:~$ pip install requests
-```
-
-We will see _get_, _status_code_, _headers_, _text_ and _json_ methods in _requests_ module:
-  - _get()_: to open a network and fetch data from url - it returns a response object
-  - _status_code_: After we fetched data, we can check the status of the operation (success, error, etc)
-  - _headers_: To check the header types
-  - _text_: to extract the text from the fetched response object 
-  - _json_: to extract json data
-Let's read a txt file from this website, https://www.w3.org/TR/PNG/iso_8859-1.txt.
-
-```py
-import requests # importing the request module
-
-url = 'https://www.w3.org/TR/PNG/iso_8859-1.txt' # text from a website
-
-response = requests.get(url) # opening a network and fetching a data
-print(response)
-print(response.status_code) # status code, success:200
-print(response.headers)     # headers information
-print(response.text) # gives all the text from the page
-```
-
-```sh
-<Response [200]>
-200
-{'date': 'Sun, 08 Dec 2019 18:00:31 GMT', 'last-modified': 'Fri, 07 Nov 2003 05:51:11 GMT', 'etag': '"17e9-3cb82080711c0;50c0b26855880-gzip"', 'accept-ranges': 'bytes', 'cache-control': 'max-age=31536000', 'expires': 'Mon, 07 Dec 2020 18:00:31 GMT', 'vary': 'Accept-Encoding', 'content-encoding': 'gzip', 'access-control-allow-origin': '*', 'content-length': '1616', 'content-type': 'text/plain', 'strict-transport-security': 'max-age=15552000; includeSubdomains; preload', 'content-security-policy': 'upgrade-insecure-requests'}
-```
-
-- Let us read from an API. API stands for Application Program Interface. It is a means to exchange structure data between servers primarily a json data. For practice, we will read the countries data stored as JSON in this course's repository. Reading a real API works the same way.
+On Day 19 you read data from files. The `requests` package reads data from a web address, called a **URL**. Install it with `python3 -m pip install requests`.
 
 ```py
 import requests
-url = 'https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/data/countries_data.json'  # countries data
-response = requests.get(url)  # opening a network and fetching a data
-print(response) # response object
-print(response.status_code)  # status code, success:200
-countries = response.json()
-print(countries[:1])  # we sliced only the first country, remove the slicing to see all countries
+
+url = 'https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/files/example.txt'
+response = requests.get(url, timeout=10)
+
+print(response.status_code)  # 200
+print(response.text)         # I love python!
 ```
 
-```sh
-<Response [200]>
-200
-[{'name': 'Afghanistan',
-  'capital': 'Kabul',
-  'languages': ['Pashto', 'Uzbek', 'Turkmen'],
-  'population': 27657145,
-  'flag': 'https://restcountries.eu/data/afg.svg',
-  'currency': 'Afghan afghani'}]
-```
+`requests.get()` asks for the page and gives back a **response**. `timeout=10` stops waiting if the server is silent for 10 seconds.
 
-We use _json()_ method from response object, if the we are fetching JSON data. For txt, html, xml and other file formats we can use _text_.
+| Code | Gives |
+| --- | --- |
+| `response.status_code` | a number that says what happened |
+| `response.text` | the content as text |
+| `response.json()` | JSON content as Python lists and dictionaries |
+| `response.headers` | information about the response, such as its type and date |
 
-### Creating a Package
+The most common status codes are `200` (success), `403` (not allowed), `404` (page not found) and `500` (the server has a problem).
 
-We organize a large number of files in different folders and sub-folders based on some criteria, so that we can find and manage them easily. As you know, a module can contain multiple objects, such as classes, functions, etc. A package can contain one or more relevant modules. A package is actually a folder containing one or more module files. Let us create a package named mypackage, using the following steps:
+### Reading JSON
 
-Create a new folder named mypackage inside 30DaysOfPython folder
-Create an empty **__init__**.py file in the mypackage folder.
-Create modules arithmetics.py and greet.py with following code:
+Many programs share data as JSON through an **API** (Application Programming Interface). An API is a web address made for programs, not for people. This file of country data works in the same way:
 
 ```py
+url = 'https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/data/countries_data.json'
+response = requests.get(url, timeout=10)
+countries = response.json()
+
+print(len(countries))  # 250
+
+for country in countries:
+    if country['name'] == 'Uganda':
+        print(country['capital'], country['languages'])
+```
+
+```text
+250
+Kampala ['English', 'Swahili']
+```
+
+The population figures in this file are several years old. Use them for practice only.
+
+### When the Request Fails
+
+The internet may be off, or the address may be wrong. Use what you learned on Day 17. `raise_for_status()` turns a bad status code into an error:
+
+```py
+def download(url):
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()
+    except requests.RequestException:
+        return 'Could not download the page'
+    return response.text
+
+base = 'https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/files/'
+
+print(download(base + 'example.txt'))  # I love python!
+print(download(base + 'missing.txt'))  # Could not download the page
+```
+
+**Try it:** print the capital and the currency of Kenya, Tanzania and Rwanda from the country data.
+
+## Creating Your Own Package
+
+A package is a folder of related modules. Follow these steps:
+
+1. In your `30DaysOfPython` folder, create a folder named `mypackage`.
+2. Inside it, create an empty file named `__init__.py`. It tells Python that the folder is a package.
+3. Create the two modules below in the same folder.
+
+```python
 # mypackage/arithmetics.py
-# arithmetics.py
 def add_numbers(*args):
     total = 0
     for num in args:
@@ -303,7 +207,7 @@ def add_numbers(*args):
 
 
 def subtract(a, b):
-    return (a - b)
+    return a - b
 
 
 def multiple(a, b):
@@ -322,97 +226,86 @@ def power(a, b):
     return a ** b
 ```
 
-```py
+```python
 # mypackage/greet.py
-# greet.py
 def greet_person(firstname, lastname):
     return f'{firstname} {lastname}, welcome to 30DaysOfPython Challenge!'
 ```
 
-The folder structure of your package should look like this:
+The folder now looks like this:
 
-```sh
-─ mypackage
+```text
+30DaysOfPython
+├── main.py
+└── mypackage
     ├── __init__.py
     ├── arithmetics.py
     └── greet.py
 ```
 
-Now let's open the python interactive shell and try the package we have created:
+Use the package in `main.py`, which is **beside** the folder and not inside it:
 
-```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython$ python
-Python 3.9.6 (default, Jun 28 2021, 15:26:21)
-[Clang 11.0.0 (clang-1100.0.33.8)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from mypackage import arithmetics
->>> arithmetics.add_numbers(1, 2, 3, 5)
-11
->>> arithmetics.subtract(5, 3)
-2
->>> arithmetics.multiple(5, 3)
-15
->>> arithmetics.division(5, 3)
-1.6666666666666667
->>> arithmetics.remainder(5, 3)
-2
->>> arithmetics.power(5, 3)
-125
->>> from mypackage import greet
->>> greet.greet_person('Asabeneh', 'Yetayeh')
-'Asabeneh Yetayeh, welcome to 30DaysOfPython Challenge!'
->>>
+```py
+from mypackage import arithmetics
+from mypackage.greet import greet_person
+
+print(arithmetics.add_numbers(12000, 8500, 4000))  # 24500
+print(arithmetics.subtract(50000, 24500))          # 25500
+print(greet_person('Amina', 'Nakato'))
 ```
 
-As you can see our package works perfectly. The package folder contains a special file called **__init__**.py - it stores the package's content. If we put **__init__**.py in the package folder, python start recognizes it as a package.
-The **__init__**.py exposes specified resources from its modules to be imported to other python files. An empty **__init__**.py file makes all functions available when a package is imported. The **__init__**.py is essential for the folder to be recognized by Python as a package.
+```text
+24500
+25500
+Amina Nakato, welcome to 30DaysOfPython Challenge!
+```
 
-### Further Information About Packages
+**Try it:** add a module named `money.py` with a function `format_ugx(amount)`. `format_ugx(25500)` should return `'UGX 25,500'`. Hint: `f'{amount:,}'` puts commas in a number.
 
-- Database
-  - SQLAlchemy or SQLObject - Object oriented access to several different database systems
-    - _pip install SQLAlchemy_
-- Web Development
-  - Django - High-level web framework.
-    - _pip install django_
-  - Flask - micro framework for Python based on Werkzeug, Jinja 2. (It's BSD licensed)
-    - _pip install flask_
-- HTML Parser
-  - [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) - HTML/XML parser designed for quick turnaround projects like screen-scraping, will accept bad markup.
-    - _pip install beautifulsoup4_
-  - PyQuery - implements jQuery in Python; faster than BeautifulSoup, apparently.
+## Useful Packages
 
-- XML Processing
-  - ElementTree - The Element type is a simple but flexible container object, designed to store hierarchical data structures, such as simplified XML infosets, in memory. --Note: Python 2.5 and up has ElementTree in the Standard Library
-- GUI
-  - PyQt - Bindings for the cross-platform Qt framework.
-  - TkInter - The traditional Python user interface toolkit.
-- Data Analysis, Data Science and Machine learning
-  - Numpy: Numpy(numeric python) is known as one of the most popular machine learning library in Python.
-  - Pandas: is a data analysis, data science and a machine learning library in Python that provides data structures of high-level and a wide variety of tools for analysis.
-  - SciPy: SciPy is a machine learning library for application developers and engineers. SciPy library contains modules for optimization, linear algebra, integration, image processing, and statistics.
-  - Scikit-Learn: It is NumPy and SciPy. It is considered as one of the best libraries for working with complex data.
-  - TensorFlow: is a machine learning library built by Google.
-  - Keras: is considered as one of the coolest machine learning libraries in Python. It provides an easier mechanism to express neural networks. Keras also provides some of the best utilities for compiling models, processing data-sets, visualization of graphs, and much more.
-- Network:
-  - requests: is a package which we can use to send requests to a server(GET, POST, DELETE, PUT)
-    - _pip install requests_
+| Work | Package | What it does |
+| --- | --- | --- |
+| Internet | `requests` | sends requests to websites and APIs |
+| Reading web pages | `beautifulsoup4` | finds information in HTML (Day 22) |
+| Websites | `flask`, `django` | builds websites; Flask is smaller, Django includes more |
+| Databases | `SQLAlchemy` | works with SQL databases from Python |
+| Numbers | `numpy`, `scipy` | fast calculations and scientific tools |
+| Tables of data | `pandas` | cleans and analyses data (Day 25) |
+| Machine learning | `scikit-learn`, `tensorflow`, `keras` | finds patterns and makes predictions |
+| Desktop windows | `PyQt6` | builds desktop programs; Python also includes `tkinter` |
 
-🌕 You are always progressing and you are a head of 20 steps to your way to greatness. Now do some exercises for your brain and muscles.
+## Common Mistakes
 
-## Exercises: Day 20
+**1. Typing `pip install` after `>>>`.** This gives a `SyntaxError`. Leave the shell with `exit()`, then type the command in the terminal.
 
-1. Read this url and find the 10 most frequent words. romeo_and_juliet = 'http://www.gutenberg.org/files/1112/1112.txt'
-2. Read the cats API and cats_api = 'https://api.thecatapi.com/v1/breeds' and find :
-   1. the min, max, mean, median, standard deviation of cats' weight in metric units.
-   2. the min, max, mean, median, standard deviation of cats' lifespan in years.
-   3. Create a frequency table of country and breed of cats
+**2. Misspelling the package name.** Anyone can publish on PyPI, and some harmful packages use names close to famous ones. Check the spelling before you press Enter.
+
+**3. Installing a package but still seeing `ModuleNotFoundError`.** The package may have gone to a different Python. Install it with `py -m pip` or `python3 -m pip`.
+
+**4. Mixing up the install name and the import name.** They are sometimes different. We install `beautifulsoup4` but import `bs4`.
+
+## Summary
+
+| Task | Code |
+| --- | --- |
+| Install | `python3 -m pip install numpy` |
+| Remove | `python3 -m pip uninstall numpy` |
+| Save the list of packages | `python3 -m pip freeze > requirements.txt` |
+| Install from the list | `python3 -m pip install -r requirements.txt` |
+| Read a URL | `requests.get(url, timeout=10)` |
+| Get JSON data | `response.json()` |
+| Use your own package | `from mypackage import arithmetics` |
+
+## Exercises
+
+1. Read this URL and find the 10 most frequent words: `https://www.gutenberg.org/cache/epub/1513/pg1513.txt` (*Romeo and Juliet*)
+2. The heights, in centimetres, of 8 learners are 152, 160, 158, 171, 149, 165, 160 and 155. Use NumPy or the `statistics` module to find the min (149), max (171), mean (158.75) and median (159).
 3. Read the [countries data](https://raw.githubusercontent.com/kasulemoses/Python-Beginner-and-Intermediate-level/master/data/countries_data.json) and find
    1. the 10 most populated countries
    2. the 10 most spoken languages
    3. the total number of languages in the countries data
-4. UCI is one of the most common places to get data sets for data science and machine learning. Read the content of UCL (https://archive.ics.uci.edu/ml/datasets.php). Without additional libraries it will be difficult, so you may try it with BeautifulSoup4
-
-🎉 CONGRATULATIONS ! 🎉
+4. Make a frequency table that shows how many countries use each currency in the same data.
+5. A shop records its sales in shillings: 12000, 8500, 30000 and 4500. Add a module named `sales.py` to `mypackage` with functions that return the total (55000), the average (13750.0) and the largest sale (30000). Use it from another file.
 
 [<< Day 19](../19_Day_File_handling/19_file_handling.md) | [Day 21 >>](../21_Day_Classes_and_objects/21_classes_and_objects.md)

@@ -1,91 +1,70 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 22 - Web Scraping </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-</div>
+# Day 22 - Web Scraping
 
 [<< Day 21](../21_Day_Classes_and_objects/21_classes_and_objects.md) | [Day 23 >>](../23_Day_Virtual_environment/23_virtual_environment.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 22](#-day-22)
-  - [Python Web Scraping](#python-web-scraping)
-    - [What is web scraping?](#what-is-web-scraping)
-  - [1. The tools we need](#1-the-tools-we-need)
-  - [2. Understand the HTML first](#2-understand-the-html-first)
-  - [3. Start with HTML we control](#3-start-with-html-we-control)
-  - [4. Find elements](#4-find-elements)
-  - [5. Extract text and links](#5-extract-text-and-links)
-  - [6. Turn relative links into complete URLs](#6-turn-relative-links-into-complete-urls)
-  - [7. Write a reusable extraction function](#7-write-a-reusable-extraction-function)
-  - [8. Clean values without changing their meaning](#8-clean-values-without-changing-their-meaning)
-  - [9. Save the results](#9-save-the-results)
-  - [10. Download a real webpage](#10-download-a-real-webpage)
-  - [11. Scrape more than one page](#11-scrape-more-than-one-page)
-  - [12. Extract information from a table](#12-extract-information-from-a-table)
-  - [13. Why some webpages need a different approach](#13-why-some-webpages-need-a-different-approach)
-  - [14. Common problems](#14-common-problems)
-  - [15. Exercises](#15-exercises)
+**After this lesson, you can:**
 
-# 📘 Day 22
+- read simple HTML and find the parts you need
+- extract text, links and tables with Beautiful Soup
+- save the results as JSON or CSV
+- download pages politely and handle failures
+- collect data from several pages
 
-## Python Web Scraping
+**In this lesson:**
 
-### What is web scraping?
+- [What is Web Scraping?](#what-is-web-scraping)
+- [The Tools](#the-tools)
+- [Understanding HTML](#understanding-html)
+- [Starting with Our Own HTML](#starting-with-our-own-html)
+- [Finding Elements](#finding-elements)
+- [Extracting Text and Links](#extracting-text-and-links)
+- [Extracting Every Record](#extracting-every-record)
+- [Cleaning Values](#cleaning-values)
+- [Saving the Results](#saving-the-results)
+- [Extracting a Table](#extracting-a-table)
+- [Downloading a Real Page](#downloading-a-real-page)
+- [Scraping Several Pages](#scraping-several-pages)
+- [When the Information Is Missing](#when-the-information-is-missing)
+- [Common Problems](#common-problems)
+- [Summary](#summary)
+- [Exercises](#exercises)
 
-**Web scraping means using a program to collect information from webpages.**
+## What is Web Scraping?
 
-For example, you might collect:
-
-- Book titles and prices.
-- Job titles and locations.
-- News headlines and article links.
-- Information from a table.
+**Web scraping means using a program to collect information from web pages.** For example, you might collect book titles and prices, job titles and locations, news headlines, or information from a table.
 
 A scraper usually follows these steps:
 
-**Get the webpage → Find the information → Extract it → Clean it → Save it**
+**Get the page → Find the information → Extract it → Clean it → Save it**
 
-In this lesson, we will begin with a small HTML example, then build a scraper for a practice website.
+We will begin with HTML that we write ourselves, then use a practice website.
 
-## 1. The tools we need
+## The Tools
 
-We will use two packages:
-
-| Tool | Purpose |
+| Package | Purpose |
 | --- | --- |
-| Requests | Downloads a webpage. |
-| Beautiful Soup | Helps us find and extract information from its HTML. |
+| Requests | downloads a web page |
+| Beautiful Soup | finds and extracts information from its HTML |
 
-Install them:
+**Windows:**
 
 ```sh
-python -m pip install requests beautifulsoup4
+py -m pip install requests beautifulsoup4
 ```
 
-Import them:
+**macOS:**
 
-```python
-import requests
-from bs4 import BeautifulSoup
+```sh
+python3 -m pip install requests beautifulsoup4
 ```
 
-The package is installed as `beautifulsoup4`, but we import it from `bs4`.
+We install `beautifulsoup4`, but we import it from `bs4`.
 
-## 2. Understand the HTML first
+## Understanding HTML
 
-HTML describes the structure of a webpage.
-
-Consider this book:
+HTML describes the structure of a web page. Information sits between **tags**:
 
 ```html
 <article class="book">
@@ -95,240 +74,131 @@ Consider this book:
 </article>
 ```
 
-Here is what the parts mean:
-
 | HTML | Meaning |
 | --- | --- |
-| `<article>` | Groups the information about one book. |
-| `<h2>` | Contains the book title. |
-| `<p>` | Contains a paragraph of text. |
-| `class="price"` | Identifies an element using a class name. |
-| `<a>` | Creates a link. |
-| `href` | Stores the link's destination. |
+| `<article>` | groups the information about one book |
+| `<h2>` | a heading, here the book title |
+| `<p>` | a paragraph of text |
+| `class="price"` | a class name, which helps us find the element |
+| `<a>` | a link |
+| `href` | the address that the link goes to |
 
-**Before writing a scraper, identify the HTML elements containing the information you need.**
+**Before writing a scraper, find the HTML elements that contain the information you need.** In a browser, right-click the information and choose **Inspect**.
 
-In a browser, right-click the information and select **Inspect** to examine its HTML.
+**Try it:** open [Books to Scrape](https://books.toscrape.com/), right-click a price and inspect it. Which tag and class does it use? (a `p` tag with the class `price_color`)
 
-## 3. Start with HTML we control
+## Starting with Our Own HTML
 
-We can learn parsing without depending on an internet connection or a changing website.
+Our own HTML needs no internet and never changes, so it is good for learning. Type the examples in this lesson in the same file, in order:
 
-The following examples use two fictional books. Run the short examples in the same Python file or session so they can share variables.
-
-```python
+```py
 from bs4 import BeautifulSoup
 
-html = """
+html = '''
 <html>
-<head>
-    <title>Our Bookshop</title>
-</head>
+<head><title>Our Bookshop</title></head>
 <body>
     <h1 id="page-title">Available Books</h1>
-
     <article class="product_pod">
-        <h3>
-            <a href="books/learning-python.html"
-               title="Learning Python">
-                Learning Python
-            </a>
-        </h3>
+        <h3><a href="books/learning-python.html" title="Learning Python">Learning Python</a></h3>
         <p class="price_color">£25.00</p>
     </article>
-
     <article class="product_pod">
-        <h3>
-            <a href="books/understanding-classes.html"
-               title="Understanding Classes">
-                Understanding Classes
-            </a>
-        </h3>
+        <h3><a href="books/understanding-classes.html" title="Understanding Classes">Understanding Classes</a></h3>
         <p class="price_color">£18.50</p>
     </article>
 </body>
 </html>
-"""
+'''
 
-soup = BeautifulSoup(html, "html.parser")
-
-print(soup.title.get_text())
+soup = BeautifulSoup(html, 'html.parser')
+print(soup.title.get_text())  # Our Bookshop
 ```
 
-**Output:**
+`BeautifulSoup` turns the HTML into something we can search. `'html.parser'` is the HTML reader that comes with Python.
 
-```text
-Our Bookshop
+## Finding Elements
+
+`find()` gives the first match, or `None` if there is no match. `find_all()` gives all the matches:
+
+```py
+heading = soup.find('h1')
+price = soup.find('p', class_='price_color')
+cards = soup.find_all('article', class_='product_pod')
+
+print(heading.get_text())  # Available Books
+print(price.get_text())    # £25.00
+print(len(cards))          # 2
 ```
 
-`BeautifulSoup` turns the HTML into a structure we can search. `"html.parser"` selects Python's built-in HTML parser.
+We write `class_` because `class` already has a meaning in Python.
 
-## 4. Find elements
+### CSS Selectors
 
-### Find one element
-
-Use `find()` to get the first matching element:
-
-```python
-heading = soup.find("h1")
-
-if heading is not None:
-    print(heading.get_text(strip=True))
-```
-
-**Output:**
-
-```text
-Available Books
-```
-
-Find an element by its class:
-
-```python
-price = soup.find("p", class_="price_color")
-
-if price is not None:
-    print(price.get_text(strip=True))
-```
-
-**Output:**
-
-```text
-£25.00
-```
-
-We write `class_` because `class` already has a special meaning in Python.
-
-### Find several elements
-
-Use `find_all()` to get all matching elements:
-
-```python
-book_cards = soup.find_all("article", class_="product_pod")
-
-print(len(book_cards))
-```
-
-**Output:**
-
-```text
-2
-```
-
-`find()` returns one element or `None`. `find_all()` returns a collection of matches, which can be empty.
-
-### Find elements using CSS selectors
-
-CSS selectors provide another way to describe the elements we want:
+A CSS selector is a short way to describe elements:
 
 | Selector | What it selects |
 | --- | --- |
-| `h1` | All `<h1>` elements. |
-| `.price_color` | Elements with class `price_color`. |
-| `#page-title` | The element with ID `page-title`. |
-| `article.product_pod` | Articles with class `product_pod`. |
-| `h3 a` | Links inside `<h3>` elements. |
+| `h1` | all `<h1>` elements |
+| `.price_color` | elements with the class `price_color` |
+| `#page-title` | the element with the ID `page-title` |
+| `article.product_pod` | articles with the class `product_pod` |
+| `h3 a` | links inside `<h3>` elements |
 
-Use `select_one()` for the first match and `select()` for all matches:
+Use `select_one()` for the first match and `select()` for all of them:
 
-```python
-heading = soup.select_one("#page-title")
-links = soup.select("article.product_pod h3 a")
+```py
+print(soup.select_one('#page-title').get_text())  # Available Books
 
-if heading is not None:
-    print(heading.get_text(strip=True))
-
-for link in links:
-    print(link.get("title"))
+for price in soup.select('.price_color'):
+    print(price.get_text())
 ```
-
-**Output:**
 
 ```text
 Available Books
-Learning Python
-Understanding Classes
+£25.00
+£18.50
 ```
 
-These searching methods are explained in the [Beautiful Soup documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/).
+The [Beautiful Soup documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/) lists more ways to search.
 
-## 5. Extract text and links
+## Extracting Text and Links
 
-Text and HTML attributes are different things.
+An element has text, which people see, and attributes, such as `href` and `title`:
 
-For example:
+```py
+link = soup.select_one('h3 a')
 
-```html
-<a href="books/learning-python.html" title="Learning Python">
-    View book
-</a>
+print(link.get_text(strip=True))  # Learning Python
+print(link.get('title'))          # Learning Python
+print(link.get('href'))           # books/learning-python.html
 ```
 
-- The visible text is `View book`.
-- The `href` attribute contains the link.
-- The `title` attribute contains `Learning Python`.
+`strip=True` removes spaces and new lines around the text. `get('href')` gives `None` if the attribute is missing.
 
-Using our bookshop HTML:
+### Completing a Link
 
-```python
-link = soup.select_one("article.product_pod h3 a")
+`books/learning-python.html` is a **relative URL**. It is only the end of an address. `urljoin()` joins it to the address of the page:
 
-if link is not None:
-    print(link.get_text(" ", strip=True))
-    print(link.get("href"))
-    print(link.get("title"))
-```
-
-**Output:**
-
-```text
-Learning Python
-books/learning-python.html
-Learning Python
-```
-
-`get_text(" ", strip=True)` removes surrounding whitespace and separates text fragments with spaces.
-
-Using `.get("href")` returns `None` if the attribute is missing.
-
-## 6. Turn relative links into complete URLs
-
-A page may contain a link like:
-
-```text
-books/learning-python.html
-```
-
-This is a **relative URL**. It needs the page's URL to become a complete address.
-
-Use `urljoin()`:
-
-```python
+```py
 from urllib.parse import urljoin
 
-page_url = "https://example.com/"
-relative_url = "books/learning-python.html"
-
-full_url = urljoin(page_url, relative_url)
-
-print(full_url)
+print(urljoin('https://example.com/', 'books/learning-python.html'))
+print(urljoin('https://example.com/shop/page.html', '../about.html'))
 ```
-
-**Output:**
 
 ```text
 https://example.com/books/learning-python.html
+https://example.com/about.html
 ```
 
-Use the actual page URL as the base rather than joining strings manually. `urljoin()` understands paths such as `../` and `/books/`. [Python's URL documentation](https://docs.python.org/3/library/urllib.parse.html#urllib.parse.urljoin)
+Do not join the strings yourself. `urljoin()` understands parts such as `../`. It only builds the address and does not visit it.
 
-This operation builds an address; it does not visit it.
+**Try it:** print the full address of every book in our HTML.
 
-## 7. Write a reusable extraction function
+## Extracting Every Record
 
-Rather than repeating our extraction code, put it in a function.
-
-Save this code in **`book_parser.py`**:
+Now we collect each book as a dictionary. Save this code as **`book_parser.py`**:
 
 ```python
 from urllib.parse import urljoin
@@ -337,286 +207,205 @@ from bs4 import BeautifulSoup
 
 
 def extract_books(html, page_url):
-    soup = BeautifulSoup(html, "html.parser")
-    cards = soup.select("article.product_pod")
+    soup = BeautifulSoup(html, 'html.parser')
+    cards = soup.select('article.product_pod')
 
     if not cards:
-        raise ValueError(
-            "No book cards found. Check the page and selectors."
-        )
+        raise ValueError('No books found. Check the page and the selectors.')
 
     books = []
-
     for card in cards:
-        link = card.select_one("h3 a")
-        price_tag = card.select_one(".price_color")
+        link = card.select_one('h3 a')
+        price = card.select_one('.price_color')
 
-        if link is None:
-            raise ValueError("A book is missing its title link.")
-
-        href = link.get("href")
-
-        if not href:
-            raise ValueError("A book link is missing its destination.")
-
-        title = link.get("title") or link.get_text(" ", strip=True)
-        title = title.strip()
-
-        if not title:
-            raise ValueError("A book title is empty.")
-
-        price = (
-            price_tag.get_text(" ", strip=True)
-            if price_tag is not None
-            else None
-        )
+        if link is None or not link.get('href'):
+            raise ValueError('A book is missing its title link.')
 
         books.append({
-            "title": title,
-            "price": price,
-            "url": urljoin(page_url, href),
+            'title': link.get('title') or link.get_text(strip=True),
+            'price': price.get_text(strip=True) if price else None,
+            'url': urljoin(page_url, link['href']),
         })
 
     return books
 ```
 
-Now use it with our sample HTML:
+Use it from your main file:
 
-```python
+```py
 from book_parser import extract_books
 
-books = extract_books(html, "https://example.com/")
+books = extract_books(html, 'https://example.com/')
 
 for book in books:
-    print(book["title"], "-", book["price"])
+    print(book['title'], '-', book['price'])
 ```
-
-**Output:**
 
 ```text
 Learning Python - £25.00
 Understanding Classes - £18.50
 ```
 
-Notice our decisions:
+Notice three decisions:
 
-- A missing required title or link produces a clear error.
-- A missing optional price becomes `None`.
-- We extract information from each book card separately.
+- **We work inside one card at a time.** This keeps each title with its own price, even if another book has no price.
+- **A missing link gives a clear error,** because a book without a link is not useful to us.
+- **A missing price becomes `None`, not 0.** A missing price does not mean that the book is free.
 
-**Keeping each book's information together prevents us from accidentally pairing one book's title with another book's price.**
+## Cleaning Values
 
-A missing price does not mean the book is free, so we should not replace it with `0`.
+A scraped price is text. To calculate with it, remove the currency sign and the commas:
 
-## 8. Clean values without changing their meaning
-
-Scraped data often contains spaces, currency symbols, or number separators.
-
-For a price in a known format:
-
-```python
+```py
 from decimal import Decimal
 
-raw_price = "£1,200.50"
+raw_price = '£1,200.50'
+amount = Decimal(raw_price.replace('£', '').replace(',', ''))
 
-amount = Decimal(
-    raw_price.removeprefix("£").replace(",", "")
-)
-
-print(amount)
+print(amount)      # 1200.50
+print(amount * 2)  # 2401.00
 ```
 
-**Output:**
+`Decimal` keeps money exact. A float can give small errors, such as `0.1 + 0.2 = 0.30000000000000004`.
 
-```text
-1200.50
-```
+Do not remove symbols without thinking, because they have a meaning:
 
-`Decimal` is useful when we want exact decimal values.
-
-However, do not remove characters blindly:
-
-| Original value | Meaning |
+| Value | Meaning |
 | --- | --- |
-| `70+` | At least 70. |
-| `10:1` | A ratio. |
-| `25%` | A percentage. |
-| `£25.00` | An amount in a particular currency. |
+| `70+` | at least 70 |
+| `10:1` | a ratio |
+| `25%` | a percentage |
+| `£25.00` | an amount in one currency |
 
-Keep the original value if you are unsure how to interpret it. Our book parser preserves prices as strings.
+If you are not sure, keep the original text.
 
-## 9. Save the results
+## Saving the Results
 
-### Save as JSON
+You saved JSON and CSV files on Day 19. `ensure_ascii=False` keeps signs such as `£` readable, and `DictWriter` writes a list of dictionaries as a table:
 
-JSON works well with Python lists and dictionaries.
-
-Continue with the `books` variable from our sample:
-
-```python
+```py
+import csv
 import json
 
-with open("books.json", "w", encoding="utf-8") as file:
-    json.dump(
-        books,
-        file,
-        ensure_ascii=False,
-        indent=2,
-    )
+with open('books.json', 'w', encoding='utf-8') as file:
+    json.dump(books, file, ensure_ascii=False, indent=2)
 
-print("Saved books.json")
-```
-
-The file will contain records like:
-
-```json
-[
-  {
-    "title": "Learning Python",
-    "price": "£25.00",
-    "url": "https://example.com/books/learning-python.html"
-  }
-]
-```
-
-This shows one record; our sample contains two.
-
-`ensure_ascii=False` keeps characters such as `£` readable. Python's `None` is written as JSON `null`.
-
-### Save as CSV
-
-CSV is useful when you want to open the data in a spreadsheet.
-
-```python
-import csv
-
-with open(
-    "books.csv",
-    "w",
-    newline="",
-    encoding="utf-8",
-) as file:
-    writer = csv.DictWriter(
-        file,
-        fieldnames=["title", "price", "url"],
-    )
-
+with open('books.csv', 'w', newline='', encoding='utf-8') as file:
+    writer = csv.DictWriter(file, fieldnames=['title', 'price', 'url'])
     writer.writeheader()
     writer.writerows(books)
-
-print("Saved books.csv")
 ```
 
-`DictWriter` writes dictionary values into named columns. `newline=""` lets the CSV module handle line endings correctly. [Python's CSV documentation](https://docs.python.org/3/library/csv.html#csv.DictWriter)
+The CSV file contains:
 
-These examples overwrite the output file each time. Appending requires a separate plan for headers and duplicates.
-
-## 10. Download a real webpage
-
-Before collecting data from a website:
-
-- Check its terms and scraping instructions.
-- Check its `robots.txt` rules.
-- Prefer an official API when one is available and suitable.
-- Collect only what you need.
-- Avoid rapid repeated requests.
-- Do not bypass login requirements or access restrictions.
-
-`robots.txt` describes crawler rules. It is not a password system or a replacement for permission. Python provides [`urllib.robotparser`](https://docs.python.org/3/library/urllib.robotparser.html) for reading those rules programmatically.
-
-For practice, we will use [Books to Scrape](https://books.toscrape.com/), which identifies itself as a web-scraping demo. Its prices and ratings are fictional.
-
-```python
-import requests
-from bs4 import BeautifulSoup
-
-url = "https://books.toscrape.com/"
-
-response = requests.get(
-    url,
-    timeout=(5, 15),
-    headers={"User-Agent": "PythonLearningScraper/1.0"},
-)
-
-response.raise_for_status()
-
-soup = BeautifulSoup(response.content, "html.parser")
-
-if soup.title is not None:
-    print(soup.title.get_text(strip=True))
+```text
+title,price,url
+Learning Python,£25.00,https://example.com/books/learning-python.html
+Understanding Classes,£18.50,https://example.com/books/understanding-classes.html
 ```
 
-Here:
+Running the program again replaces both files.
 
-- `requests.get()` downloads the page.
-- `timeout=(5, 15)` sets connection and read timeouts.
-- `raise_for_status()` raises an error for unsuccessful HTTP statuses.
-- `response.content` contains the response bytes.
-- Beautiful Soup parses those bytes as HTML.
+## Extracting a Table
 
-A Requests timeout limits waiting during connection or reading; it is not a guaranteed total runtime limit. [Requests quickstart](https://requests.readthedocs.io/en/latest/user/quickstart/)
+In HTML, `<tr>` is a row, `<th>` is a heading cell and `<td>` is a data cell:
 
-### Handle request failures
+```py
+table_html = '''
+<table id="students">
+    <thead><tr><th>Name</th><th>Country</th></tr></thead>
+    <tbody>
+        <tr><td>Moses</td><td>Uganda</td></tr>
+        <tr><td>Amina</td><td>Kenya</td></tr>
+    </tbody>
+</table>
+'''
 
-A request can fail because of a timeout, connection problem, or HTTP error.
+table_soup = BeautifulSoup(table_html, 'html.parser')
+students = []
 
-```python
+for row in table_soup.select('#students tbody tr'):
+    cells = row.find_all('td')
+    students.append({
+        'name': cells[0].get_text(strip=True),
+        'country': cells[1].get_text(strip=True),
+    })
+
+print(students)
+```
+
+```text
+[{'name': 'Moses', 'country': 'Uganda'}, {'name': 'Amina', 'country': 'Kenya'}]
+```
+
+This works for simple tables. Tables with merged cells need more code.
+
+**Try it:** add a third student to the table and run the code again. Did you need to change the loop?
+
+## Downloading a Real Page
+
+### Before You Scrape
+
+- Read the website's terms, and check its `robots.txt` file, such as `https://example.com/robots.txt`. It tells programs which pages to avoid. It is not a replacement for permission.
+- Use the website's API if it has one.
+- Collect only what you need, and take care with information about people.
+- Wait between requests.
+- Never try to get around a login or a block.
+
+[Books to Scrape](https://books.toscrape.com/) is a website made for practice. Its prices and ratings are not real.
+
+```py
 import requests
+
+url = 'https://books.toscrape.com/'
+headers = {'User-Agent': 'PythonLearningScraper/1.0'}
 
 try:
-    response = requests.get(
-        "https://books.toscrape.com/",
-        timeout=(5, 15),
-    )
+    response = requests.get(url, headers=headers, timeout=15)
     response.raise_for_status()
-
 except requests.Timeout:
-    print("The website took too long to respond.")
-
+    print('The website took too long to respond.')
 except requests.HTTPError as error:
-    print("The website returned an HTTP error:", error)
-
+    print('The website returned an error:', error)
 except requests.RequestException as error:
-    print("Could not download the page:", error)
-
+    print('Could not download the page:', error)
 else:
-    print("Page downloaded successfully.")
+    real_books = extract_books(response.content, url)
+    print('Books found:', len(real_books))
+    print(real_books[0]['title'], '-', real_books[0]['price'])
 ```
 
-Check the response before parsing it. An error page is still HTML, but it is not the information we wanted.
+```text
+Books found: 20
+A Light in the Attic - £51.77
+```
 
-## 11. Scrape more than one page
+- The `User-Agent` tells the website which program is visiting.
+- `raise_for_status()` raises an error if the download failed. An error page is also HTML, so without this check we might scrape the wrong page.
+- `response.content` is the page as bytes. Beautiful Soup then works out the correct characters.
 
-**Pagination means splitting results across several pages.**
+The same `extract_books()` works, because our practice HTML used the same tags and classes as the real page.
 
-A page may have a **Next** link:
+## Scraping Several Pages
+
+Long lists are split into pages. This is called **pagination**. A page usually has a link to the next one:
 
 ```html
-<li class="next">
-    <a href="page-2.html">Next</a>
-</li>
+<li class="next"><a href="catalogue/page-2.html">next</a></li>
 ```
 
-The basic idea is:
+The plan is:
 
-1. Download the current page.
-2. Extract its records.
-3. Find the next-page link.
-4. Resolve the link using the current page URL.
-5. Continue until there is no next link or we reach our limit.
+1. Download the page and extract its records.
+2. Find the next link, and complete it with the address of the **current** page.
+3. Wait, then repeat until there is no next link or we reach our limit.
 
-We should also prevent repeated visits and remove duplicate records.
-
-### Complete example: collect up to three pages
-
-Keep `book_parser.py` from Section 7 in the same folder.
-
-Save the following as **`scrape_books.py`**:
+Save this as **`scrape_books.py`**, in the same folder as `book_parser.py`:
 
 ```python
 import json
 import time
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
@@ -625,235 +414,112 @@ from book_parser import extract_books
 
 
 def scrape_books(start_url, max_pages=3):
-    if max_pages < 1:
-        raise ValueError("max_pages must be at least 1.")
-
     url = start_url
-    visited = set()
     books_by_url = {}
 
     with requests.Session() as session:
-        session.headers.update({
-            "User-Agent": "PythonLearningScraper/1.0"
-        })
+        session.headers.update({'User-Agent': 'PythonLearningScraper/1.0'})
 
         for page_number in range(max_pages):
-            if url in visited:
-                raise ValueError("The next link repeats an earlier page.")
-
-            visited.add(url)
-
             if page_number > 0:
-                time.sleep(1)
+                time.sleep(1)  # be polite: wait between pages
 
-            response = session.get(url, timeout=(5, 15))
+            response = session.get(url, timeout=15)
             response.raise_for_status()
 
-            page_url = response.url
+            for book in extract_books(response.content, url):
+                books_by_url[book['url']] = book  # the same URL is stored once
 
-            books = extract_books(
-                response.content,
-                page_url,
-            )
-
-            for book in books:
-                books_by_url[book["url"]] = book
-
-            soup = BeautifulSoup(
-                response.content,
-                "html.parser",
-            )
-
-            next_link = soup.select_one("li.next a")
-
+            soup = BeautifulSoup(response.content, 'html.parser')
+            next_link = soup.select_one('li.next a')
             if next_link is None:
                 break
-
-            href = next_link.get("href")
-
-            if not href:
-                raise ValueError("The next link has no destination.")
-
-            next_url = urljoin(page_url, href)
-
-            if urlparse(next_url).netloc != urlparse(start_url).netloc:
-                raise ValueError("The next link leaves the practice site.")
-
-            url = next_url
+            url = urljoin(url, next_link['href'])
 
     return list(books_by_url.values())
 
 
-def main():
-    books = scrape_books(
-        "https://books.toscrape.com/",
-        max_pages=3,
-    )
-
-    with open("books.json", "w", encoding="utf-8") as file:
-        json.dump(
-            books,
-            file,
-            ensure_ascii=False,
-            indent=2,
-        )
-
-    print(f"Saved {len(books)} books to books.json")
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     try:
-        main()
+        books = scrape_books('https://books.toscrape.com/')
+        with open('books.json', 'w', encoding='utf-8') as file:
+            json.dump(books, file, ensure_ascii=False, indent=2)
+        print(f'Saved {len(books)} books')
     except (requests.RequestException, ValueError, OSError) as error:
-        print("Scraping failed:", error)
+        print('Scraping failed:', error)
 ```
 
-Run it:
-
-```sh
-python scrape_books.py
-```
-
-This example:
-
-- Reuses a session for several requests.
-- Limits the number of pages.
-- Pauses between page requests.
-- Detects repeated page links.
-- Removes duplicate books using their URLs.
-- Reports failures instead of silently saving incomplete results.
-
-A session can reuse connections and shared settings across requests. [Requests session documentation](https://requests.readthedocs.io/en/latest/user/advanced/#session-objects)
-
-The one-second pause is only a teaching example. Follow each website's actual limits. If a server returns `429 Too Many Requests`, stop and follow its retry instructions rather than repeatedly sending requests.
-
-## 12. Extract information from a table
-
-Tables use rows and cells:
-
-- `<tr>`: a row.
-- `<th>`: a heading cell.
-- `<td>`: a data cell.
-
-Here is a complete example:
-
-```python
-from bs4 import BeautifulSoup
-
-html = """
-<table id="students">
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Country</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>Moses</td>
-            <td>Uganda</td>
-        </tr>
-        <tr>
-            <td>Amina</td>
-            <td>Kenya</td>
-        </tr>
-    </tbody>
-</table>
-"""
-
-soup = BeautifulSoup(html, "html.parser")
-table = soup.select_one("#students")
-
-if table is None:
-    raise ValueError("Student table not found.")
-
-students = []
-
-for row in table.select("tbody tr"):
-    cells = row.find_all("td", recursive=False)
-
-    if len(cells) != 2:
-        raise ValueError("Expected two cells in each row.")
-
-    students.append({
-        "name": cells[0].get_text(" ", strip=True),
-        "country": cells[1].get_text(" ", strip=True),
-    })
-
-for student in students:
-    print(student["name"], "-", student["country"])
-```
-
-**Output:**
+Running it prints:
 
 ```text
-Moses - Uganda
-Amina - Kenya
+Saved 60 books
 ```
 
-This handles a simple table. Tables with merged cells, nested tables, `rowspan`, or `colspan` need additional logic.
+- **`max_pages`** is a limit, so the program always stops.
+- **A session** uses the same connection and headers for every request.
+- **The dictionary** removes duplicates, because each book's URL can be a key only once.
+- **`if __name__ == '__main__':`** means "run this part only when this file is started directly, not when it is imported".
 
-## 13. Why some webpages need a different approach
+If a website replies with `429 Too Many Requests`, stop and slow down.
 
-### Static content
+## When the Information Is Missing
 
-The information is already in the HTML returned by the server.
+Sometimes you see information in the browser, but it is not in the HTML you downloaded. The page may use **JavaScript** to add it later. Requests does not run JavaScript, and Beautiful Soup only reads the HTML we give it.
 
-Requests and Beautiful Soup are often enough.
+1. Check whether the website has an official API.
+2. In the browser's **Inspect** window, open the **Network** tab to see where the data comes from.
+3. Tools that control a real browser can also help. They are a topic for later.
 
-### JavaScript-generated content
-
-The browser downloads the initial page, then JavaScript adds information afterward.
-
-Requests does not run JavaScript. Beautiful Soup only parses the HTML supplied to it.
-
-If information appears in your browser but not in the downloaded HTML:
-
-1. Check whether the website provides an official API.
-2. Examine the browser's Network panel to understand how the page loads.
-3. Consider browser automation as a later topic if rendering is necessary and permitted.
-
-Do not assume an empty result means there is no information on the website.
-
-## 14. Common problems
+## Common Problems
 
 | Problem | What to check |
 | --- | --- |
-| `NoneType` error | Did your selector find an element before you used it? |
+| `'NoneType' object has no attribute ...` | The selector found nothing. Check it before using the result. |
 | Empty list | Is the selector correct? Is the information in the downloaded HTML? |
-| Garbled characters | Check the page encoding; inspect the original response bytes. |
-| Wrong title paired with a price | Extract related fields inside the same book card. |
-| Duplicate records | Use a suitable identifier, such as the book URL. |
-| Relative links do not work | Resolve them with `urljoin()`. |
-| Scraper suddenly stops working | The website's HTML may have changed. |
-| `403` or `429` response | Review access rules and request limits; do not try to bypass them. |
+| Strange characters | Use `response.content`, not `response.text`. |
+| A title has the wrong price | Extract both from the same card. |
+| Duplicate records | Use something unique as a key, such as the URL. |
+| Links do not work | Complete them with `urljoin()`. |
+| The scraper suddenly stops working | The website may have changed its HTML. |
+| `403` or `429` | Read the website's rules and slow down. Do not try to get around them. |
 
-## 15. Exercises
+## Summary
 
-### Level 1 — Find and extract
+| Task | Code |
+| --- | --- |
+| Download a page | `requests.get(url, timeout=15)` |
+| Stop on a failed download | `response.raise_for_status()` |
+| Read the HTML | `BeautifulSoup(response.content, 'html.parser')` |
+| First match, all matches | `soup.select_one('h3 a')`, `soup.select('h3 a')` |
+| Get the text | `element.get_text(strip=True)` |
+| Get an attribute | `element.get('href')` |
+| Complete a link | `urljoin(page_url, href)` |
+
+## Exercises
+
+### Level 1 - Find and Extract
 
 1. Extract the heading from the sample bookshop HTML.
 2. Print the title and link for each book.
 3. Count the book cards.
-4. Add a third fictional book and run the examples again.
+4. Add a third book of your own and run the examples again.
 
-### Level 2 — Handle and save data
+### Level 2 - Handle and Save Data
 
 1. Remove one book's price. Confirm that its price becomes `None`.
 2. Remove a required title link. Confirm that the parser reports a clear error.
-3. Save the fictional books as JSON and CSV.
-4. Add an availability field, such as `"In stock"`.
+3. Save the sample books as JSON and CSV.
+4. Add an availability field, such as `'In stock'`.
 5. Add a third student row to the table example and extract it.
 
-### Level 3 — Build a small scraper
+### Level 3 - Build a Small Scraper
 
-1. Run the practice scraper with `max_pages=1`, then `max_pages=2`.
+1. Run the practice scraper with `max_pages=1`, then `max_pages=2`. (20 books, then 40 books)
 2. Explain why the next-page link must use the current page URL as its base.
 3. Explain how the dictionary removes duplicate book URLs.
-4. Add a source-page URL and a UTC collection timestamp to each record.
-5. Save a downloaded page locally, then parse that saved copy without downloading it again.
-6. Adapt the table parser to another permitted page after inspecting its current HTML.
-
-**By the end of Day 22, you should be able to download a page, locate information, extract structured records, handle common failures, follow pagination, and save useful results.**
+4. Add the URL of the page and the time of collection to each record. Use `datetime.now(timezone.utc).isoformat()` for the time.
+5. Save a downloaded page in a file, then parse that saved copy without downloading it again.
+6. Clean the prices of the first 20 books and find the cheapest and the most expensive book.
+7. Adapt the table parser to another page that allows it, after inspecting its HTML.
 
 [<< Day 21](../21_Day_Classes_and_objects/21_classes_and_objects.md) | [Day 23 >>](../23_Day_Virtual_environment/23_virtual_environment.md)

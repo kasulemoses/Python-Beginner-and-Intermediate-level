@@ -1,25 +1,25 @@
-# Introduction
-# Day 1 - 30DaysOfPython Challenge
+# Day 1 - Introduction
 
-print("Hello World!")   # print hello world
+print('Hello, World!')
+print('My name is Amina')
+print('2 + 3 =', 2 + 3)
 
-print(2 + 3)   # addition(+)
-print(3 - 1)   # subtraction(-)
-print(2 * 3)   # multiplication(*)
-print(3 + 2)   # addition(+)
-print(3 - 2)   # subtraction(-)
-print(3 * 2)   # multiplication(*)
-print(3 / 2)   # division(/)
-print(3 ** 2)  # exponential(**)
-print(3 % 2)   # modulus(%)
-print(3 // 2)  # Floor division operator(//)
+# Calculating
+print(7 + 2)   # 9
+print(7 - 2)   # 5
+print(7 * 2)   # 14
+print(7 / 2)   # 3.5
+print(7 ** 2)  # 49
+print(7 // 2)  # 3
+print(7 % 2)   # 1
 
 # Checking data types
-
-print(type(10))                  # Int
-print(type(3.14))                # Float
-print(type(1 + 3j))              # Complex
-print(type('Asabeneh'))          # String
-print(type([1, 2, 3]))           # List
-print(type({'name': 'Asabeneh'}))  # Dictionary
-print(type({9.8, 3.14, 2.7}))    # Tuple
+print(type('Amina'))                      # string
+print(type(16))                           # integer
+print(type(1.58))                         # float
+print(type(True))                         # boolean
+print(type(1 + 3j))                       # complex
+print(type(['Maths', 'Biology']))         # list
+print(type(('Kampala', 'Uganda')))        # tuple
+print(type({'red', 'green'}))             # set
+print(type({'name': 'Amina', 'age': 16})) # dictionary

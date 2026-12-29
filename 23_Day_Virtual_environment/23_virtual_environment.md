@@ -1,114 +1,176 @@
-<div align="center">
-  <h1> 30 Days Of Python: Day 23 - Virtual Environment </h1>
-  <a class="header-badge" target="_blank" href="https://www.linkedin.com/in/asabeneh/">
-  <img src="https://img.shields.io/badge/style--5eba00.svg?label=LinkedIn&logo=linkedin&style=social">
-  </a>
-  <a class="header-badge" target="_blank" href="https://twitter.com/Asabeneh">
-  <img alt="Twitter Follow" src="https://img.shields.io/twitter/follow/asabeneh?style=social">
-  </a>
-
-<sub>Author:
-<a href="https://www.linkedin.com/in/asabeneh/" target="_blank">Asabeneh Yetayeh</a><br>
-<small> Second Edition: July, 2021</small>
-</sub>
-</div>
+# Day 23 - Virtual Environments
 
 [<< Day 22](../22_Day_Web_scraping/22_web_scraping.md) | [Day 24 >>](../24_Day_Statistics/24_statistics.md)
 
-![30DaysOfPython](../images/30DaysOfPython_banner3@2x.png)
+<sub>Adapted from <a href="https://github.com/Asabeneh/30-Days-Of-Python">30 Days Of Python</a> by Asabeneh Yetayeh</sub>
 
-- [📘 Day 23](#-day-23)
-  - [Setting up Virtual Environments](#setting-up-virtual-environments)
-  - [💻 Exercises: Day 23](#-exercises-day-23)
+**After this lesson, you can:**
 
-# 📘 Day 23
+- explain why each project needs its own packages
+- create, activate and leave a virtual environment on Windows and macOS
+- save a project's packages and install them again on another computer
 
-## Setting up Virtual Environments
+**In this lesson:**
 
-To start with project, it would be better to have a virtual environment. Virtual environment can help us to create an isolated or separate environment. This will help us to avoid conflicts in dependencies across projects. If you write pip freeze on your terminal you will see all the installed packages on your computer. If we use virtualenv, we will access only packages which are specific for that project. Open your terminal and install virtualenv
+- [Why Use a Virtual Environment?](#why-use-a-virtual-environment)
+- [Creating an Environment](#creating-an-environment)
+- [Activating the Environment](#activating-the-environment)
+- [Installing Packages in the Environment](#installing-packages-in-the-environment)
+- [Leaving the Environment](#leaving-the-environment)
+- [Sharing the Project](#sharing-the-project)
+- [Using the Environment in VS Code](#using-the-environment-in-vs-code)
+- [Common Mistakes](#common-mistakes)
+- [Summary](#summary)
+- [Exercises](#exercises)
+
+## Why Use a Virtual Environment?
+
+Imagine two projects on one computer. An old school website needs version 2 of a package, and a new shop website needs version 3. If both share the same Python, installing one version breaks the other project.
+
+A **virtual environment** is a private folder of packages for one project. It is like giving each learner their own toolbox instead of sharing one:
+
+| Project | Its own environment contains |
+| --- | --- |
+| `school_website` | Flask 2 |
+| `shop_website` | Flask 3 |
+
+The tool for this, `venv`, comes with Python. There is nothing to install.
+
+## Creating an Environment
+
+We will prepare a project named `flask_project`. Open a terminal in your `30DaysOfPython` folder.
+
+**Windows:**
 
 ```sh
-asabeneh@Asabeneh:~$ pip install virtualenv
+mkdir flask_project
+cd flask_project
+py -m venv venv
 ```
 
-Inside the 30DaysOfPython folder create a flask_project folder.
+**macOS:**
 
-After installing the virtualenv package go to your project folder and create a virtual env by writing:
-
-For Mac/Linux:
 ```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project\$ virtualenv venv
-
+mkdir flask_project
+cd flask_project
+python3 -m venv venv
 ```
 
-For Windows:
-```sh
-C:\Users\User\Documents\30DaysOfPython\flask_project>python -m venv venv
+In the last command, the first `venv` is the tool. The second `venv` is the name of the new folder. You can choose another name, but many programmers use `venv` or `.venv`.
+
+Check that the folder is there with `dir` on Windows or `ls` on macOS.
+
+## Activating the Environment
+
+Activating tells the terminal to use this project's Python and packages.
+
+| Terminal | Command |
+| --- | --- |
+| Windows Command Prompt | `venv\Scripts\activate.bat` |
+| Windows PowerShell | `venv\Scripts\Activate.ps1` |
+| Windows Git Bash | `source venv/Scripts/activate` |
+| macOS or Linux | `source venv/bin/activate` |
+
+The name of the environment now appears at the start of the line:
+
+```text
+(venv) flask_project %
 ```
 
-I prefer to call the new project venv, but feel free to name it differently. Let us check if the the venv was created by using ls (or dir for windows command prompt) command.
+While `(venv)` is showing, the command is simply `python` on every computer.
+
+> **If PowerShell says that running scripts is disabled,** use Command Prompt instead. In VS Code, click the small arrow beside the **+** in the terminal panel and choose **Command Prompt**.
+
+**Try it:** run `python -m pip list` in your new environment. It shows only `pip`, because this toolbox is still empty.
+
+## Installing Packages in the Environment
+
+With the environment active, install Flask, a package for building websites:
 
 ```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ ls
+python -m pip install flask
+python -m pip freeze
+```
+
+The list shows Flask and the packages that Flask itself needs. Your version numbers may be different:
+
+```text
+blinker==1.9.0
+click==8.3.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.3
+Werkzeug==3.1.5
+```
+
+These packages exist only inside this project.
+
+## Leaving the Environment
+
+When you finish working, type:
+
+```sh
+deactivate
+```
+
+`(venv)` disappears. Nothing is deleted. Next time, open the project folder and activate the environment again. You do not create it twice.
+
+## Sharing the Project
+
+The `venv` folder is large and works only on your computer, so we never share it. We share a **list** of packages instead.
+
+**1. Save the list,** with the environment active:
+
+```sh
+python -m pip freeze > requirements.txt
+```
+
+**2. Tell Git to ignore the folder.** Create a file named `.gitignore` in the project folder with this line:
+
+```text
 venv/
 ```
 
-Let us activate the virtual environment by writing the following command at our project folder.
-
-For Mac/Linux:
-```sh
-asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ source venv/bin/activate
-```
-Activation of the virtual environment in Windows may very on Windows Power shell and git bash. 
-
-For Windows Power Shell:
-```sh
-C:\Users\User\Documents\30DaysOfPython\flask_project> venv\Scripts\activate
-```
-
-For Windows Git bash:
-```sh
-C:\Users\User\Documents\30DaysOfPython\flask_project> venv\Scripts\. activate
-```
-
-After you write the activation command, your project directory will start with venv. See the example below.
+**3. On the other computer,** create and activate a new environment, then install from the list:
 
 ```sh
-(venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$
+python -m pip install -r requirements.txt
 ```
 
-Now, lets check the available packages in this project by writing pip freeze. You will not see any packages.
+**Try it:** close the terminal, open a new one, and return to your project. Activate the environment without looking at your notes, then check that Flask is still there.
 
-We are going to do a small flask project so let us install flask package to this project.
+## Using the Environment in VS Code
 
-```sh
-(venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ pip install Flask
-```
+Open the project folder in VS Code. Press `Ctrl + Shift + P` on Windows or `Command + Shift + P` on macOS, type **Python: Select Interpreter**, and choose the one that contains `venv`. VS Code then runs your files with this project's packages.
 
-Now, let us write pip freeze to see a list of installed packages in the project:
+## Common Mistakes
 
-```sh
-(venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython/flask_project$ pip freeze
-Click==7.0
-Flask==1.1.1
-itsdangerous==1.1.0
-Jinja2==2.10.3
-MarkupSafe==1.1.1
-Werkzeug==0.16.0
-```
+**1. Installing before activating.** The package goes to the wrong place. Look for `(venv)` before you install anything.
 
-When you finish you should dactivate active project using _deactivate_.
+**2. Getting `ModuleNotFoundError` for a package you installed.** You may be outside the environment, or VS Code may be using another Python. Activate the environment, or select the interpreter again.
 
-```sh
-(venv) asabeneh@Asabeneh:~/Desktop/30DaysOfPython$ deactivate
-```
+**3. Moving or renaming the project folder.** The environment remembers its old location and may stop working. Delete the `venv` folder and create it again from `requirements.txt`.
 
-The necessary modules to work with flask are installed. Now, your project directory is ready for a flask project. You should include the venv to your .gitignore file not to push it to github.
+**4. Saving your own files inside `venv`.** If you delete the environment, you lose them. Keep your code beside the folder, not in it.
 
-## 💻 Exercises: Day 23
+## Summary
 
-1. Create a project directory with a virtual environment based on the example given above.
+| Task | Windows Command Prompt | macOS |
+| --- | --- | --- |
+| Create | `py -m venv venv` | `python3 -m venv venv` |
+| Activate | `venv\Scripts\activate.bat` | `source venv/bin/activate` |
+| Install a package | `python -m pip install flask` | `python -m pip install flask` |
+| Save the list | `python -m pip freeze > requirements.txt` | `python -m pip freeze > requirements.txt` |
+| Install from the list | `python -m pip install -r requirements.txt` | `python -m pip install -r requirements.txt` |
+| Leave | `deactivate` | `deactivate` |
 
-🎉 CONGRATULATIONS ! 🎉
+## Exercises
+
+1. Create a project directory with a virtual environment, based on the example above.
+2. Create a second project named `prices_project` with its own environment. Install `requests` in it. Use `python -m pip list` in both projects to show that their packages are different.
+3. Save the packages of `prices_project` in `requirements.txt`. Leave the environment, delete its `venv` folder, then build it again from the list.
+4. A friend sends you a project. It runs on their computer, but on yours it says `ModuleNotFoundError: No module named 'flask'`. Their folder contains `app.py` and `requirements.txt`. Write down the commands you would type, in order.
+5. Explain why we share `requirements.txt` but not the `venv` folder.
 
 [<< Day 22](../22_Day_Web_scraping/22_web_scraping.md) | [Day 24 >>](../24_Day_Statistics/24_statistics.md)
